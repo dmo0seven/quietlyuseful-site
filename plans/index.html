@@ -654,6 +654,10 @@ body{margin:0;background:#fff}
 #plans-alaska .wscr .wr small.gold{color:var(--c-gold)}
 #plans-alaska .hl-panel .ev.past{opacity:.72}
 #plans-alaska .duo [data-duo][aria-current=true]{background:rgba(111,168,255,.14);border-radius:.6em}
+#plans-alaska button.linkline{width:100%}
+#plans-alaska .whybox{margin-top:10px;background:var(--a-card);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}
+#plans-alaska .whybox b{display:block;font-weight:600}
+#plans-alaska .whybox span{color:var(--a-sub)}
 
 </style>
 <div id="plans-alaska"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="l-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
@@ -836,7 +840,7 @@ body{margin:0;background:#fff}
       <details><summary>What if my first trip gets canceled?</summary><p>Delete it within seven days of creating it or before its first day begins, and you can make another free trip. Plans tells you whether you’ll get it back before you confirm. If you’re postponing, you can simply change the dates.</p></details>
       <details><summary>Does my travel companion need to pay?</summary><p>Not to join your trip. Joining a trip you share is free, through iCloud. Their own first trip is free too. After that they need Plans+, unless they’re in your Family Sharing group, where your Plans+ covers them.</p></details>
       <details><summary>What works without a connection?</summary><p>You can check the itinerary already saved on your phone, including times and booking details. You’ll need a connection to receive shared updates, sync changes between devices, or get fresh weather.</p></details>
-      <details><summary>What can other people see?</summary><p>People you invite see each event’s name, day, time, place and notes. Confirmation numbers, phone numbers, reminders, to-dos, your packing list and travel documents stay with you. A PDF export leaves out confirmation numbers and notes unless you switch them on.</p></details>
+      <details><summary>What can other people see?</summary><p>People you invite see each event’s name, day, time, place and notes. Guests can read notes, including any booking numbers or door codes you type there. Plans leaves out the separate confirmation and phone number fields, along with reminders, to-dos, your packing list and travel documents. A PDF export leaves out confirmation numbers and notes unless you switch them on.</p></details>
       <details><summary>Which devices can I use?</summary><p>Plans is coming to iPhone with iOS 26.5 or later, including iPhone Duo, with Apple Watch and CarPlay support. You can also check what’s next with widgets, Live Activities, and Siri.</p></details>
     </div>
   </div>
@@ -913,7 +917,7 @@ body{margin:0;background:#fff}
     ['bell-ring','Reminders','A morning briefing with the day’s deadline, plans and weather, a nudge when it’s time to leave, and an all-aboard reminder on the ship’s clock.'],
     ['list-checks','Packing and to-dos','Start from a packing template and tick things off. Plans suggests what the forecast calls for, and Repack makes room for what you bought.'],
     ['calendar-plus','Calendar and file imports','Bring bookings in from Calendar or a file. Plans asks about anything unclear, then shows what it will add.'],
-    ['users-round','Sharing and export','Invite people to see the trip for free, or export a PDF. Confirmation numbers stay out unless you add them.']
+    ['users-round','Sharing and export','Invite people to see the trip for free, or export a PDF. Plans leaves out the confirmation and phone number fields, but guests can read your notes, so keep codes out of them.']
   ];
   // each feature's glyph and colours, as the app draws them (the You tab's squares and the event types)
   const glyphs=[['calendar','#6fa8ff','#1d3558'],['sun','#f2c24b','#4a3a12'],['ferry','#5ba8e8','#173a55'],['bell','#f2c24b','#4a3a12'],['suitcase','#ee80b0','#4a2238'],['calendar','#a79df3','#2b2f63'],['person2','#4fcf80','#173d2b']];
@@ -1102,8 +1106,11 @@ body{margin:0;background:#fff}
         '<button class="cta" data-viewtl="1">View in Timeline</button><button class="skipq" data-restart="1">Start over</button></div>';
     }
     if(!picked){
+      const why=state.skipped?'No type was chosen for the glacier tour. Choose one to add it.':'You chose to leave the glacier tour out.';
       return panelCap('From Calendar')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Nothing to add</div>'+
-        '<span class="linkline">1 not added · Find out why</span><button class="skipq" data-restart="1">Start over</button></div>';
+        '<button class="linkline" data-why="1" aria-expanded="'+bool(state.why)+'">1 not added · Find out why</button>'+
+        (state.why?'<div class="whybox"><b>'+GLACIER+'</b><span>'+why+'</span></div>':'')+
+        (state.skipped?'<button class="cta" data-restart="1">Choose a type</button>':'<button class="skipq" data-restart="1">Start over</button>')+'</div>';
     }
     return panelCap('From Calendar')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Ready to add</div><div class="grp">'+ev([picked[0],GLACIER,'Tue, Jun 9 · Until 3:30 PM','sub','1 PM',''])+'</div>'+
       '<button class="cta" data-doimport="1">Add 1 event</button><button class="skipq" data-restart="1">Start over</button></div>';
@@ -1256,7 +1263,8 @@ body{margin:0;background:#fff}
       if('bought' in d) state.bought=Math.min(souvenirs.length,state.bought+1);
       if('sharing' in d) state.sharing=Number(d.sharing);
       if('inc' in d) state[d.inc]=!state[d.inc];
-      if('answer' in d){ const a=Number(d.answer); state.answer=a===9?-1:(a===8?-1:a); state.importStep=1; }
+      if('answer' in d){ const a=Number(d.answer); state.skipped=a===8; state.why=false; state.answer=a===9?-1:(a===8?-1:a); state.importStep=1; }
+      if('why' in d) state.why=!state.why;
       if('restart' in d){ unImport(); state.importStep=0; state.answer=-1; }
       if('doimport' in d){ doImport(); state.importStep=2; renderPhone(); }
       if('early' in d) state.early=!state.early;
