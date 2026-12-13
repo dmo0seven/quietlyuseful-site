@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plans · Your whole trip, in order.</title>
+<meta name="description" content="Plans keeps flights, stays, cruises and plans on one timeline, on iPhone, Apple Watch and CarPlay. Your first trip is free.">
+<meta property="og:title" content="Plans · Your whole trip, in order.">
+<meta property="og:description" content="Flights, stays and days at sea on one timeline. Your first trip is free.">
+<meta property="og:image" content="https://quietlyuseful.com/plans/assets/alaska-coast.webp">
+<meta property="og:url" content="https://quietlyuseful.com/plans/">
+<link rel="icon" href="/plans/assets/plans-icon.svg" type="image/svg+xml">
+</head>
+<body>
+<style>
+/* VOICE occasion, a product launch for an indie travel app
+   IDEA a launch page with the restraint of a device maker's site, dressed as a travel poster
+   PICTURE the Lock Screen, the live app and the Watch standing together on a photographed Alaska coast
+   COLOUR warm paper and white, Plans navy #0b1430 for dark bands, ink #102943, Plans orange #FF7A3D
+   TYPE PlansSans (DM Sans) for headlines with the wordmark's orange full stop, the system face for text
+   LAYOUT copy left and phone right on laptops; a sticky stage beside the tour; everything stacks on phones */
+@font-face{font-family:PlansSans;src:url(assets/plans-sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+:root{color-scheme:light}
+html{scroll-padding-top:60px}
+body{margin:0;background:#fff}
+#plans-alaska{--ink:#102943;--grey:#43596b;--paper:#f7f3ec;--soft:#f3efe7;--line:#dcd6cb;--org:#FF7A3D;--org-d:#c2500f;--navy:#0b1430;--navy2:#13224a;
+  font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#plans-alaska *{box-sizing:border-box;min-width:0}
+#plans-alaska [hidden]{display:none!important}
+#plans-alaska h1,#plans-alaska h2,#plans-alaska h3,#plans-alaska p{margin:0}
+#plans-alaska a{color:inherit;text-decoration:none}
+#plans-alaska button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+#plans-alaska :is(a,button,summary,input):focus-visible{outline:3px solid #488fc2;outline-offset:3px;border-radius:6px}
+#plans-alaska .wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+#plans-alaska .wrap.narrow{max-width:820px}
+#plans-alaska .center{text-align:center}
+#plans-alaska h1,#plans-alaska h2,#plans-alaska .device-copy h3,#plans-alaska .fblock h3{font-family:PlansSans,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:720}
+#plans-alaska h1{font-size:clamp(46px,6.2vw,88px);line-height:1.02;letter-spacing:-.05em}
+#plans-alaska h2{font-size:clamp(38px,5.2vw,68px);line-height:1.04;letter-spacing:-.045em}
+#plans-alaska .dot{color:var(--org)}
+#plans-alaska .subt{font-size:clamp(18px,1.8vw,22px);line-height:1.42;color:var(--grey);max-width:34em;margin:18px auto 0;font-weight:500}
+#plans-alaska .subt.dark{color:#c9d3e2}
+#plans-alaska .eyebrow{font-size:clamp(16px,1.5vw,19px);font-weight:650;color:var(--org-d);margin-bottom:12px}
+#plans-alaska .eyebrow.o{color:#ffab78}
+#plans-alaska .o{color:var(--org)}
+#plans-alaska .pill{display:inline-flex;align-items:center;gap:8px;background:var(--org);color:#1d0d03;border-radius:980px;padding:12px 22px;font-size:17px;font-weight:650;transition:transform .2s,background .2s;box-shadow:0 4px 14px rgba(255,122,61,.25)}
+#plans-alaska .pill:hover{background:#ff8a54;transform:translateY(-1px)}
+#plans-alaska .more{color:var(--org-d);font-weight:600}
+#plans-alaska .more:hover{text-decoration:underline}
+
+/* fade-ins: headlines and big objects only, short and quick */
+#plans-alaska.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.65,.2,1),transform .6s cubic-bezier(.2,.65,.2,1)}
+#plans-alaska.js [data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#plans-alaska.js [data-reveal]{opacity:1;transform:none;transition:none}}
+
+/* local nav */
+#plans-alaska .lnav{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(16,41,67,.1)}
+#plans-alaska .lnav-in{max-width:1120px;margin:0 auto;height:54px;display:flex;align-items:center;gap:22px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+#plans-alaska .lname{display:flex;align-items:center;gap:9px;font:800 22px/1 PlansSans,sans-serif;letter-spacing:-.05em;margin-right:auto}
+#plans-alaska .appmark{width:28px;height:28px;border-radius:24%;background:url(assets/plans-icon.svg) center/cover;flex:none;box-shadow:0 1px 3px #15294123}
+#plans-alaska .llinks{display:flex;gap:24px;font-size:13px;font-weight:550;color:#2a3f55}
+#plans-alaska .llinks a:hover{color:var(--org-d)}
+#plans-alaska .soon{background:var(--navy);color:#fff;border-radius:980px;padding:5px 13px;font-size:12px;font-weight:600;white-space:nowrap}
+#plans-alaska #p-menu{display:none;width:40px;height:40px;place-items:center}
+
+/* hero: copy over three devices standing on the coast */
+#plans-alaska .hero{position:relative;isolation:isolate;background:linear-gradient(180deg,#fbf8f2 0%,#f6efe3 100%);overflow:hidden;padding-top:clamp(44px,5vw,76px)}
+#plans-alaska .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56%;z-index:-1;background:linear-gradient(180deg,#f6efe3 0%,rgba(246,239,227,0) 30%),url(assets/alaska-coast.webp) center 62%/cover no-repeat}
+#plans-alaska .hero .lede{font-size:clamp(18px,1.7vw,23px);line-height:1.42;color:#223951;max-width:26em;margin:18px auto 0;font-weight:500}
+#plans-alaska .ctas{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:26px}
+#plans-alaska .avail{color:#4d6274;font-size:14px;font-weight:550;margin-top:18px}
+#plans-alaska .trio{padding-bottom:36px!important}
+#plans-alaska .trio{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;margin-top:clamp(36px,4vw,56px);padding:0 16px}
+#plans-alaska .hero-phone{position:relative;z-index:2}
+#plans-alaska .hero-phone .phone{position:relative;right:auto;top:auto;inset:auto;transform:none;width:clamp(250px,23vw,330px);margin:0}
+/* the Lock Screen phone */
+#plans-alaska .lockphone{position:relative;z-index:1;width:clamp(210px,19vw,280px);aspect-ratio:1/2.07;padding:.6em;border-radius:3.3em;font-size:clamp(11px,1vw,15px);margin-right:clamp(14px,2.2vw,34px);margin-bottom:3%;background:linear-gradient(123deg,#c0c4c8,#3d4753 10%,#111922 23%,#92979a 48%,#2a3440 60%,#11151a 84%,#8a928e);box-shadow:0 26px 42px -10px #0018294d}
+#plans-alaska .lp-glass{position:relative;height:100%;border-radius:2.8em;overflow:hidden;background:#0b1430 url(assets/alaska-coast.webp) 30% center/cover;container-type:inline-size;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,sans-serif;text-align:center}
+#plans-alaska .lp-glass:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,34,.25),rgba(8,14,34,0) 40%,rgba(8,14,34,.35))}
+#plans-alaska .lp-sb{position:relative;display:flex;justify-content:space-between;align-items:center;height:12cqw;padding:0 7cqw;font-size:4.2cqw}
+#plans-alaska .lp-sb .isl{position:absolute;left:50%;top:2.6cqw;width:30cqw;height:8.6cqw;border-radius:9cqw;background:#000;transform:translateX(-50%)}
+#plans-alaska .lp-sb .r{display:flex;gap:1.2cqw}
+#plans-alaska .lp-sb .ic{width:4.2cqw;height:4.2cqw}
+#plans-alaska .lp-sb .bat{width:6.4cqw}
+#plans-alaska .lp-date{position:relative;font-size:5.4cqw;font-weight:600;margin-top:3cqw;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+#plans-alaska .lp-time{position:relative;font-size:27cqw;font-weight:650;line-height:1;letter-spacing:-.02em;margin-top:.5cqw;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+#plans-alaska .lp-la{position:absolute;left:4cqw;right:4cqw;bottom:22cqw}
+#plans-alaska .la.mini{max-width:none;padding:4cqw;gap:3cqw;border-radius:7cqw;background:rgba(18,22,34,.78);backdrop-filter:blur(8px);box-shadow:none;text-align:left}
+#plans-alaska .la.mini .ci{width:11cqw;height:11cqw}
+#plans-alaska .la.mini .ci .ic{width:5cqw;height:5cqw}
+#plans-alaska .la.mini .tx b{font-size:4.6cqw}
+#plans-alaska .la.mini .tx .dl{font-size:3.4cqw}
+#plans-alaska .la.mini .tx small{font-size:3.1cqw}
+#plans-alaska .la.mini .cd small{font-size:2.9cqw}
+#plans-alaska .la.mini .cd b{font-size:6.6cqw}
+#plans-alaska .la.mini .cd b.big{font-size:8.6cqw}
+#plans-alaska .lp-btns{position:absolute;left:8cqw;right:8cqw;bottom:7cqw;display:flex;justify-content:space-between}
+#plans-alaska .lp-btns i{width:12cqw;height:12cqw;border-radius:50%;background:rgba(30,36,52,.55);backdrop-filter:blur(6px)}
+/* the Watch, drawn plainly with a navy band */
+#plans-alaska .hwatch{position:relative;z-index:3;width:clamp(120px,11vw,160px);margin-left:clamp(14px,2.2vw,34px);margin-bottom:5%;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 18px 22px rgba(0,20,40,.35))}
+#plans-alaska .hw-band{width:62%;height:clamp(46px,4.4vw,64px);background:repeating-linear-gradient(0deg,#16284a 0 2px,#1d3359 2px 4px);border-radius:10px}
+#plans-alaska .hw-band.top{border-radius:14px 14px 4px 4px}
+#plans-alaska .hw-band.bottom{border-radius:4px 4px 14px 14px}
+#plans-alaska .hw-case{position:relative;width:100%;aspect-ratio:.84;border-radius:26%/22%;background:linear-gradient(140deg,#5a616c,#262b33 35%,#3b424c 70%,#1a1e24);padding:5.5%;container-type:inline-size}
+#plans-alaska .hw-crown{position:absolute;right:-5%;top:24%;width:6%;height:15%;border-radius:0 4px 4px 0;background:linear-gradient(#3b424c,#1a1e24)}
+#plans-alaska .hw-screen{height:100%;border-radius:22%/19%;background:#000;color:#fff;padding:12cqw 8cqw 6cqw;font-family:-apple-system,"SF Pro Text",PlansSans,sans-serif;line-height:1.2;text-align:left;overflow:hidden}
+#plans-alaska .hw-t{display:flex;justify-content:space-between;font-size:8.6cqw;font-weight:600}
+#plans-alaska .hw-t span{color:var(--org)}
+#plans-alaska .hw-dh{font-size:6.6cqw;font-weight:700;color:#9aa0ab;margin:4cqw 0 1cqw}
+#plans-alaska .hw-nx{font-size:6cqw;font-weight:700;color:var(--org);margin-top:1cqw}
+#plans-alaska .hw-r{display:flex;gap:4cqw;align-items:flex-start;padding:1.5cqw 0}
+#plans-alaska .hw-r .ic{width:8cqw;height:8cqw;margin-top:.8cqw}
+#plans-alaska .hw-r b{display:block;font-size:8.6cqw;font-weight:600}
+#plans-alaska .hw-r small{display:block;font-size:7.4cqw;color:#a7adb8}
+
+/* the tour */
+#plans-alaska .tour{padding:clamp(90px,10vw,140px) 0 40px}
+#plans-alaska .tour-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;margin-top:56px}
+#plans-alaska .fblock{min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+#plans-alaska .fblock .fic{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:#7a8794;margin-bottom:18px;transition:background .35s,color .35s}
+#plans-alaska .fblock .fic .lu{width:22px;height:22px}
+#plans-alaska .fblock h3{font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.04em;color:#8c96a3;transition:color .35s}
+#plans-alaska .fblock p{font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:#6b7684;margin-top:12px;max-width:26em;font-weight:500;transition:color .35s}
+#plans-alaska .fblock.on h3{color:var(--ink)}
+#plans-alaska .fblock.on p{color:var(--grey)}
+#plans-alaska .fblock.on .fic{background:#fff0e6;color:var(--org-d)}
+#plans-alaska .pslot.inline{display:none}
+#plans-alaska .stage-col{position:relative}
+#plans-alaska .stage-wrap{position:sticky;top:78px;height:min(690px,calc(100vh - 100px))}
+#plans-alaska .stage{position:absolute;inset:0;border-radius:30px;overflow:hidden;isolation:isolate;background:#2a5a78}
+#plans-alaska .stage:before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/alaska-coast.webp) center/cover no-repeat;opacity:.9}
+#plans-alaska .stage .pslot{position:absolute;inset:0;display:grid;place-items:center;align-content:center;padding:24px;opacity:0;transform:scale(.98);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+#plans-alaska .stage .pslot.on{opacity:1;transform:none;pointer-events:auto}
+#plans-alaska .pslot>*{width:min(100%,372px)}
+#plans-alaska .panel-cap{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#plans-alaska .stage .stage-nav{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#plans-alaska .souvenir{position:absolute;right:-14px;top:-18px;z-index:3;transform:rotate(9deg)}
+#plans-alaska .stamp{position:relative;width:92px;aspect-ratio:.88;padding:8px;filter:drop-shadow(0 3px 4px #19324733)}
+#plans-alaska .stamp:before{content:"";position:absolute;inset:0;background:#fffdf5;-webkit-mask:radial-gradient(circle at 3.5px 3.5px,transparent 2.5px,#000 2.8px) -3.5px -3.5px/7px 7px;mask:radial-gradient(circle at 3.5px 3.5px,transparent 2.5px,#000 2.8px) -3.5px -3.5px/7px 7px}
+#plans-alaska .stamp:after{content:"";display:block;position:absolute;inset:8px;background:url(assets/stamps.webp) var(--part,0%) center/313% 100%;transition:background-position .4s}
+
+/* cruise: the night scene */
+#plans-alaska .cruise{position:relative;isolation:isolate;background:var(--navy);color:#f5f7fb;padding:clamp(90px,10vw,140px) 0 clamp(240px,30vw,420px)}
+#plans-alaska .cruise:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--navy) 0%,rgba(11,20,48,.6) 42%,rgba(11,20,48,0) 72%),url(assets/whale-sunset.webp) 70% bottom/cover no-repeat}
+#plans-alaska .sea{width:min(100%,430px);margin:44px auto 0;text-align:left}
+#plans-alaska .sea .la{max-width:none;border:1px solid #ffffff22;background:rgba(14,20,36,.9)}
+#plans-alaska .sea label{display:flex;justify-content:space-between;font-size:14px;color:#c9d3e2;margin-top:22px}
+#plans-alaska .sea label strong{color:#fff;font-weight:650}
+#plans-alaska .sea input{width:100%;margin:10px 0 0;accent-color:var(--org);height:30px}
+
+/* devices */
+#plans-alaska .devices{background:var(--paper);padding:clamp(90px,10vw,140px) 0 clamp(70px,8vw,110px)}
+#plans-alaska .seg-pill{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#e9e3d8;border-radius:980px;padding:4px;margin:38px auto 32px}
+#plans-alaska .seg-pill button{border-radius:980px;padding:9px 18px;font-size:15px;font-weight:600;color:var(--ink);transition:background .25s,color .25s}
+#plans-alaska .seg-pill button[aria-pressed=true]{background:var(--navy);color:#fff}
+#plans-alaska .device-preview{background:#fff;border-radius:30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:40px;padding:40px 48px;min-height:440px;box-shadow:0 2px 14px rgba(16,41,67,.05)}
+#plans-alaska .device-copy h3{font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-.04em}
+#plans-alaska .device-copy p{color:var(--grey);font-size:19px;margin-top:12px;font-weight:500;line-height:1.4}
+
+/* privacy: navy band */
+#plans-alaska .privacy{background:var(--navy);color:#f5f7fb;padding:clamp(90px,10vw,140px) 0}
+#plans-alaska .privacy .subt{color:#c9d3e2}
+#plans-alaska .lockmark{width:76px;height:76px;margin:0 auto 26px;border-radius:22px;background:linear-gradient(160deg,#1A3A8C,#13224a);border:1px solid #ffffff22;color:#ffab78;display:grid;place-items:center}
+#plans-alaska .lockmark .lu{width:34px;height:34px}
+#plans-alaska .privacy .more{display:inline-block;margin-top:22px;font-size:18px;color:#ffab78}
+
+/* price */
+#plans-alaska .price{background:#fff;padding:clamp(90px,10vw,140px) 0}
+#plans-alaska .card{position:relative;background:#f9e6c8;border-radius:28px;max-width:640px;margin:46px auto 0;padding:40px 44px;text-align:left}
+#plans-alaska .card .lighthouse{--part:50%;position:absolute;right:26px;top:-26px;transform:rotate(9deg);width:84px}
+#plans-alaska .card-top{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding-bottom:22px;border-bottom:2px dashed #d8bb93;padding-right:90px}
+#plans-alaska .pplus-big{font:800 32px/1 PlansSans,sans-serif;letter-spacing:-.05em}
+#plans-alaska .amount{font:750 42px/1 PlansSans,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+#plans-alaska .amount small{font-size:16px;font-weight:550;color:var(--grey);letter-spacing:-.01em}
+#plans-alaska .card ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:13px;font-size:18px;font-weight:550}
+#plans-alaska .card li{display:flex;gap:12px;align-items:center}
+#plans-alaska .card li .lu{color:var(--org-d);stroke-width:2.6;width:20px;height:20px}
+#plans-alaska .fine{color:#6b7684;font-size:13px;margin-top:20px}
+#plans-alaska .invited{display:flex;justify-content:center;align-items:center;gap:10px;font-weight:650;margin-top:20px;font-size:17px}
+
+/* faq */
+#plans-alaska .faq{background:var(--paper);padding:clamp(90px,10vw,130px) 0}
+#plans-alaska .faq h2{margin-bottom:32px}
+#plans-alaska details{border-bottom:1px solid var(--line)}
+#plans-alaska details:first-child{border-top:1px solid var(--line)}
+#plans-alaska summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:clamp(18px,1.9vw,22px);font-weight:650;letter-spacing:-.02em;cursor:pointer}
+#plans-alaska summary::-webkit-details-marker{display:none}
+#plans-alaska summary:after{content:"+";font-size:28px;font-weight:300;color:var(--grey);transition:transform .3s}
+#plans-alaska summary:hover,#plans-alaska details[open] summary{color:var(--org-d)}
+#plans-alaska details[open] summary:after{transform:rotate(45deg)}
+#plans-alaska details p{color:var(--grey);font-size:17px;padding:0 40px 24px 0;line-height:1.6}
+
+/* support and footer */
+#plans-alaska .support{background:#fff;padding:clamp(80px,9vw,120px) 0}
+#plans-alaska .support .pill{margin-top:26px}
+#plans-alaska .foot{background:var(--navy);color:#c6d3e2;padding:24px 0 36px;font-size:12.5px;line-height:1.5}
+#plans-alaska .fn{padding-bottom:14px;border-bottom:1px solid #ffffff22}
+#plans-alaska .frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:14px}
+#plans-alaska .flinks{display:flex;flex-wrap:wrap}
+#plans-alaska .flinks a{padding:0 10px;border-left:1px solid #ffffff33}
+#plans-alaska .flinks a:first-child{border-left:0;padding-left:0}
+#plans-alaska .flinks a:hover{color:#fff;text-decoration:underline}
+
+@media(max-width:900px){
+  #plans-alaska .tour-grid{grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:30px}
+  #plans-alaska .device-preview{grid-template-columns:minmax(0,1fr);text-align:center;padding:30px 20px 36px}
+}
+@media(max-width:730px){
+  #plans-alaska .llinks{display:none;position:absolute;top:54px;left:0;right:0;flex-direction:column;gap:0;background:rgba(250,248,243,.98);padding:6px max(5vw,16px) 14px;font-size:17px;border-bottom:1px solid rgba(16,41,67,.1)}
+  #plans-alaska .llinks.open{display:flex}
+  #plans-alaska .llinks a{padding:12px 0;border-top:1px solid rgba(16,41,67,.08)}
+  #plans-alaska .llinks a:first-child{border-top:0}
+  #plans-alaska #p-menu{display:grid}
+  #plans-alaska .soon{display:none}
+  #plans-alaska .hero:after{height:44%}
+  #plans-alaska .trio{margin-top:30px;padding:0}
+  #plans-alaska .lockphone{width:41vw;font-size:9px;margin-right:3vw;margin-bottom:5vw}
+  #plans-alaska .hero-phone .phone{width:47vw;font-size:10px}
+  #plans-alaska .hwatch{display:none}
+  #plans-alaska .tour-grid{display:block;margin-top:24px}
+  #plans-alaska .stage-col{display:none}
+  #plans-alaska .fblock{min-height:0;padding:40px 0}
+  #plans-alaska .fblock h3{color:var(--ink)}
+  #plans-alaska .fblock p{color:var(--grey)}
+  #plans-alaska .fblock .fic{background:#fff0e6;color:var(--org-d)}
+  #plans-alaska .pslot.inline{display:block;margin-top:22px;padding:22px 14px;border-radius:24px;background:#2a5a78 url(assets/alaska-coast.webp) center/cover}
+  #plans-alaska .pslot.inline>*{margin-left:auto;margin-right:auto}
+  #plans-alaska .card{padding:30px 22px 26px}
+  #plans-alaska .card .lighthouse{width:64px;right:14px;top:-22px}
+  #plans-alaska .card-top{padding-right:60px}
+  #plans-alaska .seg-pill button{padding:8px 12px;font-size:14px}
+}
+
+/* Lock Screen widget, and the torch and camera */
+#plans-alaska .lp-wid{position:relative;width:58cqw;margin:4cqw auto 0;padding:3.4cqw 4.4cqw;border-radius:5.5cqw;background:rgba(22,32,58,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:left;font-size:5cqw;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+#plans-alaska .lp-wid b{display:flex;align-items:center;gap:1.4cqw;font-weight:600}
+#plans-alaska .lp-wid b .ic{width:4.4cqw;height:4.4cqw;flex:none}
+#plans-alaska .lp-wid span{display:block;opacity:.8;font-weight:500}
+#plans-alaska .lp-btns i{display:grid;place-items:center;color:#fff}
+#plans-alaska .lp-btns i .ic{width:5.4cqw;height:5.4cqw}
+
+/* highlights: tabs over one large card */
+#plans-alaska .hl-tabs{margin:34px auto 30px}
+#plans-alaska .hl-card{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px;align-items:center;padding:52px 56px;min-height:600px;background:#1d4664}
+#plans-alaska .hl-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,22,44,.86) 0%,rgba(9,22,44,.55) 45%,rgba(9,22,44,.15) 100%),url(assets/alaska-coast.webp) center/cover no-repeat}
+#plans-alaska .hl-text{color:#fff;max-width:28em}
+#plans-alaska .hl-text .fic{width:48px;height:48px;border-radius:14px;background:rgba(255,122,61,.18);color:#ffab78;display:grid;place-items:center;margin-bottom:20px}
+#plans-alaska .hl-text .fic .lu{width:24px;height:24px}
+#plans-alaska .hl-text h3{font:720 clamp(32px,3.6vw,48px)/1.05 PlansSans,-apple-system,sans-serif;letter-spacing:-.045em}
+#plans-alaska .hl-text p{font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:#dbe4ee;margin-top:14px;font-weight:500}
+#plans-alaska .hl-panel{display:grid;justify-items:center;align-content:center}
+#plans-alaska .hl-panel>*{width:min(100%,372px)}
+#plans-alaska .hl-panel .panel-cap{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#plans-alaska .hl-panel .stage-nav{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#plans-alaska .tour{padding-bottom:clamp(80px,9vw,120px)}
+
+/* the Live Activity and its slider, inside the devices card */
+#plans-alaska .device-drawing .sea{width:min(100%,380px);margin:0}
+#plans-alaska .device-drawing .sea label{color:var(--grey)}
+#plans-alaska .device-drawing .sea label strong{color:var(--ink)}
+
+@media(max-width:900px){
+  #plans-alaska .hl-card{grid-template-columns:minmax(0,1fr) minmax(0,340px);padding:36px 28px;gap:24px}
+}
+@media(max-width:730px){
+  #plans-alaska .hl-card{display:block;padding:28px 16px 22px;border-radius:24px;min-height:0}
+  #plans-alaska .hl-card:before{background:linear-gradient(180deg,rgba(9,22,44,.82) 0%,rgba(9,22,44,.5) 40%,rgba(9,22,44,.25) 100%),url(assets/alaska-coast.webp) center/cover no-repeat}
+  #plans-alaska .hl-text{margin-bottom:22px;text-align:center}
+  #plans-alaska .hl-text .fic{margin-left:auto;margin-right:auto}
+  #plans-alaska .hl-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:100%;margin:26px auto 22px;scrollbar-width:none;scroll-snap-type:x proximity}
+  #plans-alaska .hl-tabs::-webkit-scrollbar{display:none}
+  #plans-alaska .hl-tabs button{flex:none;scroll-snap-align:start}
+}
+
+/* the feature's glyph, in the app's colours */
+#plans-alaska .hl-text h3{display:flex;align-items:center;gap:16px}
+#plans-alaska .fsq{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#plans-alaska .fsq .ic{width:28px;height:28px}
+/* Live Activity moments */
+#plans-alaska .la-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px;background:#ece6db;border-radius:16px;padding:4px}
+#plans-alaska .la-pick button{border-radius:12px;padding:8px 6px;text-align:center;line-height:1.2;color:var(--ink)}
+#plans-alaska .la-pick button b{display:block;font-size:15px;font-weight:700}
+#plans-alaska .la-pick button span{display:block;font-size:12px;color:var(--grey)}
+#plans-alaska .la-pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+#plans-alaska .la-pick button[aria-pressed=true] span{color:#c9d3e2}
+#plans-alaska .la-cap{font-size:14px;color:var(--grey);margin-top:10px;text-align:center}
+/* CarPlay rows that open */
+#plans-alaska .cp .cr{width:100%;text-align:left;cursor:pointer;border:0;color:#fff;font:inherit}
+#plans-alaska .cp .cr:hover{background:#2c2c2e}
+#plans-alaska .cp .cr .tx{display:block}
+#plans-alaska .cp .cpb{font-size:13px;font-weight:600;color:#0a84ff;background:#1c1c1e;border-radius:9px;padding:5px 10px}
+#plans-alaska .cp .cpback{display:flex;align-items:center;gap:2px;color:#0a84ff;font-size:15px;font-weight:600}
+#plans-alaska .cp .cpback .lu{width:16px;height:16px}
+#plans-alaska .cp .cpd{padding:2px 14px}
+#plans-alaska .cpt{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:700;margin:2px 0 8px}
+#plans-alaska .cpt .ic{width:20px;height:20px}
+#plans-alaska .cpkv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;border-top:1px solid #2c2c2e}
+#plans-alaska .cpkv span:first-child{color:#8e8e93}
+#plans-alaska .cpbtns{display:flex;gap:8px;margin-top:10px}
+#plans-alaska .cpbtns span{flex:1;text-align:center;white-space:nowrap;background:#2c2c2e;border-radius:10px;padding:8px;font-size:13px;font-weight:600}
+#plans-alaska .cpbtns .go{background:#0a84ff}
+@media(max-width:730px){
+  #plans-alaska .fsq{width:42px;height:42px;border-radius:12px}
+  #plans-alaska .fsq .ic{width:22px;height:22px}
+  #plans-alaska .hl-text h3{justify-content:center}
+  #plans-alaska .cp{aspect-ratio:auto;min-height:250px}
+  #plans-alaska .cpbtns span{font-size:12px;padding:7px 4px}
+}
+
+
+/* ===== Plans app UI, drawn to match the real app (dark appearance) ===== */
+#plans-alaska{
+  --a-bg:#0b1430; --a-bg2:#0e1938; --a-card:#141e3b; --a-card2:#1a2850; --a-sep:rgba(255,255,255,.09);
+  --a-ink:#f1f3f9; --a-sub:#8f99b6; --a-dim:#5f6a88;
+  --c-flight:#6fa8ff; --c-stay:#a79df3; --c-transit:#4fcf80; --c-activity:#52cdc2; --c-food:#ee80b0;
+  --c-cruise:#5ba8e8; --c-gold:#E8A84A; --c-org:#FF7A3D; --c-sea:#86b9e0; --trip:#2a7392;
+}
+#plans-alaska .ic{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.14em}
+#plans-alaska .lu{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle;display:inline-block}
+
+/* the handset */
+#plans-alaska .phone{position:absolute;right:6.2%;top:3.5%;width:clamp(257px,22.8vw,370px);aspect-ratio:1/2.07;padding:.66em;border-radius:3.48em;font-size:clamp(12.25px,1.085vw,17.6px);background:linear-gradient(123deg,#c0c4c8,#3d4753 10%,#111922 23%,#92979a 48%,#2a3440 60%,#11151a 84%,#8a928e);box-shadow:0 1px 1px 1px #4a463f,0 8px 8px #02253720,0 26px 42px -7px #0018294d,0 54px 72px -20px #0525396b;transform:rotate(4deg);z-index:2}
+#plans-alaska .phone:before{position:absolute;content:"";inset:.18em;border-radius:3.34em;background:#06090c;box-shadow:inset 0 0 0 1px #000,0 0 0 1px #ffffff42}
+#plans-alaska .phone:after{position:absolute;content:"";width:.21em;height:2.5em;background:#404753;border-radius:4px;left:-.16em;top:10.75em;box-shadow:0 3.2em #384354,0 -3.55em #555b65}
+#plans-alaska .phone-glass{position:relative;height:100%;border-radius:2.9em;overflow:hidden;background:var(--a-bg);container-type:inline-size}
+/* 1em inside the screen = 17pt on a 402pt-wide iPhone */
+#plans-alaska .scr{position:absolute;inset:0;font:400 4.23cqw/1.28 -apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,"Helvetica Neue",sans-serif;color:var(--a-ink);letter-spacing:-.01em;display:flex;flex-direction:column;overflow:hidden;text-align:left}
+#plans-alaska .scr *{box-sizing:border-box}
+#plans-alaska .scr button{font:inherit;color:inherit;cursor:pointer}
+#plans-alaska .sb{height:3.15em;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 1.65em 0 2.2em;font-weight:600;position:relative;z-index:3}
+#plans-alaska .sb .isl{position:absolute;left:50%;top:.62em;width:7.3em;height:2.1em;border-radius:2em;background:#000;transform:translateX(-50%)}
+#plans-alaska .sb .r{display:flex;gap:.3em;align-items:center}
+#plans-alaska .sb .r .ic{width:1em;height:1em}
+#plans-alaska .sb .r .bat{width:1.55em}
+#plans-alaska .scr .body{flex:1;min-height:0;overflow:hidden;position:relative}
+#plans-alaska .scr .pad{padding:0 .94em}
+
+/* tab bar: the floating capsule */
+#plans-alaska .tabbar{position:absolute;left:1.1em;right:1.1em;bottom:1.45em;height:3.7em;border-radius:2em;background:rgba(28,38,70,.94);border:1px solid rgba(255,255,255,.1);display:flex;padding:.22em;z-index:4;box-shadow:0 .6em 1.6em rgba(0,0,0,.35)}
+#plans-alaska .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12em;font-size:.6em;font-weight:600;color:#e6e9f2;border-radius:1.8em;letter-spacing:0}
+#plans-alaska .tabbar button .ic{width:2.35em;height:2.35em}
+#plans-alaska .tabbar button[aria-pressed=true]{background:rgba(9,15,34,.75);color:var(--c-org)}
+#plans-alaska .homebar{position:absolute;left:50%;bottom:.42em;width:8em;height:.3em;border-radius:1em;background:rgba(255,255,255,.75);transform:translateX(-50%);z-index:5}
+
+/* trip header */
+#plans-alaska .th{position:relative;padding:.1em .94em .8em;background:linear-gradient(180deg,color-mix(in srgb,var(--trip) 70%,#0b1430) 0%,color-mix(in srgb,var(--trip) 22%,#0b1430) 72%,var(--a-bg) 100%);margin-top:-3.15em;padding-top:3.3em}
+#plans-alaska .th .nav{display:flex;justify-content:space-between;align-items:center;height:2.4em}
+#plans-alaska .th .back{display:flex;align-items:center;gap:.25em;font-size:1em}
+#plans-alaska .th .back .ic{width:1.1em;height:1.1em}
+#plans-alaska .th .navr{display:flex;gap:.85em}
+#plans-alaska .th .navr .ic{width:1.65em;height:1.65em;color:#e8ecf6}
+#plans-alaska .th .tt{display:flex;justify-content:space-between;align-items:center;margin:.45em 0 .75em}
+#plans-alaska .th h4{font-size:2em;font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0}
+#plans-alaska .th .tt p{font-size:.765em;color:#c3cbe0;margin:.25em 0 0}
+#plans-alaska .ring{width:4.3em;height:4.3em;flex:none;display:grid;place-items:center;text-align:center;position:relative}
+#plans-alaska .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#plans-alaska .ring small{display:block;font-size:.62em;font-weight:600;line-height:1}
+#plans-alaska .ring b{display:block;font-size:1.35em;font-weight:700;line-height:1.05}
+#plans-alaska .seg2{display:flex;background:rgba(8,16,40,.55);border:1px solid rgba(160,190,255,.22);border-radius:1.1em;padding:.18em}
+#plans-alaska .seg2 button{flex:1;text-align:center;font-size:.88em;font-weight:500;padding:.42em 0;border-radius:.95em;color:#8fb4ff}
+#plans-alaska .seg2 button[aria-pressed=true]{background:#fff;color:#0b1430;font-weight:600}
+
+/* the timeline */
+#plans-alaska .earlier{display:flex;justify-content:space-between;align-items:center;background:var(--a-card);border-radius:.9em;padding:.62em .85em;color:var(--a-sub);font-size:.9em;margin:.6em 0 .55em}
+#plans-alaska .earlier .ic{width:.9em;height:.9em}
+#plans-alaska .dayc{background:var(--a-card);border-radius:1em;padding:0 .85em;margin-bottom:.55em}
+#plans-alaska .dayh{display:flex;justify-content:space-between;align-items:center;width:100%;padding:.7em 0;font-size:.88em;font-weight:600;color:#c9d0e2;text-align:left}
+#plans-alaska .dayh .w{display:flex;align-items:center;gap:.35em;font-weight:600;white-space:nowrap}
+#plans-alaska .dayh .w .ic{width:1.1em;height:1.1em}
+#plans-alaska .dayh .w .ic.ch{width:.85em;height:.85em;color:var(--a-sub)}
+#plans-alaska .dayc.shut .dayh{color:var(--a-sub)}
+#plans-alaska .ev{display:flex;gap:.7em;align-items:flex-start;padding:.62em 0;border-top:1px solid var(--a-sep)}
+#plans-alaska .ev>.ic{width:1.2em;height:1.2em;margin-top:.08em}
+#plans-alaska .ev .tx{flex:1;min-width:0}
+#plans-alaska .ev .tx b{display:block;font-weight:600;font-size:1em;line-height:1.2}
+#plans-alaska .ev .tx small{display:block;font-size:.72em;font-weight:600;margin-top:.18em;letter-spacing:.01em}
+#plans-alaska .ev .tm{text-align:right;font-weight:600;white-space:nowrap}
+#plans-alaska .ev .tm small{display:block;font-size:.66em;color:var(--a-sub);font-weight:500;margin-top:.1em}
+#plans-alaska .ev.past{opacity:.42}
+#plans-alaska .nx{display:table;font-size:.62em;font-weight:800;border-radius:1em;padding:.08em .6em;margin-top:.3em;color:#07122b!important;background:var(--k)}
+#plans-alaska .addto{padding:.55em 0 .8em;text-align:right;color:var(--a-sub);font-size:.88em;border-top:1px solid var(--a-sep)}
+#plans-alaska .k-flight{--k:var(--c-flight);color:var(--c-flight)} #plans-alaska .k-stay{--k:var(--c-stay);color:var(--c-stay)}
+#plans-alaska .k-transit{--k:var(--c-transit);color:var(--c-transit)} #plans-alaska .k-activity{--k:var(--c-activity);color:var(--c-activity)}
+#plans-alaska .k-food{--k:var(--c-food);color:var(--c-food)} #plans-alaska .k-cruise{--k:var(--c-cruise);color:var(--c-cruise)}
+#plans-alaska .gold{color:var(--c-gold)!important} #plans-alaska .sea{color:var(--c-sea)!important} #plans-alaska .sub{color:var(--a-sub)!important}
+
+/* Today */
+#plans-alaska .greet{font-size:1em;margin:.85em 0 .15em}
+#plans-alaska .sunl{display:flex;align-items:center;gap:.4em;font-size:.88em;color:#c9d0e2;margin-bottom:.7em}
+#plans-alaska .sunl .ic{width:1.2em;height:1.2em;color:#c9d0e2}
+#plans-alaska .hb{display:flex;align-items:center;gap:.6em;background:var(--a-card);border-radius:.95em;padding:.6em .8em;margin-bottom:.55em}
+#plans-alaska .hb .ic{width:1.25em;height:1.25em;color:var(--c-cruise)}
+#plans-alaska .hb .tx{flex:1;min-width:0}
+#plans-alaska .hb .tx small{display:block;font-size:.62em;font-weight:700;letter-spacing:.07em;color:#8fb0d6}
+#plans-alaska .hb .tx b{font-weight:600}
+#plans-alaska .hb .dl{text-align:right;font-weight:700;color:var(--c-gold)}
+#plans-alaska .hb .dl small{display:block;font-size:.62em;font-weight:600;opacity:.85}
+#plans-alaska .upn{background:var(--a-card2);border-radius:1em;padding:.75em .9em .85em;margin-bottom:.55em}
+#plans-alaska .upn .lab{color:#c2cbe4;font-size:1em;margin-bottom:.2em}
+#plans-alaska .upn .r{display:flex;gap:.6em;align-items:flex-start}
+#plans-alaska .upn .r .ic{width:1.4em;height:1.4em;margin-top:.1em}
+#plans-alaska .upn b{display:block;font-size:1.2em;font-weight:700}
+#plans-alaska .upn small{display:block;font-size:.76em;color:#b9c3dc;margin:.1em 0 .25em}
+#plans-alaska .upn .when{font-size:.9em;font-weight:600}
+#plans-alaska .grp{background:var(--a-card);border-radius:1em;padding:0 .85em}
+#plans-alaska .grp .ev:first-child{border-top:0}
+#plans-alaska .grp .note{display:flex;gap:.6em;align-items:center;padding:.62em 0;border-top:1px solid var(--a-sep);color:#c9d0e2;font-size:.9em}
+#plans-alaska .grp .note .ic{width:1.1em;height:1.1em;color:var(--a-sub)}
+
+/* Home */
+#plans-alaska .hm-top{display:flex;justify-content:space-between;align-items:center;margin:.5em 0 .9em}
+#plans-alaska .wm{font-weight:800;font-size:1.3em;letter-spacing:.02em}
+#plans-alaska .wm i{font-style:normal;color:var(--c-org)}
+#plans-alaska .plusb{width:1.85em;height:1.85em;border-radius:50%;background:rgba(255,122,61,.18);display:grid;place-items:center;color:var(--c-org)}
+#plans-alaska .plusb .ic{width:1em;height:1em}
+#plans-alaska .tcard{display:block;width:100%;border-radius:1.2em;padding:1em 1em .85em;background:linear-gradient(150deg,color-mix(in srgb,var(--trip) 85%,#fff 6%),color-mix(in srgb,var(--trip) 40%,#0b1430));border:1px solid rgba(255,255,255,.12);text-align:left}
+#plans-alaska .tcard .t1{display:flex;justify-content:space-between;align-items:center}
+#plans-alaska .tcard h5{font-size:1.65em;font-weight:700;margin:0;letter-spacing:-.02em}
+#plans-alaska .tcard p{margin:.25em 0 0;font-size:.82em;color:#d5e3ee}
+#plans-alaska .tcard .stats{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.16);margin-top:.85em;padding-top:.65em;font-size:.82em}
+#plans-alaska .tcard .stats span{display:flex;align-items:center;gap:.35em}
+#plans-alaska .tcard .stats .ic{color:var(--c-org);width:1.1em;height:1.1em}
+#plans-alaska .later{font-size:1em;font-weight:600;margin:1em 0 .45em}
+#plans-alaska .lcard{display:flex;justify-content:space-between;align-items:center;border-radius:1em;padding:.7em .9em;background:#3a2a52}
+#plans-alaska .lcard b{display:block;font-weight:600}
+#plans-alaska .lcard small{display:block;font-size:.76em;color:#cfc4e4}
+#plans-alaska .lcard .n{text-align:right;color:#e6a1d6;font-weight:700;font-size:1.25em;line-height:1}
+#plans-alaska .lcard .n small{color:#cfc4e4;font-weight:500;font-size:.6em}
+
+/* lists: To-do, Pack */
+#plans-alaska .lt{font-size:1.75em;font-weight:700;letter-spacing:-.02em;margin:.35em 0 .1em}
+#plans-alaska .pick{display:inline-flex;align-items:center;gap:.25em;color:#c9d0e2;font-size:.9em;margin-top:.4em}
+#plans-alaska .pick .ic{width:.75em;height:.75em}
+#plans-alaska .prog{display:flex;align-items:center;gap:.6em;font-size:.78em;color:var(--a-sub);margin:.35em 0 .8em}
+#plans-alaska .prog .bar{flex:1;height:.42em;border-radius:1em;background:#222d4f;overflow:hidden}
+#plans-alaska .prog .bar i{display:block;height:100%;background:var(--trip);border-radius:inherit;transition:width .3s}
+#plans-alaska .sec{font-weight:700;font-size:.95em;margin:.75em 0 .4em;white-space:nowrap;gap:.5em;display:flex;justify-content:space-between;align-items:center}
+#plans-alaska .sec .cnt{font-size:.72em;font-weight:700;border-radius:1em;padding:.1em .6em;background:#25304f;color:#c9d0e2}
+#plans-alaska .lc{background:var(--a-card);border-radius:1em;padding:0 .85em}
+#plans-alaska .it{display:flex;align-items:center;gap:.6em;width:100%;padding:.62em 0;border-top:1px solid var(--a-sep);text-align:left}
+#plans-alaska .it:first-child{border-top:0}
+#plans-alaska .it .tx{flex:1;min-width:0}
+#plans-alaska .it .tx small{display:block;font-size:.72em;color:var(--c-org);margin-top:.12em}
+#plans-alaska .it .tx small.ok{color:var(--a-sub)}
+#plans-alaska .it>.ic{width:1.35em;height:1.35em;color:#5c6890}
+#plans-alaska .it[aria-pressed=true]>.ic{color:var(--trip)}
+#plans-alaska .it[aria-pressed=true] .tx>span{color:var(--a-sub)}
+#plans-alaska .addrow{padding:.6em 0;color:var(--a-sub);border-top:1px solid var(--a-sep);font-size:.92em}
+
+/* You */
+#plans-alaska .yrow{display:flex;align-items:center;gap:.7em;padding:.62em 0;border-top:1px solid var(--a-sep)}
+#plans-alaska .yrow:first-child{border-top:0}
+#plans-alaska .yrow .sq{width:1.85em;height:1.85em;border-radius:.5em;display:grid;place-items:center;flex:none}
+#plans-alaska .yrow .sq .ic{width:1.1em;height:1.1em}
+#plans-alaska .yrow .tx{flex:1;min-width:0}
+#plans-alaska .yrow .tx b{display:block;font-weight:600}
+#plans-alaska .yrow .tx small{display:block;font-size:.74em;color:var(--a-sub)}
+#plans-alaska .yrow>.ic{width:.8em;height:.8em;color:var(--a-dim)}
+#plans-alaska .ygrp{font-size:.82em;font-weight:600;color:var(--a-sub);margin:.9em 0 .4em}
+#plans-alaska .pplus{font-weight:800}
+#plans-alaska .pplus i{font-style:normal;color:var(--c-org)}
+
+/* ===== the feature tour: a screen of the app in a card ===== */
+#plans-alaska .sample{width:min(100%,372px);position:relative}
+#plans-alaska .app-panel{background:var(--a-bg);color:var(--a-ink);box-shadow:0 15px 46px #081a3640,inset 0 1px 0 #ffffff1c;padding:18px 16px 16px;border-radius:28px;font:400 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,sans-serif;letter-spacing:-.01em;--trip:#2a7392}
+#plans-alaska .app-panel .scrbit{font-size:16px}
+#plans-alaska .panel-cap{font:600 12px/1.2 PlansSans,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7f9ab6;margin:0 2px 10px}
+#plans-alaska .stage-nav{display:flex;justify-content:space-between;margin-top:12px;font:650 14px/1 PlansSans,sans-serif;color:#24557a}
+#plans-alaska .stage-nav button{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 4px}
+#plans-alaska .stage-nav button:hover{color:var(--orange)}
+#plans-alaska .stage-nav .lu{width:16px;height:16px}
+#plans-alaska .mini-tabs{display:flex;gap:4px;padding:3px;background:rgba(8,16,40,.6);border:1px solid rgba(160,190,255,.18);border-radius:12px;margin:0 0 12px}
+#plans-alaska .mini-tabs button{flex:1;text-align:center;font-weight:600;font-size:14px;line-height:32px;color:#8fb4ff;border-radius:10px}
+#plans-alaska .mini-tabs button[aria-pressed=true]{background:#fff;color:#0b1430}
+#plans-alaska .tg{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;border-top:1px solid var(--a-sep);text-align:left}
+#plans-alaska .tg:first-child{border-top:0}
+#plans-alaska .tg .tx{flex:1}
+#plans-alaska .tg .tx b{display:block;font-weight:600;font-size:16px}
+#plans-alaska .tg .tx small{display:block;font-size:13px;color:var(--a-sub);margin-top:2px}
+#plans-alaska .tg .sw{width:46px;height:28px;border-radius:20px;background:#39425c;padding:2px;flex:none;display:flex;transition:background .15s}
+#plans-alaska .tg .sw:before{content:"";width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px #0004}
+#plans-alaska .tg[aria-pressed=true] .sw{background:#34c759}
+#plans-alaska .tg[aria-pressed=true] .sw:before{transform:translateX(18px)}
+#plans-alaska .tg .val{color:var(--a-sub);font-size:15px}
+#plans-alaska .notif{background:rgba(48,58,86,.92);border-radius:18px;padding:10px 12px;display:flex;gap:10px;margin-top:8px;color:#fff}
+#plans-alaska .notif .appi{width:30px;height:30px;border-radius:7px;background:url(assets/plans-icon.svg) center/cover;flex:none}
+#plans-alaska .notif .tx{flex:1;min-width:0;font-size:14px;line-height:1.3}
+#plans-alaska .notif .tx b{display:flex;justify-content:space-between;font-weight:600}
+#plans-alaska .notif .tx b span{font-weight:400;color:#c3c9d8;font-size:12px}
+#plans-alaska .q{font-size:22px;font-weight:700;margin:4px 0 4px;letter-spacing:-.02em}
+#plans-alaska .qsub{font-size:14px;color:var(--a-sub);margin-bottom:12px}
+#plans-alaska .qev{background:var(--a-card);border-radius:14px;padding:12px;margin-bottom:12px}
+#plans-alaska .qev b{display:block;font-weight:600}
+#plans-alaska .qev small{display:block;font-size:13px;color:var(--a-sub);margin-top:2px}
+#plans-alaska .answers{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#plans-alaska .answers button{background:var(--a-card);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px}
+#plans-alaska .answers button .ic{width:18px;height:18px}
+#plans-alaska .answers button.leave{grid-column:1/-1;justify-content:center;color:#c9d0e2;font-weight:500}
+#plans-alaska .answers button[aria-pressed=true]{outline:2px solid var(--c-org)}
+#plans-alaska .skipq{display:block;margin:12px auto 0;color:#8fb4ff;font-size:14px}
+#plans-alaska .cta{display:block;width:100%;background:var(--c-org);color:#1d0d03;border-radius:14px;padding:13px;text-align:center;font-weight:700;font-size:16px;margin-top:14px}
+#plans-alaska .linkline{display:block;text-align:center;color:#8fb4ff;font-size:14px;margin-top:10px}
+#plans-alaska .sheet-h{font-size:20px;font-weight:700;margin:2px 0 12px;letter-spacing:-.02em}
+#plans-alaska .inv{display:flex;gap:12px;align-items:flex-start;padding:7px 0;font-size:15px;line-height:1.3}
+#plans-alaska .inv .ic{width:20px;height:20px;color:#c9d0e2;margin-top:1px}
+#plans-alaska .pdf{background:#fbfaf6;color:#17233a;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.55;margin-bottom:10px;box-shadow:inset 0 0 0 1px #0000000d}
+#plans-alaska .pdf h6{font-size:15px;margin:0 0 2px;font-weight:700}
+#plans-alaska .pdf .pd{color:#6b7488;font-size:11.5px;margin-bottom:6px}
+#plans-alaska .pdf .pr{display:flex;gap:10px}
+#plans-alaska .pdf .pr span:first-child{width:62px;flex:none;color:#4a5670}
+#plans-alaska .pdf .ref{color:#a3461d;font-weight:600}
+#plans-alaska .pdf .nt{color:#566079;font-style:italic}
+#plans-alaska .alsoinc{font-size:13px;font-weight:600;color:var(--a-sub);margin:4px 0 0}
+
+/* ===== the Live Activity, as the app draws it ===== */
+#plans-alaska .la{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;background:rgba(18,22,34,.92);box-shadow:0 15px 50px #00142d3d,inset 0 1px 1px #fff2;color:#fff;width:100%;max-width:360px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,sans-serif;line-height:1.25;text-align:left}
+#plans-alaska .la .ci{width:42px;height:42px;border-radius:50%;background:rgba(232,168,74,.18);border:1px solid rgba(232,168,74,.35);display:grid;place-items:center;color:var(--c-gold);flex:none}
+#plans-alaska .la .ci .ic{width:19px;height:19px}
+#plans-alaska .la .tx{flex:1;min-width:0}
+#plans-alaska .la .tx b{display:block;font-size:16px;font-weight:700}
+#plans-alaska .la .tx .dl{display:block;font-size:12px;font-weight:600;color:var(--c-gold)}
+#plans-alaska .la .tx small{display:block;font-size:11px;color:rgba(255,255,255,.7)}
+#plans-alaska .la .cd{text-align:right;color:var(--c-gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+#plans-alaska .la .cd small{display:block;font-size:10px;font-weight:600;opacity:.85}
+#plans-alaska .la .cd b{font:800 22px/1.05 ui-rounded,-apple-system,"SF Pro Rounded",PlansSans,sans-serif}
+#plans-alaska .la .cd b.big{font-size:30px}
+#plans-alaska .lsnote{font-size:13px;color:#cbd8e6;margin-top:10px}
+
+/* ===== device drawings ===== */
+#plans-alaska .device-drawing{display:grid;place-items:center;min-height:360px;padding:10px 8px;min-width:0}
+/* watch */
+#plans-alaska .watchband{width:150px;height:360px;background:repeating-linear-gradient(0deg,#122438 0,#172d43 2px,#27405a 3px);display:grid;align-items:center;justify-content:center;border-radius:14px}
+#plans-alaska .wscr{width:206px;height:250px;border-radius:52px;background:#000;border:5px solid #3d424a;box-shadow:inset 0 0 0 5px #08090b,0 0 0 2px #111722,0 11px 23px #0b234636;position:relative;color:#fff;padding:20px 15px 14px;font-family:-apple-system,"SF Pro Text",PlansSans,sans-serif;line-height:1.25;overflow:hidden;text-align:left}
+#plans-alaska .wscr:before{position:absolute;content:"";right:-13px;top:52px;width:8px;height:37px;border-radius:0 5px 5px 0;background:repeating-linear-gradient(#152535,#6e7883 2px)}
+#plans-alaska .wscr .wt{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;margin-bottom:6px}
+#plans-alaska .wscr .wt span{color:var(--c-org)}
+#plans-alaska .wscr .dh{font-size:11px;font-weight:700;color:#9aa0ab;margin:6px 0 2px}
+#plans-alaska .wscr .nxl{font-size:10px;font-weight:700;color:var(--c-org);margin-top:4px}
+#plans-alaska .wscr .wr{display:flex;gap:8px;align-items:flex-start;padding:5px 0}
+#plans-alaska .wscr .wr .ic{width:16px;height:16px;margin-top:1px}
+#plans-alaska .wscr .wr b{display:block;font-size:15px;font-weight:600;line-height:1.2}
+#plans-alaska .wscr .wr small{display:block;font-size:12.5px;color:#a7adb8}
+/* widgets */
+#plans-alaska .wgrid{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+#plans-alaska .wid{width:min(100%,338px);border-radius:22px;background:#0b0f1d;color:#fff;padding:16px 16px 14px;box-shadow:0 16px 30px #0c32522b;font-family:-apple-system,"SF Pro Text",PlansSans,sans-serif;line-height:1.25;text-align:left}
+#plans-alaska .wid .wh{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+#plans-alaska .wid .wh span{display:flex;align-items:center;gap:6px}
+#plans-alaska .wid .wh .ic{width:15px;height:15px;color:var(--c-org)}
+#plans-alaska .wid .wh small{color:#a7adbb;font-size:12px;font-weight:500}
+#plans-alaska .wid .tdy{display:flex;align-items:center;gap:8px;font-size:11px;color:#a7adbb;margin:9px 0 2px}
+#plans-alaska .wid .tdy:after{content:"";flex:1;height:1px;background:#ffffff1f}
+#plans-alaska .wid .wr{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:15px;font-weight:500}
+#plans-alaska .wid .wr .ic{width:17px;height:17px}
+#plans-alaska .wid .wr span{flex:1}
+#plans-alaska .wid .wr b{font-weight:600}
+#plans-alaska .wid .more{font-size:11.5px;color:#a7adbb;margin-top:2px}
+#plans-alaska .wid .route{position:relative;margin-top:12px;height:18px}
+#plans-alaska .wid .route svg{width:100%;height:18px;display:block}
+#plans-alaska .wid .rd{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;color:#c9cdd8;letter-spacing:.04em}
+#plans-alaska .lockw{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#plans-alaska .lockw .rect{width:162px;border-radius:16px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;padding:9px 12px;font:500 13px/1.25 -apple-system,"SF Pro Text",PlansSans,sans-serif;text-align:left}
+#plans-alaska .lockw .rect b{display:flex;gap:5px;align-items:center;font-weight:600}
+#plans-alaska .lockw .rect b .ic{width:13px;height:13px}
+#plans-alaska .lockw .rect span{display:block;opacity:.75}
+#plans-alaska .lockbg{background:linear-gradient(160deg,#2b4a6b,#18304a);border-radius:22px;padding:14px;width:min(100%,338px)}
+#plans-alaska .lockbg .inl{color:#fff;text-align:center;font:500 14px -apple-system,"SF Pro Text",PlansSans,sans-serif;margin-bottom:8px;display:flex;gap:5px;align-items:center;justify-content:center}
+#plans-alaska .lockbg .inl .ic{width:14px;height:14px}
+/* CarPlay */
+#plans-alaska .cp{width:min(100%,470px);aspect-ratio:16/8.6;border:7px solid #182230;border-radius:22px;background:#000;display:flex;overflow:hidden;box-shadow:0 16px 28px #00112033;font-family:-apple-system,"SF Pro Text",PlansSans,sans-serif;color:#fff;text-align:left}
+#plans-alaska .cp .dock{width:58px;background:#1c1c1e;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;font-size:11px;font-weight:600}
+#plans-alaska .cp .dock .apps{display:flex;flex-direction:column;gap:9px}
+#plans-alaska .cp .dock .apps i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
+#plans-alaska .cp .dock .apps i .ic{width:19px;height:19px;color:#fff}
+#plans-alaska .cp .main{flex:1;min-width:0;display:flex;flex-direction:column}
+#plans-alaska .cp .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 8px;font-size:16px;font-weight:700}
+#plans-alaska .cp .bar span{font-size:13px;font-weight:600;color:#0a84ff;background:#1c1c1e;border-radius:9px;padding:5px 10px}
+#plans-alaska .cp .lst{padding:0 12px;overflow:hidden}
+#plans-alaska .cp .sh{font-size:11.5px;font-weight:700;color:#8e8e93;margin:6px 4px 4px}
+#plans-alaska .cp .cr{display:flex;align-items:center;gap:10px;background:#1c1c1e;border-radius:10px;padding:8px 10px;margin-bottom:5px}
+#plans-alaska .cp .cr .ic{width:18px;height:18px}
+#plans-alaska .cp .cr .tx{flex:1;min-width:0}
+#plans-alaska .cp .cr b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plans-alaska .cp .cr small{display:block;font-size:11.5px;color:#a1a1a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plans-alaska .cp .cr>.lu{width:14px;height:14px;color:#636366}
+/* Siri */
+#plans-alaska .siri{max-width:330px;display:flex;flex-direction:column;gap:10px;width:100%}
+#plans-alaska .siri .orb{width:52px;height:52px;border-radius:50%;margin:0 auto 4px;background:radial-gradient(ellipse at 50% 30%,#fcfcfc 0%,#b8faff 17%,transparent 43%),conic-gradient(#22e7da,#4684ff,#bc54fe,#ff71cf,#6c6bff,#3cf3f0);box-shadow:0 3px 15px #7862f456,inset 0 1px 5px #fff8}
+#plans-alaska .siri .ask{align-self:flex-end;background:#fff;box-shadow:0 1px 2px #10294322;color:var(--ink);border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:600;font-size:15px}
+#plans-alaska .siri .ans{align-self:flex-start;background:#142943;color:#fff;border-radius:18px 18px 18px 4px;padding:11px 15px;font-size:15px;text-align:left;font-family:-apple-system,"SF Pro Text",PlansSans,sans-serif}
+/* Duo, unfolded */
+#plans-alaska .duo{width:min(100%,470px);aspect-ratio:890/560;border:7px solid #182230;border-radius:22px;background:var(--a-bg);display:flex;overflow:hidden;box-shadow:0 16px 28px #00112033;color:var(--a-ink);text-align:left;container-type:inline-size}
+#plans-alaska .duo .half{flex:1;min-width:0;padding:3.2cqw 2.6cqw;font:400 2.75cqw/1.28 -apple-system,"SF Pro Text",PlansSans,sans-serif;overflow:hidden}
+#plans-alaska .duo .half+.half{border-left:1px solid #26314f;background:#0d1735}
+#plans-alaska .duo .col{flex:0 0 8cqw;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:2.4cqw 0;font:600 2.2cqw -apple-system,PlansSans,sans-serif;color:#c6cbd8}
+#plans-alaska .duo .col .tb{display:flex;flex-direction:column;gap:1.4cqw;align-items:center;background:rgba(28,38,70,.94);border:1px solid rgba(255,255,255,.1);border-radius:4cqw;padding:1.3cqw .9cqw}
+#plans-alaska .duo .col .tb .ic{width:3.4cqw;height:3.4cqw}
+#plans-alaska .duo .col .tb .on{color:var(--c-org)}
+#plans-alaska .duo .dth{display:flex;align-items:center;gap:.4em;font-weight:700;font-size:1.25em;margin-bottom:.5em}
+#plans-alaska .duo .dth small{font-weight:400;font-size:.68em;color:var(--a-sub)}
+#plans-alaska .duo .dth .ic{width:.9em;height:.9em;color:#e8ecf6}
+#plans-alaska .duo .dayc{padding:0 .7em}
+#plans-alaska .duo .ev{cursor:pointer;margin:0 -.7em;padding:.5em .7em;border-radius:.6em}
+#plans-alaska .duo .ev[aria-pressed=true]{background:#1d2a52;border-top-color:transparent}
+#plans-alaska .duo .ev[aria-pressed=true]+.ev{border-top-color:transparent}
+#plans-alaska .rd-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7em;font-size:.95em}
+#plans-alaska .rd-h span{display:flex;align-items:center;gap:.35em}
+#plans-alaska .rd-h .ic{width:1.1em;height:1.1em}
+#plans-alaska .rd-h .ed{font-weight:600;color:#8fb4ff}
+#plans-alaska .rd-t{font-size:1.55em;font-weight:700;margin-bottom:.5em;letter-spacing:-.015em}
+#plans-alaska .kv{display:flex;justify-content:space-between;gap:.6em;padding:.5em 0;border-top:1px solid var(--a-sep);font-size:.95em}
+#plans-alaska .kv span:first-child{color:var(--a-sub)}
+#plans-alaska .kv span:last-child{text-align:right}
+#plans-alaska .dirb{display:inline-block;margin-top:.7em;background:#232c48;border-radius:.6em;padding:.4em .8em;font-weight:600;font-size:.9em}
+
+@media(max-width:730px){
+  #plans-alaska .phone{position:relative;inset:auto;transform:rotate(2.7deg);width:270px;font-size:12.5px;align-self:center}
+  #plans-alaska .device-drawing{min-height:380px;width:100%}
+  #plans-alaska .cp,#plans-alaska .duo{border-width:4px;border-radius:15px}
+}
+@media(max-width:430px){
+  #plans-alaska .app-panel{padding:16px 13px 14px}
+  #plans-alaska .la{padding:14px 13px;gap:11px}
+  #plans-alaska .cp .dock{width:44px}
+  #plans-alaska .cp .dock .apps i{width:28px;height:28px}
+}
+
+</style>
+<div id="plans-alaska"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="l-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="l-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+<symbol id="l-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="l-car-front" viewBox="0 0 24 24"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol>
+<symbol id="l-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="l-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+<symbol id="l-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="l-watch" viewBox="0 0 24 24"><path d="M12 10v2.2l1.6 1"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/><circle cx="12" cy="12" r="6"/></symbol>
+<symbol id="l-users-round" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
+<symbol id="l-ship" viewBox="0 0 24 24"><path d="M12 10.189V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+<symbol id="l-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+<symbol id="l-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+<symbol id="l-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="l-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></symbol>
+<symbol id="l-list-checks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol>
+<symbol id="l-calendar-plus" viewBox="0 0 24 24"><path d="M16 19h6"/><path d="M16 2v4"/><path d="M19 16v6"/><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"/><path d="M3 10h18"/><path d="M8 2v4"/></symbol>
+<symbol id="l-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+<symbol id="l-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="l-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="l-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="l-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="l-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="l-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="l-life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="l-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="s-airplane" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 11.1 14.3 9.6 10.6 2.7c-.2-.4-.6-.6-1-.6H8.5l1.6 7.3-4.6-.5-1.5-2.3c-.2-.3-.5-.4-.8-.4H2l1.1 5.7L2 17.5h1.2c.3 0 .6-.2.8-.4l1.5-2.3 4.6-.5-1.6 7.3h1.1c.4 0 .8-.2 1-.6l3.7-6.9 7.3-1.5c.6-.1 1-.5 1-1s-.4-.4-1-.5z" transform="rotate(-45 12 12)"/></symbol>
+<symbol id="s-bed" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5.5c-.8 0-1.5.7-1.5 1.5v12h2.2v-2h14.6v2h2.2v-6.2c0-1.4-1.1-2.5-2.5-2.5H11V12H4.7V7c0-.8-.7-1.5-1.5-1.5H4zm4.2 2.2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path fill="currentColor" d="M18.6 5.8c-.2-.7-.9-1.3-1.7-1.3H7.1c-.8 0-1.5.5-1.7 1.3L3.5 11v7.3c0 .6.5 1.2 1.2 1.2h.9c.6 0 1.2-.5 1.2-1.2V17h10.4v1.3c0 .6.5 1.2 1.2 1.2h.9c.6 0 1.2-.5 1.2-1.2V11l-1.9-5.2zM7.2 14.6a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm9.6 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zM5.6 10l1.2-3.5c.1-.3.3-.4.6-.4h9.2c.3 0 .5.2.6.4l1.2 3.5H5.6z"/></symbol>
+<symbol id="s-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6c.4 0 .7.2.9.6l2.3 4.7 5.2.8c.8.1 1.1 1.1.5 1.7l-3.8 3.7.9 5.2c.1.8-.7 1.4-1.4 1L12 17.8l-4.6 2.5c-.7.4-1.6-.2-1.4-1l.9-5.2-3.8-3.7c-.6-.6-.3-1.6.5-1.7l5.2-.8 2.3-4.7c.2-.4.5-.6.9-.6z"/></symbol>
+<symbol id="s-fork" viewBox="0 0 24 24"><path fill="currentColor" d="M6.2 2.5c.4 0 .7.3.7.7v4.9h.9V3.2c0-.4.3-.7.7-.7s.7.3.7.7v4.9h.9V3.2c0-.4.3-.7.7-.7s.7.3.7.7v5.6c0 1.6-1.1 2.9-2.6 3.3v8.8c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2v-8.8C4.6 11.7 3.5 10.4 3.5 8.8V3.2c0-.4.3-.7.7-.7s.7.3.7.7v4.9h.9V3.2c0-.4.1-.7.4-.7zM17.3 2.5c1.9 0 3.2 2.6 3.2 6.3 0 2.5-.9 4-2.1 4.5v7.6c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2V3.6c0-.6.5-1.1 1.3-1.1z"/></symbol>
+<symbol id="s-ferry" viewBox="0 0 24 24"><path fill="currentColor" d="M9.3 2.5h5.4c.5 0 .9.4.9.9v1.8h1.6c.9 0 1.6.7 1.6 1.6v3.6l1.6.6c.5.2.8.7.6 1.2l-1.8 5.4c-.6-.2-1.3-.6-1.8-1.1-.6.6-1.6 1.1-2.7 1.1s-2.1-.5-2.7-1.1c-.6.6-1.6 1.1-2.7 1.1s-2.1-.5-2.7-1.1c-.5.5-1.2.9-1.8 1.1l-1.8-5.4c-.2-.5.1-1 .6-1.2l1.6-.6V6.8c0-.9.7-1.6 1.6-1.6h1.6V3.4c0-.5.4-.9.9-.9zM7.2 7v2.8L12 8.1l4.8 1.7V7H7.2zM2.5 19.4c1.3 0 2.2-.5 2.7-1.1.6.6 1.6 1.1 2.7 1.1s2.1-.5 2.7-1.1c.6.6 1.6 1.1 2.7 1.1s2.1-.5 2.7-1.1c.6.6 1.6 1.1 2.7 1.1s2.1-.5 2.7-1.1v2c-.8.5-1.7.7-2.7.7s-1.9-.3-2.7-.8c-.8.5-1.7.8-2.7.8s-1.9-.3-2.7-.8c-.8.5-1.7.8-2.7.8s-1.9-.3-2.7-.8c-.8.5-1.7.8-2.7.8v-1.6z"/></symbol>
+<symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+<symbol id="s-cloudsun" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="#f7c948"/><path stroke="#f7c948" stroke-width="1.6" stroke-linecap="round" d="M9 2.2v1.2M3.2 8H4.4M4.9 3.9l.9.9M13.1 3.9l-.9.9"/><path fill="currentColor" d="M17.3 11.2a4.6 4.6 0 0 0-8.6 1.3h-.2a3.6 3.6 0 1 0 0 7.2h8.8a4.3 4.3 0 0 0 0-8.5z"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.8a5.4 5.4 0 0 0-10.3 1.6h-.2a4 4 0 1 0 0 8.1h10.4a4.9 4.9 0 0 0 .1-9.7z"/></symbol>
+<symbol id="s-sunset" viewBox="0 0 24 24"><path fill="#f7c948" d="M7.2 15.5a4.8 4.8 0 0 1 9.6 0z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2.5 18.5h19M12 2.5v5.2M9.6 5.4 12 7.8l2.4-2.4M4.6 11.4l1.3 1M19.4 11.4l-1.3 1"/></symbol>
+<symbol id="s-house" viewBox="0 0 24 24"><path fill="currentColor" d="M11.3 2.8c.4-.3 1-.3 1.4 0l8.6 7.1c.5.4.2 1.1-.4 1.1h-1.6v8.4c0 .8-.6 1.4-1.4 1.4h-3.5v-5.7c0-.5-.4-.9-.9-.9h-3c-.5 0-.9.4-.9.9v5.7H6.1c-.8 0-1.4-.6-1.4-1.4V11H3.1c-.6 0-.9-.7-.4-1.1l8.6-7.1z"/></symbol>
+<symbol id="s-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="6.6" r="3"/><path d="m4.3 6.6 1 1 1.7-2"/><circle cx="5.6" cy="16.6" r="3"/><path d="M11.5 6.6h9.5M11.5 16.6h9.5"/></g></symbol>
+<symbol id="s-suitcase" viewBox="0 0 24 24"><path fill="currentColor" d="M9.3 2.5h5.4c.8 0 1.4.6 1.4 1.4V6h1.6c1.5 0 2.8 1.3 2.8 2.8v9.9c0 1.5-1.3 2.8-2.8 2.8H6.3c-1.5 0-2.8-1.3-2.8-2.8V8.8C3.5 7.3 4.8 6 6.3 6h1.6V3.9c0-.8.6-1.4 1.4-1.4zm.4 1.8V6h4.6V4.3H9.7zM8.1 8.3v11h1.6v-11H8.1zm6.2 0v11h1.6v-11h-1.6z"/></symbol>
+<symbol id="s-person" viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="4.4" fill="currentColor"/><path fill="currentColor" d="M3.5 19.6c0-3.6 3.8-6.2 8.5-6.2s8.5 2.6 8.5 6.2c0 1-.8 1.8-1.8 1.8H5.3c-1 0-1.8-.8-1.8-1.8z"/></symbol>
+<symbol id="s-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="7.7" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="16.3" cy="12" r="1.4" fill="currentColor"/></symbol>
+<symbol id="s-filter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M7 8.8h10M8.8 12h6.4M10.6 15.2h2.8"/></symbol>
+<symbol id="s-chev-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m15 4-8 8 8 8"/></symbol>
+<symbol id="s-chev-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+<symbol id="s-chev-u" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 15 7-7 7 7"/></symbol>
+<symbol id="s-chev-d" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 9 7 7 7-7"/></symbol>
+<symbol id="s-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="s-checked" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path fill="none" stroke="#0b1430" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m7.4 12.3 3 3 6.2-6.6"/></symbol>
+<symbol id="s-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 7v5.3l3.3 2"/></symbol>
+<symbol id="s-plus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+<symbol id="s-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c.7 0 1.2.5 1.3 1.2 2.9.6 4.8 3.1 4.8 6.1v3.8l1.7 2.4c.5.7 0 1.6-.8 1.6H5c-.8 0-1.3-.9-.8-1.6l1.7-2.4V9.8c0-3 1.9-5.5 4.8-6.1.1-.7.6-1.2 1.3-1.2zM9.5 18.8h5a2.5 2.5 0 0 1-5 0z"/></symbol>
+<symbol id="s-doc" viewBox="0 0 24 24"><path fill="currentColor" d="M6.3 2.5h7.4l5.8 5.8v11.4c0 1-.8 1.8-1.8 1.8H6.3c-1 0-1.8-.8-1.8-1.8V4.3c0-1 .8-1.8 1.8-1.8zm6.7 1.8v4.3c0 .5.4.9.9.9h4.3L13 4.3zM8 12.6v1.6h8v-1.6H8zm0 3.4v1.6h8V16H8z"/></symbol>
+<symbol id="s-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+<symbol id="s-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></symbol>
+<symbol id="s-personcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.6" r="3" fill="currentColor"/><path fill="currentColor" d="M6.6 17.6c1-2.1 3-3.2 5.4-3.2s4.4 1.1 5.4 3.2a7.6 7.6 0 0 1-10.8 0z"/></symbol>
+<symbol id="s-note" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 9h8M8 12.5h8M8 16h5"/></symbol>
+<symbol id="s-number" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M9.5 3.5 7.5 20.5M16.5 3.5l-2 17M4.5 8.5h16M3.5 15.5h16"/></symbol>
+<symbol id="s-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M3.5 9.5h17M8 3v3.6M16 3v3.6"/><circle cx="8.3" cy="13.4" r="1.1" fill="currentColor"/><circle cx="12" cy="13.4" r="1.1" fill="currentColor"/><circle cx="15.7" cy="13.4" r="1.1" fill="currentColor"/><circle cx="8.3" cy="16.9" r="1.1" fill="currentColor"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></symbol>
+<symbol id="s-person2" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6" fill="currentColor"/><path fill="currentColor" d="M2.5 18.6c0-3 2.9-5.1 6.5-5.1s6.5 2.1 6.5 5.1c0 .8-.6 1.4-1.4 1.4H3.9c-.8 0-1.4-.6-1.4-1.4z"/><circle cx="16.6" cy="8.6" r="2.9" fill="currentColor" opacity=".75"/><path fill="currentColor" opacity=".75" d="M16.8 13.2c2.7.2 4.7 2 4.7 4.4 0 .7-.5 1.2-1.2 1.2h-3.3a6 6 0 0 0-2.4-5.2c.7-.3 1.4-.4 2.2-.4z"/></symbol>
+<symbol id="s-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9.4 9.3a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2.9-1.2 1.8v.5"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></symbol>
+<symbol id="s-mic" viewBox="0 0 24 24"><rect x="8.6" y="2.5" width="6.8" height="12" rx="3.4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5"/></symbol>
+<symbol id="s-signal" viewBox="0 0 24 24"><rect x="2" y="15" width="3.6" height="5" rx="1" fill="currentColor"/><rect x="7.4" y="11.5" width="3.6" height="8.5" rx="1" fill="currentColor"/><rect x="12.8" y="8" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="18.2" y="4.5" width="3.6" height="15.5" rx="1" fill="currentColor"/></symbol>
+<symbol id="s-wifi" viewBox="0 0 24 24"><path fill="currentColor" d="M12 18.8 9.4 16a3.8 3.8 0 0 1 5.2 0L12 18.8zM5.8 12.3a8.8 8.8 0 0 1 12.4 0l-1.9 2a6.1 6.1 0 0 0-8.6 0l-1.9-2zM2.2 8.6a14 14 0 0 1 19.6 0l-1.9 2a11.2 11.2 0 0 0-15.8 0l-1.9-2z"/></symbol>
+<symbol id="s-battery" viewBox="0 0 30 24"><rect x="1.5" y="6" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.3"/><rect x="3.4" y="7.9" width="19.2" height="8.2" rx="2" fill="currentColor"/><path fill="currentColor" fill-opacity=".45" d="M26 10v4c.9-.3 1.5-1.1 1.5-2s-.6-1.7-1.5-2z"/></symbol>
+<symbol id="s-location" viewBox="0 0 24 24"><path fill="currentColor" d="M20.6 3.4c.4.4.5 1 .3 1.5l-7 15.6c-.5 1.1-2.1 1-2.4-.2l-1.4-5.3-5.3-1.4c-1.2-.3-1.3-1.9-.2-2.4l15.6-7c.5-.2 1.1-.1 1.4.2z"/></symbol>
+<symbol id="s-mappin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a7 7 0 0 0-7 7c0 4.9 5.4 11 6.2 11.9.4.4 1.1.4 1.5 0 .8-.9 6.3-7 6.3-11.9a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+<symbol id="s-music" viewBox="0 0 24 24"><path fill="currentColor" d="M19.5 3.2v12.4a3 3 0 1 1-2-2.8V7.4l-8 1.7v8.5a3 3 0 1 1-2-2.8V5.6c0-.6.4-1.1 1-1.2l9.8-2.2c.6-.1 1.2.3 1.2 1z"/></symbol>
+<symbol id="s-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor"/></symbol>
+<symbol id="s-glyph" viewBox="0 0 1024 1024"><path fill="currentColor" fill-rule="evenodd" d="M 187 174 C 180 176 177 172 181 165 C 196 139 222 127 269 121 L 740 61 C 803 53 844 85 851 149 L 853 168 Q 854 178 844 175 Q 819 166 782 166 H 242 Q 211 166 187 174 Z M 143 580 V 323 C 143 246 183 210 254 210 H 770 C 841 210 881 246 881 323 V 580 C 833 603 782 647 729 676 C 674 706 613 712 512 712 C 411 712 350 706 295 676 C 242 647 191 603 143 580 Z M 290 284 A 75 75 0 0 0 271 431.554 V 478.088 A 60 60 0 1 0 309 478.088 V 431.554 A 75 75 0 0 0 290 284 Z M 290 318 A 41 41 0 1 1 290 400 A 41 41 0 1 1 290 318 Z M 437 330 A 29 29 0 0 0 437 388 H 766 A 29 29 0 0 0 766 330 Z M 437 506 A 29 29 0 0 0 437 564 H 734 A 29 29 0 0 0 734 506 Z M 56 610 Q 56 582 79 596 C 121 622 147 627 190 656 C 223 679 245 694 271 709 C 334 746 403 756 512 756 C 621 756 690 746 753 709 C 779 694 801 679 834 656 C 877 627 903 622 945 596 Q 968 582 968 610 V 684 C 968 801 953 854 906 901 C 859 948 806 963 689 963 H 335 C 218 963 165 948 118 901 C 71 854 56 801 56 684 Z"/></symbol>
+
+<symbol id="s-flashlight" viewBox="0 0 24 24"><path fill="currentColor" d="M7.6 2.5h8.8c.6 0 1 .4 1 1v2.2c0 .5-.2 1-.5 1.4l-1.9 2.6v10.8c0 .8-.7 1.5-1.5 1.5h-3c-.8 0-1.5-.7-1.5-1.5V9.7L7.1 7.1c-.3-.4-.5-.9-.5-1.4V3.5c0-.6.4-1 1-1zm4.4 9.3c-.6 0-1 .4-1 1v1.6c0 .6.4 1 1 1s1-.4 1-1v-1.6c0-.6-.4-1-1-1z"/></symbol>
+<symbol id="s-camera" viewBox="0 0 24 24"><path fill="currentColor" d="M9.3 4.5h5.4c.5 0 1 .3 1.3.7l1 1.6h2.5c1.4 0 2.5 1.1 2.5 2.5v8.7c0 1.4-1.1 2.5-2.5 2.5H4.5C3.1 20.5 2 19.4 2 18V9.3c0-1.4 1.1-2.5 2.5-2.5H7l1-1.6c.3-.4.8-.7 1.3-.7zM12 9a4.1 4.1 0 1 0 0 8.2A4.1 4.1 0 0 0 12 9zm0 2a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2z"/></symbol></defs></svg>
+<nav class="lnav" aria-label="Plans">
+  <div class="lnav-in">
+    <a class="lname" href="#p-top"><span class="appmark"></span>Plans</a>
+    <div class="llinks" id="p-nav">
+      <a href="#p-tour">The app</a><a href="#p-devices">Devices</a><a href="#p-plus">Plans<span class="o">+</span></a><a href="#p-faq">FAQ</a>
+    </div>
+    <span class="soon">Coming soon</span>
+    <button id="p-menu" aria-controls="p-nav" aria-expanded="false" aria-label="Menu"><svg class="lu" aria-hidden="true"><use href="#l-menu"/></svg></button>
+  </div>
+</nav>
+
+<header class="hero" id="p-top">
+  <div class="wrap center hero-copy">
+    <p class="eyebrow">Plans for iPhone</p>
+    <h1>Your whole trip, in order<span class="dot">.</span></h1>
+    <p class="lede">Flights, hotel stays and days at sea, on one timeline that shows you what’s next.</p>
+    <p class="ctas"><a class="pill" href="#p-tour">Explore the app</a><a class="more" href="#p-plus">Your first trip is free <span aria-hidden="true">›</span></a></p>
+    <p class="avail">Coming soon for iPhone, Apple Watch and CarPlay.</p>
+  </div>
+  <div class="trio">
+    <div class="lockphone" aria-label="The all-aboard countdown on the Lock Screen" role="img">
+      <div class="lp-glass">
+        <div class="lp-sb"><span></span><span class="isl"></span><span class="r"><svg class="ic" aria-hidden="true"><use href="#s-signal"/></svg><svg class="ic" aria-hidden="true"><use href="#s-wifi"/></svg><svg class="ic bat" aria-hidden="true"><use href="#s-battery"/></svg></span></div>
+        <div class="lp-date">Tuesday, June 9</div>
+        <div class="lp-time">8:50</div>
+        <div class="lp-wid"><b><svg class="ic" aria-hidden="true"><use href="#s-star"/></svg>Whale watching</b><span>9:30 AM</span></div>
+        <div class="lp-la"><div class="la mini"><span class="ci"><svg class="ic" aria-hidden="true"><use href="#s-ferry"/></svg></span><div class="tx"><b>Juneau</b><small>Alaska</small></div><div class="cd"><small>All aboard</small><b>4:30 PM</b></div></div></div>
+        <div class="lp-btns"><i><svg class="ic" aria-hidden="true"><use href="#s-flashlight"/></svg></i><i><svg class="ic" aria-hidden="true"><use href="#s-camera"/></svg></i></div>
+      </div>
+    </div>
+    <div class="hero-phone"><div class="phone" role="group" aria-label="Interactive sample of Plans on iPhone"><div class="phone-glass"><div class="scr" id="ph"></div></div></div></div>
+    <div class="hwatch" aria-label="Plans on Apple Watch" role="img">
+      <div class="hw-band top"></div>
+      <div class="hw-case"><div class="hw-crown"></div><div class="hw-screen">
+        <div class="hw-t"><span>Alaska</span>8:50</div>
+        <div class="hw-dh">Today</div>
+        <div class="hw-nx">Next</div>
+        <div class="hw-r"><span class="k-activity" style="display:contents"><svg class="ic" aria-hidden="true"><use href="#s-star"/></svg></span><div><b>Whale watching</b><small>9:30 AM</small></div></div>
+        <div class="hw-r"><span class="k-food" style="display:contents"><svg class="ic" aria-hidden="true"><use href="#s-fork"/></svg></span><div><b>Dinner on board</b><small>6 PM</small></div></div>
+      </div></div>
+      <div class="hw-band bottom"></div>
+    </div>
+  </div>
+</header>
+
+<section class="tour" id="p-tour">
+  <div class="wrap center">
+    <h2>A week in Alaska<span class="dot">.</span></h2>
+    <p class="subt">Try a sample trip, from packing at home to exploring Juneau. Everything here works.</p>
+    <div class="hl-tabs seg-pill" role="group" aria-label="Choose a feature"></div>
+  </div>
+  <div class="wrap">
+    <div class="hl-card">
+      <div class="hl-text" aria-live="polite"></div>
+      <div class="hl-panel"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="devices" id="p-devices">
+  <div class="wrap center">
+    <h2>Right where you look<span class="dot">.</span></h2>
+    <p class="subt">Plans on your wrist, your Lock Screen, your car and your voice.</p>
+    <div class="device-options seg-pill" role="group" aria-label="Choose a device preview"></div>
+  </div>
+  <div class="wrap">
+    <div class="device-preview">
+      <div class="device-drawing"></div>
+      <div class="device-copy" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy">
+  <div class="wrap center">
+    <div class="lockmark"><svg class="lu" aria-hidden="true"><use href="#l-lock"/></svg></div>
+    <h2>Quiet by design<span class="dot">.</span></h2>
+    <p class="subt">Your trips live on your devices and in your own iCloud. There’s no Plans account to create, no advertising, no tracking, and no selling your information.</p>
+    <p><a class="more" href="/plans/privacy/">Read the privacy policy <span aria-hidden="true">›</span></a></p>
+  </div>
+</section>
+
+<section class="price" id="p-plus">
+  <div class="wrap center">
+    <h2>Your first trip is free<span class="dot">.</span></h2>
+    <p class="subt">Every feature. No time limit. Get Plans+ when you’re ready to plan another trip.</p>
+    <div class="card"><div class="stamp lighthouse" aria-hidden="true"></div>
+      <div class="card-top"><span class="pplus-big">Plans<span class="o">+</span></span><span class="amount">$39.99<small> per year</small></span></div>
+      <ul>
+        <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg>Plan unlimited trips of your own.</li>
+        <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg>Family Sharing included.</li>
+        <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg>Existing trips keep working if you cancel.</li>
+      </ul>
+    </div>
+    <p class="fine">U.S. price. Renews annually until canceled. Your local price appears in the app.</p>
+    <p class="invited"><svg class="lu" aria-hidden="true"><use href="#l-users-round"/></svg>Joining a shared trip is always free.</p>
+  </div>
+</section>
+
+<section class="faq" id="p-faq">
+  <div class="wrap narrow">
+    <h2>Before you go<span class="dot">.</span></h2>
+    <div class="questions">
+      <details><summary>When would I need Plans+?</summary><p>When you’re ready to create a second trip of your own. That includes duplicating a trip or importing a new one. You can keep editing, sharing, and exporting your existing trips for free.</p></details>
+      <details><summary>What if my first trip gets canceled?</summary><p>Delete it within seven days of creating it or before its first day begins, and you can make another free trip. Plans tells you whether you’ll get it back before you confirm. If you’re postponing, you can simply change the dates.</p></details>
+      <details><summary>Does my travel companion need to pay?</summary><p>Not to join your trip. Joining a trip you share is free, through iCloud. Their own first trip is free too. After that they need Plans+, unless they’re in your Family Sharing group, where your Plans+ covers them.</p></details>
+      <details><summary>What works without a connection?</summary><p>You can check the itinerary already saved on your phone, including times and booking details. You’ll need a connection to receive shared updates, sync changes between devices, or get fresh weather.</p></details>
+      <details><summary>What can other people see?</summary><p>People you invite see each event’s name, day, time, place and notes. Confirmation numbers, phone numbers, reminders, to-dos, your packing list and travel documents stay with you. A PDF export leaves out confirmation numbers and notes unless you switch them on.</p></details>
+      <details><summary>Which devices can I use?</summary><p>Plans is coming to iPhone with iOS 26.5 or later, including iPhone Duo, with Apple Watch and CarPlay support. You can also check what’s next with widgets, Live Activities, and Siri.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="support" id="p-support">
+  <div class="wrap center">
+    <h2>Need a hand<span class="dot">?</span></h2>
+    <p class="subt">Questions, problems or ideas: email us and we’ll get back to you. We read every message.</p>
+    <p><a class="pill" href="mailto:support@quietlyuseful.com">support@quietlyuseful.com</a></p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="fn">Plans is coming soon to the App Store. The trip shown is a sample. Plans+ is $39.99 a year in the U.S.; your local price appears in the app.</p>
+    <div class="frow"><span>© 2026 Quietly Useful LLC</span><span class="flinks"><a href="/plans/privacy/">Privacy</a><a href="/plans/terms/">Terms</a><a href="#p-support">Support</a><a href="https://quietlyuseful.com/">Quietly Useful</a></span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.getElementById('plans-alaska');
+  const find = s => root.querySelector(s);
+  const all = s => [...root.querySelectorAll(s)];
+  const sf = (name, cls='') => '<svg class="ic '+cls+'" aria-hidden="true"><use href="#s-'+name+'"/></svg>';
+  const lu = name => '<svg class="lu" aria-hidden="true"><use href="#l-'+name+'"/></svg>';
+  const bool = v => v ? 'true' : 'false';
+  const mobile = matchMedia('(max-width:730px)');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+
+  // The sample trip. Kinds use the app's own types and colours.
+  const K = {flight:'airplane', stay:'bed', transit:'car', activity:'star', food:'fork', cruise:'ferry'};
+  // [kind, title, subtitle, subtitle style, time, caption under the time]
+  const days = [
+    ['Sun, Jun 7','Seattle','58° / 49°','cloudsun',[
+      ['flight','DTW → SEA','','', '7:05 AM','Detroit'],
+      ['transit','Ride to the hotel','SeaTac Airport','sub','10:15 AM',''],
+      ['stay','Pike Place Hotel','Check-in','k','3 PM',''],
+      ['food','Dinner on the waterfront','','','7 PM','']]],
+    ['Mon, Jun 8','Seattle','61° / 50°','cloudsun',[
+      ['stay','Pike Place Hotel','Check-out','k','10 AM',''],
+      ['transit','Ride to Pier 91','','','10:30 AM',''],
+      ['cruise','Seattle','Board · Sails 4 PM','k','11:30 AM','']]],
+    ['Tue, Jun 9','Juneau','57° / 47°','cloud',[
+      ['cruise','Juneau','All aboard 4:30 PM','gold','8 AM',''],
+      ['activity','Whale watching','Statter Harbor','sub','9:30 AM',''],
+      ['food','Dinner on board','Dining room','sub','6 PM','']]],
+    ['Wed, Jun 10','Skagway','60° / 46°','cloudsun',[
+      ['cruise','Skagway','All aboard 5 PM','gold','7 AM',''],
+      ['activity','White Pass railway','Skagway depot','sub','10 AM','']]],
+    ['Thu, Jun 11','Glacier Bay','52° / 43°','cloud',[
+      ['cruise','Glacier Bay','Scenic cruising · 6 AM – 3 PM','sea','6 AM',''],
+      ['food','Breakfast on deck','','','8 AM','']]],
+    ['Fri, Jun 12','Sea day','55° / 47°','cloud',[
+      ['cruise','Sea day','','', '',''],
+      ['activity','Book club','Library','sub','2 PM','']]],
+    ['Sat, Jun 13','Ketchikan','59° / 49°','cloudsun',[
+      ['cruise','Ketchikan','All aboard 1:30 PM','gold','7 AM',''],
+      ['activity','Creek Street walk','','','9 AM','']]],
+    ['Sun, Jun 14','Seattle','63° / 51°','cloudsun',[
+      ['cruise','Seattle','Disembark','k','8 AM',''],
+      ['transit','Ride to SEA','','','9 AM',''],
+      ['flight','SEA → DTW','','','12:15 PM','']]]
+  ];
+  const TODAY = 2, NEXT = 1; // "now" in the sample: Day 3, 8:50 AM, whale watching is next
+
+  const todos = [['Book whale watching',''],['Check passport dates',''],['Print luggage tags',''],['Download the excursion tickets','']];
+  const packing = ['Passport','Rain jacket','Binoculars','Phone charger','Walking shoes'];
+  const features = [
+    ['route','One timeline','Every day in order, each time on its own clock. Days fold away once they’re behind you.'],
+    ['sun','Today at a glance','What’s next and when, tonight’s Home base, and the day’s weather.'],
+    ['ship','Cruise days','Port days, sea days and scenic cruising, with the all-aboard time on the ship’s clock.'],
+    ['bell-ring','Reminders','Choose a daily briefing, a nudge when it’s time to leave, and an all-aboard reminder.'],
+    ['list-checks','Packing and to-dos','Start from a packing template, tick things off, then check them again before you head home.'],
+    ['calendar-plus','Calendar and file imports','Bring bookings in from Calendar or a file. Plans asks about anything unclear, then shows what it will add.'],
+    ['users-round','Sharing and export','Invite people to see the trip for free, or export a PDF. Confirmation numbers stay out unless you add them.']
+  ];
+  // each feature's glyph and colours, as the app draws them (the You tab's squares and the event types)
+  const glyphs=[['calendar','#6fa8ff','#1d3558'],['sun','#f2c24b','#4a3a12'],['ferry','#5ba8e8','#173a55'],['bell','#f2c24b','#4a3a12'],['suitcase','#ee80b0','#4a2238'],['calendar','#a79df3','#2b2f63'],['person2','#4fcf80','#173d2b']];
+  const deviceText = [
+    ['Apple Watch','A glance on the pier.','The next stop, the all-aboard time and the rest of the trip, on your wrist.'],
+    ['Widgets','The plan at a glance.','Today’s plans on your Home Screen, and the next one on your Lock Screen.'],
+    ['Live Activities','Time you can see.','A flight-day or all-aboard countdown on your Lock Screen. Out whale watching in Juneau? It shows when you need to be back on board, on the ship’s clock. Tap a time to see how it changes.'],
+    ['CarPlay','Straight to the next stop.','Today’s stops and Home base, with directions, and a call to your hotel when its number is saved. Notes and booking numbers stay off the car display. Tap a row to open it.'],
+    ['Siri','Just ask.','Ask Siri what’s next, or when you need to be back on board.'],
+    ['iPhone Duo','Your day, side by side.','Unfold it: the day on the left, the plan you chose on the right.']
+  ];
+  const defaults = {la:0,cp:null,day:TODAY,pane:'trip',seg:0,feature:0,device:0,minutes:856,duo:1,packMode:0,packed:[0,1],repacked:[],tasks:[0,1,2],alerts:[0,1,2],importStep:0,answer:-1,sharing:0,conf:false,notes:false};
+  const state = structuredClone(defaults);
+  const phone = find('#ph');
+  const device = find('.device-drawing');
+  const toggleNum = (list,n) => list.includes(n) ? list.filter(x=>x!==n) : [...list,n];
+
+  // ---------- pieces of the app ----------
+  function ev([kind,title,sub,subStyle,time,cap], opts={}){
+    const subCls = subStyle==='k' ? 'k-'+kind : subStyle;
+    const icon = sf(K[kind]);
+    return '<div class="ev'+(opts.past?' past':'')+'"'+(opts.attr||'')+'><span class="k-'+kind+'" style="display:contents">'+icon+'</span>'+
+      '<div class="tx"><b>'+title+'</b>'+(sub?'<small class="'+subCls+'">'+sub+'</small>':'')+(opts.next?'<span class="nx k-'+kind+'">Next</span>':'')+'</div>'+
+      (time?'<div class="tm">'+time+(cap?'<small>'+cap+'</small>':'')+'</div>':'')+'</div>';
+  }
+  function dayCard(d, open=true){
+    const [date,place,temp,wx,events]=days[d];
+    const head='<button class="dayh" data-open="'+d+'"><span>Day '+(d+1)+' · '+date+' · '+place+'</span><span class="w">'+sf(wx)+temp+' '+sf(open?'chev-u':'chev-d','ch')+'</span></button>';
+    if(!open) return '<div class="dayc shut">'+head+'</div>';
+    const rows=events.map((e,i)=>ev(e,{past:d<TODAY||(d===TODAY&&i<NEXT&&e[0]!=='cruise'),next:d===TODAY&&i===NEXT})).join('');
+    return '<div class="dayc">'+head+rows+'<div class="addto">+ Add to Day '+(d+1)+'</div></div>';
+  }
+  function ring(day,total,size){
+    const r=19, c=2*Math.PI*r, f=day/total;
+    return '<div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="'+r+'" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2.2"/><circle cx="22" cy="22" r="'+r+'" fill="none" stroke="#9fd0ff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="'+(c*f)+' '+c+'"/></svg><div><small>Day</small><b>'+day+'</b></div></div>';
+  }
+  function earlier(d){ return d>0 ? '<div class="earlier"><span>Earlier · '+(d===1?'Day 1':'Days 1–'+d)+'</span>'+sf('chev-r')+'</div>' : ''; }
+  function timelineBody(d){
+    return earlier(d)+[0,1,2].filter(k=>d+k<days.length).map(k=>dayCard(d+k,true)).join('');
+  }
+  function todayBody(){
+    const ev3=days[TODAY][4];
+    return '<div class="greet">Good morning.</div><div class="sunl">'+sf('sunset')+'9:48 PM</div>'+
+      '<div class="hb">'+sf('ferry')+'<div class="tx"><small>HOME BASE</small><b>Northern Aurora</b></div><div class="dl"><small>All aboard</small>4:30 PM</div></div>'+
+      '<div class="upn"><div class="lab">Up next</div><div class="r"><span class="k-activity" style="display:contents">'+sf('star')+'</span><div><b>Whale watching</b><small>Statter Harbor</small><div class="when">9:30 AM · in 40 m</div></div></div></div>'+
+      '<div class="grp">'+ev(ev3[2])+'<div class="note">'+sf('clock')+'Arrives 8 AM · All aboard 4:30 PM</div></div>';
+  }
+  function tripHeader(){
+    return '<div class="th"><div class="nav"><button class="back" data-pane="home">'+sf('chev-l')+'Home</button><span class="navr">'+sf('filter')+sf('ellipsis')+'</span></div>'+
+      '<div class="tt"><div><h4>Alaska</h4><p>Seattle, WA · Jun 7 – 14</p></div>'+ring(TODAY+1,8)+'</div>'+
+      '<div class="seg2" role="group" aria-label="Trip view"><button data-seg="0" aria-pressed="'+bool(state.seg===0)+'">Timeline</button><button data-seg="1" aria-pressed="'+bool(state.seg===1)+'">Today</button></div></div>';
+  }
+  function homeBody(){
+    return '<div class="pad"><div class="hm-top"><span class="wm">PLANS<i>.</i></span><span class="plusb">'+sf('plus')+'</span></div>'+
+      '<button class="tcard" data-pane="trip"><div class="t1"><div><h5>Alaska</h5><p>Seattle, WA · Jun 7 – 14</p></div>'+ring(TODAY+1,8)+'</div>'+
+      '<div class="stats"><span>'+sf('suitcase')+Math.round(100*state.packed.length/packing.length)+'% packed</span><span>'+sf('todo')+(todos.length-state.tasks.length)+' to-do'+((todos.length-state.tasks.length)===1?'':'s')+'</span><span>'+sf('calendar')+'21 events</span></div></button>'+
+      '<div class="later">Later</div><div class="lcard"><div><b>Ski week</b><small>Feb 6 – 13</small></div><div class="n">242<small><br>days</small></div></div></div>';
+  }
+  function todoList(inPhone){
+    return '<div class="sec">Before you go</div><div class="lc">'+todos.map(([t,due],i)=>{
+      const done=state.tasks.includes(i);
+      return '<button class="it" data-check="tasks" data-num="'+i+'" aria-pressed="'+bool(done)+'"><div class="tx"><span>'+t+'</span>'+(due&&!done?'<small>'+due+'</small>':'')+'</div>'+sf(done?'checked':'circle')+'</button>';
+    }).join('')+'<div class="addrow">+ Add a task</div></div>'+
+    '<div class="sec">On the trip</div><div class="lc"><div class="addrow" style="border-top:0">+ Add a task</div></div>';
+  }
+  function todoBody(){
+    const left=todos.length-state.tasks.length;
+    return '<div class="pad"><span class="pick">Alaska '+sf('chev-d')+'</span><div class="lt">To-do'+(left?' · '+left+' left':'')+'</div>'+
+      '<div class="prog"><div class="bar"><i style="width:'+(100*state.tasks.length/todos.length)+'%"></i></div>'+state.tasks.length+' of '+todos.length+' done</div>'+todoList(true)+'</div>';
+  }
+  function packList(field){
+    const list=packing;
+    return '<div class="sec">Essentials <span class="cnt">'+(list.length-state[field].length)+' left</span></div><div class="lc">'+list.map((t,i)=>{
+      const on=state[field].includes(i);
+      return '<button class="it" data-check="'+field+'" data-num="'+i+'" aria-pressed="'+bool(on)+'"><div class="tx"><span>'+t+'</span></div>'+sf(on?'checked':'circle')+'</button>';
+    }).join('')+'</div>';
+  }
+  function packBody(){
+    const n=state.packed.length, left=packing.length-n, pct=Math.round(100*n/packing.length);
+    return '<div class="pad"><span class="pick">Alaska '+sf('chev-d')+'</span><div class="lt">Pack</div>'+
+      '<div class="prog"><div class="bar"><i style="width:'+pct+'%"></i></div>'+(left?left+' still to pack · ':'')+pct+'% packed</div>'+packList('packed')+'</div>';
+  }
+  function youBody(){
+    const row=(ic,bg,fg,t,s)=>'<div class="yrow"><span class="sq" style="background:'+bg+';color:'+fg+'">'+sf(ic)+'</span><div class="tx"><b>'+t+'</b><small>'+s+'</small></div>'+sf('chev-r')+'</div>';
+    return '<div class="pad"><div class="lt">You</div>'+
+      '<div class="lc" style="margin-top:.6em"><div class="yrow"><div class="tx"><b class="pplus">Plans<i>+</i></b><small>Your free trip: Alaska</small></div>'+sf('chev-r')+'</div></div>'+
+      '<div class="ygrp">Your travel</div><div class="lc">'+
+      row('airplane','#2b2f63','#a79df3','Home airport','Used on new flights')+
+      row('doc','#1d3558','#6fa8ff','Travel documents','Passports and when to renew')+
+      row('bell','#4a3a12','#f2c24b','Alerts','Leave-by alerts and a daily briefing')+
+      row('suitcase','#4a2238','#ee80b0','Packing and prep','Templates, weather suggestions, prompts')+'</div></div>';
+  }
+  function statusBar(){
+    return '<div class="sb"><span>8:50</span><span class="isl"></span><span class="r">'+sf('signal')+sf('wifi')+'<svg class="ic bat" aria-hidden="true"><use href="#s-battery"/></svg></span></div>';
+  }
+  function tabBar(){
+    const tab=(p,ic,l)=>'<button data-pane="'+p+'" aria-pressed="'+bool(state.pane===p||(p==='home'&&state.pane==='trip'))+'">'+sf(ic)+l+'</button>';
+    return '<div class="tabbar" role="group" aria-label="Sample app tabs">'+tab('home','house','Home')+tab('todo','todo','To-do')+tab('pack','suitcase','Pack')+tab('you','person','You')+'</div><div class="homebar"></div>';
+  }
+  function renderPhone(){
+    let body='';
+    if(state.pane==='trip') body=tripHeader()+'<div class="pad">'+(state.seg===0?timelineBody(state.day):todayBody())+'</div>';
+    else if(state.pane==='home') body=homeBody();
+    else if(state.pane==='todo') body=todoBody();
+    else if(state.pane==='pack') body=packBody();
+    else body=youBody();
+    phone.innerHTML=statusBar()+'<div class="body" aria-live="polite">'+body+'</div>'+tabBar();
+  }
+
+  // ---------- the feature tour ----------
+  function panelCap(t){return '<div class="panel-cap">'+t+'</div>';}
+  function renderDay(){
+    return panelCap('Timeline')+'<div class="app-panel">'+earlier(state.day)+dayCard(state.day,true)+'</div>'+
+      '<div class="stage-nav"><button data-day="-1">'+lu('chevron-left')+(state.day===0?'Last day':'Day '+state.day)+'</button><button data-day="1">'+(state.day===7?'Day 1':'Day '+(state.day+2))+lu('chevron-right')+'</button></div>';
+  }
+  function renderToday(){ return panelCap('Today · Tue, Jun 9')+'<div class="app-panel">'+todayBody()+'</div>'; }
+  function renderCruise(){
+    const rows=[days[1][4][2],days[2][4][0],days[4][4][0],days[5][4][0],days[7][4][0]];
+    const labels=['Mon, Jun 8','Tue, Jun 9','Thu, Jun 11','Fri, Jun 12','Sun, Jun 14'];
+    return panelCap('Northern Aurora · Jun 8 – 14')+'<div class="app-panel"><div class="grp">'+rows.map((r,i)=>ev([r[0],r[1],r[2]||labels[i],r[2]?r[3]:'sub',r[4],r[2]?labels[i]:''])).join('')+'</div></div>';
+  }
+  function renderReminders(){
+    const items=[['Daily briefing','On trip mornings'],['Time to leave','Whale watching · 20 min before'],['All aboard reminder','Every port day · 1 hr before']];
+    const notes=[['7:00 AM','Juneau today. All aboard 4:30 PM.','Daily briefing'],['9:10 AM','Leave by 9:10 AM.','Time to leave'],['3:30 PM','4:30 PM · Juneau, Alaska','All aboard']];
+    return panelCap('Reminders for Tue, Jun 9')+'<div class="app-panel"><div class="grp">'+items.map(([t,s],i)=>'<button class="tg" data-alert="'+i+'" aria-pressed="'+bool(state.alerts.includes(i))+'"><div class="tx"><b>'+t+'</b><small>'+s+'</small></div><span class="sw"></span></button>').join('')+'</div>'+
+      (state.alerts.length?notes.filter((_,i)=>state.alerts.includes(i)).map(([at,body,title])=>'<div class="notif"><span class="appi"></span><div class="tx"><b>'+title+'<span>'+at+'</span></b>'+body+'</div></div>').join(''):'<div class="qsub" style="margin:12px 0 0">No reminders that day.</div>')+'</div>';
+  }
+  function renderPack(){
+    const mode=state.packMode;
+    const n=mode===2?state.repacked.length:state.packed.length;
+    const body = mode===1 ? todoList(false) : (mode===0 ? packList('packed') : packList('repacked'));
+    return panelCap('Alaska')+'<div class="app-panel"><div class="mini-tabs" role="group" aria-label="Lists"><button data-pack="0" aria-pressed="'+bool(mode===0)+'">Pack</button><button data-pack="1" aria-pressed="'+bool(mode===1)+'">To-do</button><button data-pack="2" aria-pressed="'+bool(mode===2)+'">Repack</button></div>'+
+      (mode===1?'':'<div class="prog" style="margin-top:0"><div class="bar"><i style="width:'+(100*n/packing.length)+'%"></i></div>'+Math.round(100*n/packing.length)+'% '+(mode===2?'repacked':'packed')+'</div>')+body+'</div>';
+  }
+  function renderImport(){
+    if(state.importStep===0){
+      const opts=[['airplane','flight','Flight'],['bed','stay','Stay'],['star','activity','Activity'],['fork','food','Food and drink']];
+      return panelCap('From Calendar')+'<div class="app-panel"><div class="q">What is this?</div>'+
+        '<div class="qev"><b>Mendenhall Glacier tour</b><small>Tue, Jun 9 · 1 PM – 3:30 PM</small></div>'+
+        '<div class="answers">'+opts.map(([ic,k,l],i)=>'<button data-answer="'+i+'"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span>'+l+'</button>').join('')+'<button class="leave" data-answer="9">Leave it out</button></div>'+
+        '<button class="skipq" data-answer="8">Skip the questions</button></div>';
+    }
+    const kinds=[['activity','Activity'],['flight','Flight'],['stay','Stay'],['food','Food and drink']];
+    const picked=state.answer>=0&&state.answer<4?kinds[state.answer]:null;
+    const rows=[['flight','DTW → SEA','Sun, Jun 7','sub','7:05 AM',''],['stay','Pike Place Hotel','Sun, Jun 7 · Check-in','sub','3 PM',''],['food','Dinner on the waterfront','Sun, Jun 7','sub','7 PM','']];
+    if(picked) rows.push([picked[0],'Mendenhall Glacier tour','Tue, Jun 9','sub','1 PM','']);
+    const notAdded = picked?0:1;
+    return panelCap('From Calendar')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Ready to add</div><div class="grp">'+rows.map(r=>ev(r)).join('')+'</div>'+
+      '<button class="cta" data-restart="1">Add '+rows.length+' events</button>'+(notAdded?'<span class="linkline">1 not added · Find out why</span>':'')+'</div>';
+  }
+  function renderShare(){
+    const tabs='<div class="mini-tabs" role="group" aria-label="Sharing"><button data-sharing="0" aria-pressed="'+bool(state.sharing===0)+'">Invite people…</button><button data-sharing="1" aria-pressed="'+bool(state.sharing===1)+'">Export itinerary</button></div>';
+    if(state.sharing===0){
+      return panelCap('Before you invite people')+'<div class="app-panel">'+tabs+'<div class="sheet-h">Before you invite people</div>'+
+        '<div class="inv">'+sf('eye')+'<span>They’ll see this trip’s plans: each event’s name, day, time, place and notes.</span></div>'+
+        '<div class="inv">'+sf('lock')+'<span>They can’t change anything.</span></div>'+
+        '<div class="inv">'+sf('personcircle')+'<span>Confirmation numbers, phone numbers, reminders, to-dos and your packing list stay with you.</span></div>'+
+        '<div class="cta" style="margin-top:12px">Continue</div></div>';
+    }
+    return panelCap('Export itinerary · PDF')+'<div class="app-panel">'+tabs+
+      '<div class="pdf"><h6>Alaska</h6><div class="pd">Tue, Jun 9 · Juneau</div>'+
+      '<div class="pr"><span>8 AM</span><span>Arrive in Juneau</span></div>'+
+      '<div class="pr"><span>9:30 AM</span><span>Whale watching'+(state.conf?' · <span class="ref">Conf. WH-4821</span>':'')+(state.notes?'<br><span class="nt">Bring layers and binoculars.</span>':'')+'</span></div>'+
+      '<div class="pr"><span>4:30 PM</span><span>All aboard</span></div></div>'+
+      '<div class="alsoinc">Also include</div><div class="grp">'+
+      '<button class="tg" data-inc="conf" aria-pressed="'+bool(state.conf)+'"><span class="sub" style="display:contents">'+sf('number')+'</span><div class="tx"><b>Confirmation numbers</b></div><span class="sw"></span></button>'+
+      '<button class="tg" data-inc="notes" aria-pressed="'+bool(state.notes)+'"><span class="sub" style="display:contents">'+sf('note')+'</span><div class="tx"><b>Notes</b></div><span class="sw"></span></button></div></div>';
+  }
+  function renderFeature(){
+    const panels=[renderDay,renderToday,renderCruise,renderReminders,renderPack,renderImport,renderShare];
+    const [ic,label,copy]=features[state.feature];
+    const [g,fg,bg]=glyphs[state.feature];
+    find('.hl-text').innerHTML='<h3><span class="fsq" style="color:'+fg+';background:'+bg+'">'+sf(g)+'</span><span>'+label.replace('to-dos','to\u2011dos')+'</span></h3><p>'+copy+'</p>';
+    find('.hl-panel').innerHTML=panels[state.feature]();
+    all('[data-feature]').forEach((el,i)=>el.setAttribute('aria-pressed',bool(i===state.feature)));
+  }
+
+  // ---------- the all-aboard Live Activity ----------
+  function clock12(m){return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m<720?' AM':' PM');}
+  let laTimer=null;
+  const laStates=[
+    ['2:16 PM','Ashore','More than an hour to go: it shows the all-aboard time.'],
+    ['4:02 PM','Last hour','In the last hour it counts down by the second.'],
+    ['4:30 PM','All aboard','At the deadline it says so.']];
+  function laTime(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+  function shipTime(){
+    clearInterval(laTimer);
+    const slot=find('.device-drawing .la-slot'), dl=find('.device-drawing .la-dl'), cap=find('.la-cap');
+    if(!slot) return;
+    const st=state.la||0;
+    if(dl) dl.hidden = st!==1;
+    if(cap) cap.textContent=laStates[st][2];
+    all('[data-la]').forEach(b=>b.setAttribute('aria-pressed',bool(Number(b.dataset.la)===st)));
+    if(st===0){ slot.innerHTML='<small>All aboard</small><b>4:30 PM</b>'; return; }
+    if(st===2){ slot.innerHTML='<b>All aboard</b>'; return; }
+    let secs=28*60;
+    slot.innerHTML='<b class="big">'+laTime(secs)+'</b>';
+    if(reduced.matches) return;
+    laTimer=setInterval(()=>{ secs=Math.max(0,secs-1); const b=slot.querySelector('b'); if(b) b.textContent=laTime(secs); if(!secs) clearInterval(laTimer); },1000);
+  }
+  function liveActivity(){
+    return '<div class="la"><span class="ci">'+sf('ferry')+'</span><div class="tx"><b>Juneau</b><span class="dl la-dl">All aboard 4:30 PM</span><small>Alaska</small></div><div class="cd la-slot"></div></div>';
+  }
+
+  // ---------- devices ----------
+  function renderDevice(){
+    const d3=days[TODAY][4];
+    const scenes=[
+      ()=>'<div class="watchband"><div class="wscr"><div class="wt"><span>Alaska</span>8:50</div><div class="dh">Today</div>'+
+        '<div class="nxl">Next</div><div class="wr"><span class="k-activity" style="display:contents">'+sf('star')+'</span><div><b>Whale watching</b><small>9:30 AM</small></div></div>'+
+        '<div class="wr"><span class="k-food" style="display:contents">'+sf('fork')+'</span><div><b>Dinner on board</b><small>6 PM</small></div></div>'+
+        '<div class="dh">Tomorrow</div><div class="wr"><span class="k-cruise" style="display:contents">'+sf('ferry')+'</span><div><b>Skagway</b><small>7 AM</small></div></div></div></div>',
+      ()=>{
+        const dots=[...Array(8)].map((_,i)=>'<circle cx="'+(6+i*(288/7))+'" cy="9" r="'+(i<=TODAY?2.6:2.2)+'" fill="'+(i<=TODAY?'#6fa8ff':'#3e5f8f')+'"/>').join('');
+        const px=6+TODAY*(288/7);
+        return '<div class="wgrid"><div class="wid"><div class="wh"><span>'+sf('glyph')+'Alaska</span><small>Day 3 of 8</small></div><div class="tdy">Today</div>'+
+          '<div class="wr"><span class="k-activity" style="display:contents">'+sf('star')+'</span><span>Whale watching</span><b>9:30 AM</b></div>'+
+          '<div class="wr"><span class="k-food" style="display:contents">'+sf('fork')+'</span><span>Dinner on board</span><b>6 PM</b></div>'+
+          '<div class="tdy">Tomorrow</div><div class="wr"><span class="k-cruise" style="display:contents">'+sf('ferry')+'</span><span>Skagway</span><b>7 AM</b></div>'+
+          '<div class="route"><svg viewBox="0 0 300 18" preserveAspectRatio="none"><line x1="6" y1="9" x2="294" y2="9" stroke="#3e5f8f" stroke-width="1.4" stroke-dasharray="1.5 4"/><line x1="6" y1="9" x2="'+px+'" y2="9" stroke="#6fa8ff" stroke-width="1.6"/>'+dots+'</svg></div><div class="rd"><span>JUN 7</span><span>JUN 14</span></div></div>'+
+          '<div class="lockbg"><div class="lockw"><div class="rect"><b>'+sf('star')+'Whale watching</b><span>9:30 AM</span></div></div></div></div>';
+      },
+      ()=>'<div class="sea">'+liveActivity()+'<div class="la-pick" role="group" aria-label="Ship’s time in Juneau">'+laStates.map(([t,l],i)=>'<button data-la="'+i+'"><b>'+t+'</b><span>'+l+'</span></button>').join('')+'</div><p class="la-cap"></p></div>',
+      ()=>carPlay(),
+      ()=>'<div class="siri"><span class="orb"></span><div class="ask">“What’s next in Plans?”</div><div class="ans">Next is Whale watching today at 9:30 AM.</div><div class="ask">“When’s all aboard in Plans?”</div><div class="ans">All aboard is 4:30 PM ship’s time, in Juneau.</div></div>',
+      ()=>{
+        const evs=d3; const pick=evs[state.duo];
+        const det={0:[['Arrives','8 AM'],['All aboard','4:30 PM ship’s time'],['Port','Juneau, Alaska']],1:[['When','Tue, Jun 9 · 9:30 AM'],['Where','Statter Harbor'],['Remind me','20 min before']],2:[['When','Tue, Jun 9 · 6 PM'],['Where','Dining room, deck 5'],['Remind me','Off']]}[state.duo];
+        const kindName={cruise:'Port day',activity:'Activity',food:'Food and drink'}[pick[0]];
+        return '<div class="duo"><div class="half"><div class="dth">'+sf('chev-l')+'Alaska <small>· Jun 7 – 14</small></div><div class="dayc">'+
+          '<div class="dayh"><span>Day 3 · Tue, Jun 9 · Juneau</span><span class="w">'+sf('cloud')+'57° / 47°</span></div>'+
+          evs.map((e,i)=>ev(e,{past:i<NEXT&&e[0]!=='cruise',next:i===NEXT,attr:' role="button" tabindex="0" data-duo="'+i+'" aria-label="Open '+e[1]+'"'})).join('')+'</div></div>'+
+          '<div class="half"><div class="rd-h"><span class="k-'+pick[0]+'">'+sf(K[pick[0]])+kindName+'</span><span><span class="ed">Edit</span>&nbsp;&nbsp;'+lu('x')+'</span></div><div class="rd-t">'+pick[1]+'</div>'+
+          det.map(([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+'<span class="dirb">Directions</span></div>'+
+          '<div class="col"><span>8:50</span><div class="tb">'+sf('house','on')+sf('todo')+sf('suitcase')+sf('person')+'</div></div></div>';
+      }
+    ];
+    all('[data-device]').forEach((el,i)=>el.setAttribute('aria-pressed',bool(state.device===i)));
+    device.innerHTML=scenes[state.device]();
+    const [,title,description]=deviceText[state.device];
+    find('.device-copy').innerHTML='<h3>'+title+'</h3><p>'+description+'</p>';
+    if(state.device===2) shipTime(); else clearInterval(laTimer);
+  }
+  const cpStops=[
+    {home:true,ic:'bed',k:'stay',name:'Pike Place Hotel',line:'check-out Mon 10 AM',rows:[['Address','1400 1st Ave, Seattle'],['Check-out','Mon, Jun 8 · 10 AM'],['Phone','(206) 555-0142']],call:true},
+    {ic:'fork',k:'food',name:'Dinner on the waterfront',line:'Today 7 PM · 1301 Alaskan Way',rows:[['Address','1301 Alaskan Way, Seattle'],['When','Today · 7 PM']]},
+    {ic:'car',k:'transit',name:'Ride to Pier 91',line:'Tomorrow 10:30 AM · 2001 W Garfield St',rows:[['Drop-off','Pier 91, 2001 W Garfield St'],['When','Mon, Jun 8 · 10:30 AM']]}];
+  function cpRow(s,i){ return '<button class="cr" data-cp="'+i+'"><span class="k-'+s.k+'" style="display:contents">'+sf(s.ic)+'</span><span class="tx"><b>'+s.name+'</b><small>'+s.line+'</small></span>'+lu('chevron-right')+'</button>'; }
+  function carPlay(){
+    const dock='<div class="dock"><span>6:40</span><div class="apps"><i style="background:#3a3a3c">'+sf('mappin')+'</i><i style="background:#3a3a3c">'+sf('music')+'</i><i style="background:url(assets/plans-icon.svg) center/cover"></i></div>'+sf('grid')+'</div>';
+    if(state.cp==null){
+      return '<div class="cp">'+dock+'<div class="main"><div class="bar">Alaska<button class="cpb" data-cp="0">Home base</button></div><div class="lst">'+
+        '<div class="sh">Home base</div>'+cpRow(cpStops[0],0)+'<div class="sh">Today · Sun, Jun 7</div>'+cpRow(cpStops[1],1)+'<div class="sh">Tomorrow · Mon, Jun 8</div>'+cpRow(cpStops[2],2)+'</div></div></div>';
+    }
+    const s=cpStops[state.cp];
+    return '<div class="cp">'+dock+'<div class="main"><div class="bar"><button class="cpback" data-cp="back">'+lu('chevron-left')+'Alaska</button></div><div class="lst cpd">'+
+      '<div class="cpt"><span class="k-'+s.k+'" style="display:contents">'+sf(s.ic)+'</span>'+s.name+'</div>'+s.rows.map(([k,v])=>'<div class="cpkv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+
+      '<div class="cpbtns"><span class="go">Start Directions</span>'+(s.call?'<span>Call</span>':'')+'</div></div></div></div>';
+  }
+  function closeMenu(){ find('#p-nav')?.classList.remove('open'); find('#p-menu')?.setAttribute('aria-expanded','false'); }
+  function flash(el){ el.classList.remove('appear'); void el.offsetHeight; el.classList.add('appear'); }
+  function render(){ renderPhone(); renderFeature(); renderDevice(); shipTime(); }
+
+  find('.device-options').innerHTML=deviceText.map(([name],i)=>'<button data-device="'+i+'">'+name+'</button>').join('');
+  const shortTabs=['Timeline','Today','Cruises','Reminders','Packing and to-dos','Imports','Sharing'];
+  find('.hl-tabs').innerHTML=shortTabs.map((label,i)=>'<button data-feature="'+i+'">'+label.replace('to-dos','to\u2011dos')+'</button>').join('');
+
+  root.addEventListener('click',event=>{
+    const anchor=event.target.closest('a');
+    if(anchor){
+      closeMenu();
+      const href=anchor.getAttribute('href')||'';
+      if(href.startsWith('#p-')){ event.preventDefault(); find(href).scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'}); }
+      return;
+    }
+    const button=event.target.closest('button,[data-duo]');
+    if(!button){ closeMenu(); return; }
+    if(button.id==='p-menu'){ const o=find('#p-nav').classList.toggle('open'); button.setAttribute('aria-expanded',bool(o)); return; }
+    closeMenu();
+    const d=button.dataset;
+    if('pane' in d){ state.pane=d.pane; renderPhone(); flash(phone.querySelector('.body')); }
+    else if('seg' in d){ state.seg=Number(d.seg); renderPhone(); }
+    else if('open' in d){ const n=Number(d.open); if(n!==state.day){ state.day=n; renderPhone(); renderFeature(); } }
+    else if('day' in d){ state.day=(state.day+Number(d.day)+days.length)%days.length; renderFeature(); if(state.pane==='trip'&&state.seg===0) renderPhone(); }
+    else if('feature' in d){ state.feature=Number(d.feature); renderFeature(); }
+    else if('device' in d){ state.device=Number(d.device); renderDevice(); flash(device); }
+    else if('duo' in d){ state.duo=Number(d.duo); renderDevice(); }
+    else if('la' in d){ state.la=Number(d.la); shipTime(); }
+    else if('cp' in d){ state.cp=d.cp==='back'?null:Number(d.cp); renderDevice(); }
+    else {
+      if('check' in d){ state[d.check]=toggleNum(state[d.check],Number(d.num)); }
+      if('alert' in d) state.alerts=toggleNum(state.alerts,Number(d.alert));
+      if('pack' in d) state.packMode=Number(d.pack);
+      if('sharing' in d) state.sharing=Number(d.sharing);
+      if('inc' in d) state[d.inc]=!state[d.inc];
+      if('answer' in d){ const a=Number(d.answer); state.answer=a===9?-1:(a===8?-1:a); state.importStep=1; }
+      if('restart' in d){ state.importStep=0; state.answer=-1; }
+      renderFeature();
+      if('check' in d) renderPhone();
+    }
+  });
+  root.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&find('#p-nav').classList.contains('open')){ closeMenu(); find('#p-menu').focus(); }
+    const t=event.target.closest('[data-duo]');
+    if(t&&(event.key==='Enter'||event.key===' ')){ event.preventDefault(); state.duo=Number(t.dataset.duo); renderDevice(); }
+  });
+  render();
+})();
+
+</script>
+</div>
+</body>
+</html>

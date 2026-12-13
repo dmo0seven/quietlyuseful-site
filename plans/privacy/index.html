@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plans privacy</title>
+<meta name="description" content="What Plans keeps, where it lives, and who can see it. Nothing is collected.">
+<style>
+  @font-face{font-family:PlansSans;src:url(../assets/plans-sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+  @font-face{font-family:PlansDisplay;src:url(../assets/plans-display-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+  :root{--ink:#102943;--orange:#be471d;--paper:#fcfaf5;--grey:#43596b;--line:#d9dfdf}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font:400 16px/1.65 PlansSans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:0 24px 64px}
+  header{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;min-height:84px}
+  .wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:-.055em;color:var(--ink);text-decoration:none}
+  .wordmark i{width:34px;height:34px;border-radius:24%;background:url(../assets/plans-icon.svg) center/cover;box-shadow:0 1px 3px #15294123}
+  header a.back{font-size:15px;font-weight:620;color:var(--ink);text-decoration:none}
+  header a.back:hover{color:var(--orange)}
+  main{max-width:680px;margin:0 auto}
+  .kicker{font-size:12px;font-weight:760;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin:28px 0 14px}
+  h1{font-size:clamp(40px,7vw,64px);font-weight:730;letter-spacing:-.052em;line-height:1.03;margin-bottom:18px}
+  h1 em{font:italic 400 1.08em/.98 PlansDisplay,Georgia,serif;color:var(--orange);letter-spacing:-.037em}
+  .lede{color:#223951;font-size:19px;line-height:1.55;margin-bottom:30px}
+  h2{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:34px 0 8px;padding-top:22px;border-top:1px solid var(--line)}
+  p,li{color:var(--grey);font-size:16px;margin-bottom:12px}
+  ul{padding-left:20px}
+  li{margin-bottom:8px}
+  strong{color:var(--ink);font-weight:650}
+  a{color:var(--orange)}
+  .meta{margin-top:44px;padding:22px 24px;border-radius:18px;background:#f3ecdf;font-size:14px;line-height:2;color:var(--grey)}
+  .meta span{display:inline-block;min-width:96px;color:#7a8794}
+  .meta a{color:var(--orange);text-decoration:none}
+  .meta a:hover{text-decoration:underline}
+</style>
+<link rel="icon" href="../assets/plans-icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header><a class="wordmark" href="/plans/"><i></i>Plans</a><a class="back" href="/plans/">Back to Plans</a></header>
+<main>
+  <div class="kicker">Plans · Quietly Useful LLC</div>
+  
+  <h1>Privacy, <em>quietly.</em></h1>
+  <p class="lede">Plans keeps your trips: flights, stays, cruises, what to pack and when to leave. They are yours. They live on your devices and in your own iCloud account, and nothing about them is sent to us.</p>
+
+  <h2>What we collect</h2>
+  <p><strong>Nothing.</strong> Plans has no account to sign up for, no analytics, no advertising and no tracking of any kind. There is no server at Quietly Useful that your trips could reach.</p>
+
+  <h2>Where your trips live</h2>
+  <ul>
+    <li><strong>On your iPhone and Apple Watch</strong>, in the app's own storage.</li>
+    <li><strong>In your iCloud account</strong>, so your trips follow you between devices. Sync uses Apple's CloudKit, in the private database that belongs to your Apple Account. Quietly Useful cannot read it, and Apple's iCloud terms govern it.</li>
+    <li><strong>In backup files you make.</strong> A backup is a file you save to a place you choose. It holds your own trips, with booking references, to-dos, packing lists and passports, so keep it somewhere you trust.</li>
+  </ul>
+
+  <h2>Sharing a trip</h2>
+  <p>When you invite someone to a trip, Plans shares a copy of its itinerary with them through Apple's iCloud sharing. They see each event’s name, day, time, place and notes. They never see your confirmation numbers, your phone numbers, your reminders, to-dos and packing list, or your travel documents.</p>
+  <p>Apple shows the people on a shared trip each other's names, as it does for anything shared through iCloud. You can stop sharing at any time, and the people you invited lose access to the trip.</p>
+
+  <h2>What goes to Apple</h2>
+  <ul>
+    <li><strong>Weather</strong> comes from Apple Weather. Plans sends the coordinates of a place in your trip and gets back a forecast.</li>
+    <li><strong>Place search, time zones and travel times</strong> come from Apple Maps. Plans sends what you type in a search and the places in your trip.</li>
+  </ul>
+  <p>Plans does not ask for your location and does not read it.</p>
+
+  <h2>Directions</h2>
+  <p>When you ask for directions, Plans hands the address to the maps app you chose: Apple Maps, Google Maps or Waze. From there, that app's own privacy policy applies.</p>
+
+  <h2>Things you bring in or take out</h2>
+  <ul>
+    <li><strong>Calendar.</strong> If you add events from your Calendar, Plans reads the events between the dates you choose, on your iPhone. It never changes your Calendar.</li>
+    <li><strong>Files.</strong> Importing reads the file you choose and nothing else. Exporting an itinerary or a backup writes a file to a place you choose.</li>
+    <li><strong>Photos.</strong> If you add a photo of where you parked, you pick it with the iOS photo picker. Plans sees only the photo you pick.</li>
+  </ul>
+
+  <h2>Travel documents</h2>
+  <p>For a passport, Plans keeps a name you give it, the issuing country and the expiry date, so it can remind you to renew. It does not ask for the passport number. Travel documents are never shared with people you invite and never included in a problem report.</p>
+
+  <h2>Reminders, the Lock Screen and the car</h2>
+  <p>Reminders, widgets and Live Activities are made on your iPhone. Nothing is sent to us to deliver them. Your trips are added to your iPhone's own search so you can find them, and that stays on the device.</p>
+  <p>"Hide sensitive Lock Screen details" keeps confirmation and booking numbers off the Lock Screen. CarPlay shows your stops, times and addresses, and never shows booking numbers or notes.</p>
+
+  <h2>App Lock</h2>
+  <p>If you turn on App Lock, Plans asks iOS to confirm it is you with Face ID, Touch ID or your passcode. That check happens inside iOS. Plans never sees your face, fingerprint or passcode, only an answer of yes or no.</p>
+
+  <h2>Plans+</h2>
+  <p>Purchases are made through Apple. We never see your card, your name or your email address. Apple tells Plans only whether Plans+ is active on your Apple Account, and tells us how many were sold, not who bought them.</p>
+  <p>Plans keeps a small note in your iCloud account that your free trip has been made, so it follows you to a new iPhone.</p>
+
+  <h2>If you write to us</h2>
+  <p>If you email us, we receive your email address and what you write, and we use them only to answer you.</p>
+  <p>A problem report sent from the app adds the app version, the iOS version, the iPhone model, your language and time zone, counts such as how many trips and events you have, and which settings are on. It never includes trip names, places, notes or booking numbers. A log is included only if you choose to add it, and you see it before it is sent.</p>
+
+  <h2>What Apple may tell us</h2>
+  <p>If you have chosen in iOS to share analytics with app developers, Apple gives us totals, such as how many people use Plans, and crash reports. They do not identify you.</p>
+
+  <h2>Deleting</h2>
+  <p>Deleting a trip removes it from all your devices and from your iCloud account. "Erase all data" in the You tab removes everything Plans has stored. Backup files you saved stay where you put them until you delete them.</p>
+
+  <h2>Children</h2>
+  <p>Plans is not directed at children under 13 and does not knowingly collect information from anyone, of any age.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the date below changes with it, and the new version is published at this address.</p>
+
+  <hr>
+  <div class="meta">
+    <span>Effective</span> &nbsp; December 12, 2026<br>
+    <span>Questions</span> &nbsp; <a href="mailto:support@quietlyuseful.com">support@quietlyuseful.com</a><br>
+    <span>Terms</span> &nbsp; <a href="/plans/terms/">quietlyuseful.com/plans/terms</a><br>
+    <span>Quietly Useful LLC</span> &nbsp; Built in the USA
+  </div>
+</main>
+</body>
+</html>
