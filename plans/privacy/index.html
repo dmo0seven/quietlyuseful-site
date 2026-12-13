@@ -1,47 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plans privacy</title>
 <meta name="description" content="What Plans keeps, where it lives, and who can see it. Nothing is collected.">
+<link rel="icon" href="/plans/assets/plans-icon.svg" type="image/svg+xml">
 <style>
-  @font-face{font-family:PlansSans;src:url(../assets/plans-sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
-  @font-face{font-family:PlansDisplay;src:url(../assets/plans-display-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
-  :root{--ink:#102943;--orange:#be471d;--paper:#fcfaf5;--grey:#43596b;--line:#d9dfdf}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--paper);color:var(--ink);font:400 16px/1.65 PlansSans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:0 24px 64px}
-  header{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;min-height:84px}
-  .wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:-.055em;color:var(--ink);text-decoration:none}
-  .wordmark i{width:34px;height:34px;border-radius:24%;background:url(../assets/plans-icon.svg) center/cover;box-shadow:0 1px 3px #15294123}
-  header a.back{font-size:15px;font-weight:620;color:var(--ink);text-decoration:none}
-  header a.back:hover{color:var(--orange)}
-  main{max-width:680px;margin:0 auto}
-  .kicker{font-size:12px;font-weight:760;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin:28px 0 14px}
-  h1{font-size:clamp(40px,7vw,64px);font-weight:730;letter-spacing:-.052em;line-height:1.03;margin-bottom:18px}
-  h1 em{font:italic 400 1.08em/.98 PlansDisplay,Georgia,serif;color:var(--orange);letter-spacing:-.037em}
-  .lede{color:#223951;font-size:19px;line-height:1.55;margin-bottom:30px}
-  h2{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:34px 0 8px;padding-top:22px;border-top:1px solid var(--line)}
-  p,li{color:var(--grey);font-size:16px;margin-bottom:12px}
-  ul{padding-left:20px}
-  li{margin-bottom:8px}
-  strong{color:var(--ink);font-weight:650}
-  a{color:var(--orange)}
-  .meta{margin-top:44px;padding:22px 24px;border-radius:18px;background:#f3ecdf;font-size:14px;line-height:2;color:var(--grey)}
-  .meta span{display:inline-block;min-width:96px;color:#7a8794}
-  .meta a{color:var(--orange);text-decoration:none}
-  .meta a:hover{text-decoration:underline}
+@font-face{font-family:PlansSans;src:url(/plans/assets/plans-sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+:root{color-scheme:light;--ink:#102943;--grey:#43596b;--paper:#f7f3ec;--line:#dcd6cb;--org:#FF7A3D;--org-d:#c2500f;--navy:#0b1430}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+a{color:var(--org-d)}
+a:focus-visible{outline:3px solid #488fc2;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lnav{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(16,41,67,.1)}
+.lnav-in{height:54px;display:flex;align-items:center;gap:22px}
+.lname{display:flex;align-items:center;gap:9px;font:800 22px/1 PlansSans,sans-serif;letter-spacing:-.05em;margin-right:auto;color:var(--ink);text-decoration:none}
+.appmark{width:28px;height:28px;border-radius:24%;background:url(/plans/assets/plans-icon.svg) center/cover;box-shadow:0 1px 3px #15294123}
+.llinks{display:flex;gap:24px;font-size:13px;font-weight:550}
+.llinks a{color:#2a3f55;text-decoration:none}
+.llinks a:hover,.llinks a[aria-current]{color:var(--org-d)}
+.soon{background:var(--navy);color:#fff;border-radius:980px;padding:5px 13px;font-size:12px;font-weight:600;white-space:nowrap}
+.head{background:var(--paper);padding-block:clamp(56px,7vw,96px) clamp(40px,5vw,64px)}
+.head .eyebrow{font-size:clamp(16px,1.5vw,19px);font-weight:650;color:var(--org-d);margin:0 0 12px}
+h1{font:720 clamp(44px,6vw,76px)/1.02 PlansSans,-apple-system,sans-serif;letter-spacing:-.05em;margin:0}
+h1 .dot{color:var(--org)}
+.lede{font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:#223951;max-width:36em;margin:20px 0 0;font-weight:500}
+main{max-width:760px;padding-block:clamp(40px,5vw,64px) clamp(56px,7vw,96px)}
+main h2{font:700 clamp(22px,2.2vw,26px)/1.2 PlansSans,-apple-system,sans-serif;letter-spacing:-.03em;margin:40px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+main h2:first-child{margin-top:0;padding-top:0;border-top:0}
+main p,main li{color:var(--grey);margin:0 0 12px}
+main ul{padding-left:20px;margin:0 0 12px}
+main li{margin-bottom:8px}
+main strong{color:var(--ink);font-weight:650}
+.meta{margin-top:44px;padding:22px 24px;border-radius:20px;background:var(--paper);font-size:15px;line-height:1.9;color:var(--grey)}
+.meta div{display:flex;gap:14px;flex-wrap:wrap}
+.meta span:first-child{min-width:96px;color:#7a8794}
+.foot{background:var(--navy);color:#c6d3e2;padding:24px 0 36px;font-size:12.5px;line-height:1.5}
+.fn{margin:0;padding-bottom:14px;border-bottom:1px solid #ffffff22}
+.frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:14px}
+.flinks{display:flex;flex-wrap:wrap}
+.flinks a{color:#c6d3e2;text-decoration:none;padding:0 10px;border-left:1px solid #ffffff33}
+.flinks a:first-child{border-left:0;padding-left:0}
+.flinks a:hover{color:#fff;text-decoration:underline}
+@media(max-width:730px){.llinks{display:none}.soon{display:none}}
 </style>
-<link rel="icon" href="../assets/plans-icon.svg" type="image/svg+xml">
 </head>
 <body>
-<header><a class="wordmark" href="/plans/"><i></i>Plans</a><a class="back" href="/plans/">Back to Plans</a></header>
-<main>
-  <div class="kicker">Plans · Quietly Useful LLC</div>
-  
-  <h1>Privacy, <em>quietly.</em></h1>
+<nav class="lnav" aria-label="Plans"><div class="wrap lnav-in">
+  <a class="lname" href="/plans/"><span class="appmark"></span>Plans</a>
+  <div class="llinks"><a href="/plans/#p-tour">The app</a><a href="/plans/#p-devices">Devices</a><a href="/plans/#p-plus">Plans<span style="color:var(--org)">+</span></a><a href="/plans/#p-faq">FAQ</a><a href="/plans/privacy/" aria-current="page">Privacy</a></div>
+  <span class="soon">Coming soon</span>
+</div></nav>
+<header class="head"><div class="wrap">
+  <p class="eyebrow">Plans · Quietly Useful LLC</p>
+  <h1>Privacy<span class="dot">.</span></h1>
   <p class="lede">Plans keeps your trips: flights, stays, cruises, what to pack and when to leave. They are yours. They live on your devices and in your own iCloud account, and nothing about them is sent to us.</p>
-
+</div></header>
+<main class="wrap">
   <h2>What we collect</h2>
   <p><strong>Nothing.</strong> Plans has no account to sign up for, no analytics, no advertising and no tracking of any kind. There is no server at Quietly Useful that your trips could reach.</p>
 
@@ -105,11 +123,12 @@
 
   <hr>
   <div class="meta">
-    <span>Effective</span> &nbsp; December 12, 2026<br>
-    <span>Questions</span> &nbsp; <a href="mailto:support@quietlyuseful.com">support@quietlyuseful.com</a><br>
-    <span>Terms</span> &nbsp; <a href="/plans/terms/">quietlyuseful.com/plans/terms</a><br>
-    <span>Quietly Useful LLC</span> &nbsp; Built in the USA
+    <div><span>Effective</span><span>December 12, 2026</span></div><div><span>Questions</span><span><a href="mailto:support@quietlyuseful.com">support@quietlyuseful.com</a></span></div><div><span>Terms</span><span><a href="/plans/terms/">quietlyuseful.com/plans/terms</a></span></div><div><span>Quietly Useful LLC</span><span>Built in the USA</span></div>
   </div>
 </main>
+<footer class="foot"><div class="wrap">
+  <p class="fn">Plans is coming soon to the App Store.</p>
+  <div class="frow"><span>© 2026 Quietly Useful LLC</span><span class="flinks"><a href="/plans/">Plans</a><a href="/plans/privacy/">Privacy</a><a href="/plans/terms/">Terms</a><a href="mailto:support@quietlyuseful.com">Support</a><a href="https://quietlyuseful.com/">Quietly Useful</a></span></div>
+</div></footer>
 </body>
 </html>
