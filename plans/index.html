@@ -616,7 +616,7 @@ body{margin:0;background:#fff}
 
 @media(max-width:730px){
   #plans-alaska .phone{position:relative;inset:auto;transform:rotate(2.7deg);width:270px;font-size:12.5px;align-self:center}
-  #plans-alaska .device-drawing{min-height:380px;width:100%}
+  #plans-alaska .device-drawing{min-height:0;width:100%}
   #plans-alaska .cp,#plans-alaska .duo{border-width:4px;border-radius:15px}
 }
 @media(max-width:430px){
@@ -652,6 +652,8 @@ body{margin:0;background:#fff}
 #plans-alaska .done b{display:block;font-weight:700}
 #plans-alaska .done small{display:block;font-size:13px;color:var(--a-sub);margin-top:2px}
 #plans-alaska .wscr .wr small.gold{color:var(--c-gold)}
+#plans-alaska .hl-panel .ev.past{opacity:.72}
+#plans-alaska .duo [data-duo][aria-current=true]{background:rgba(111,168,255,.14);border-radius:.6em}
 
 </style>
 <div id="plans-alaska"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="l-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
@@ -772,7 +774,7 @@ body{margin:0;background:#fff}
 <section class="tour" id="p-tour">
   <div class="wrap center">
     <h2>A week in Alaska<span class="dot">.</span></h2>
-    <p class="subt">Explore a week in Alaska. Switch days, pack for the weather, or import a glacier tour.</p>
+    <p class="subt">Switch days, pack for the weather, or import a glacier tour.</p>
     <div class="hl-tabs seg-pill" role="group" aria-label="Choose a feature"></div>
   </div>
   <div class="wrap">
@@ -923,7 +925,7 @@ body{margin:0;background:#fff}
     ['Siri','Just ask.','Ask Siri what’s next, or when you need to be back on board.'],
     ['iPhone Duo','Your day, side by side.','Pick an event on the left. Its details open on the right, with the rest of your day still in view.']
   ];
-  const defaults = {la:0,cp:null,day:TODAY,pane:'trip',seg:0,feature:0,device:0,minutes:856,duo:1,early:true,imported:null,packMode:0,packed:[0,1],repacked:[],sugg:[],suggOff:false,bought:0,souvDone:[],tasks:[0,1,2],alerts:[0,1,2],importStep:0,answer:-1,sharing:0,conf:false,notes:false};
+  const defaults = {la:1,cp:null,day:TODAY,pane:'trip',seg:0,feature:0,device:0,minutes:856,duo:'Whale watching',early:true,imported:null,packMode:0,packed:[0,1],repacked:[],sugg:[],suggOff:false,bought:0,souvDone:[],tasks:[0,1,2],alerts:[0,1,2],importStep:0,answer:-1,sharing:0,conf:false,notes:false};
   const state = structuredClone(defaults);
   const phone = find('#ph');
   const device = find('.device-drawing');
@@ -1076,13 +1078,13 @@ body{margin:0;background:#fff}
     if(state.imported||state.answer<0||state.answer>3) return;
     const row=[kinds[state.answer],GLACIER,'Until 3:30 PM','sub','1 PM',''];
     const list=days[TODAY][4]; const at=list.findIndex(e=>e[1]==='Dinner on board');
-    list.splice(at<0?list.length:at,0,row); state.imported=row;
+    list.splice(at<0?list.length:at,0,row); state.imported=row; renderDevice();
   }
   function unImport(){
     if(!state.imported) return;
     const list=days[TODAY][4]; const i=list.indexOf(state.imported);
     if(i>=0) list.splice(i,1);
-    state.imported=null; if(state.duo>=list.length) state.duo=1; renderPhone();
+    state.imported=null; renderPhone(); renderDevice();
   }
   function renderImport(){
     if(state.importStep===0){
@@ -1182,12 +1184,12 @@ body{margin:0;background:#fff}
       ()=>carPlay(),
       ()=>'<div class="siri"><span class="orb"></span><div class="ask">“What’s next in Plans?”</div><div class="ans">Next is Whale watching today at 9:30 AM.</div><div class="ask">“When’s all aboard in Plans?”</div><div class="ans">All aboard is 4:30 PM ship’s time, in Juneau.</div></div>',
       ()=>{
-        const evs=d3; const pick=evs[state.duo];
+        const evs=d3; const pick=evs.find(e=>e[1]===state.duo)||evs[NEXT];
         const det={'Juneau':[['Arrives','8 AM'],['All aboard','4:30 PM ship’s time'],['Port','Juneau, Alaska']],'Whale watching':[['When','Tue, Jun 9 · 9:30 AM'],['Where','Statter Harbor'],['Remind me','20 min before']],'Mendenhall Glacier tour':[['When','Tue, Jun 9 · 1 PM – 3:30 PM'],['Where','Mendenhall Glacier'],['Remind me','Off']],'Dinner on board':[['When','Tue, Jun 9 · 6 PM'],['Where','Dining room, deck 5'],['Remind me','Off']]}[pick[1]];
-        const kindName={cruise:'Port day',activity:'Activity',food:'Food and drink'}[pick[0]];
+        const kindName={cruise:'Port day',activity:'Activity',food:'Food and drink',flight:'Flight',stay:'Stay',transit:'Transit'}[pick[0]]||'Plan';
         return '<div class="duo"><div class="half"><div class="dth">'+sf('chev-l')+'Alaska <small>· Jun 7 – 14</small></div><div class="dayc">'+
           '<div class="dayh"><span>Day 3 · Tue, Jun 9 · Juneau</span><span class="w">'+sf('cloud')+'57° / 47°</span></div>'+
-          evs.map((e,i)=>ev(e,{past:i<NEXT&&e[0]!=='cruise',next:i===NEXT,attr:' role="button" tabindex="0" data-duo="'+i+'" aria-label="Open '+e[1]+'"'})).join('')+'</div></div>'+
+          evs.map((e,i)=>ev(e,{past:i<NEXT&&e[0]!=='cruise',next:i===NEXT,attr:' role="button" tabindex="0" data-duo="'+e[1]+'" aria-label="Open '+e[1]+'"'+(e===pick?' aria-current="true"':'')})).join('')+'</div></div>'+
           '<div class="half"><div class="rd-h"><span class="k-'+pick[0]+'">'+sf(K[pick[0]])+kindName+'</span><span><span class="ed">Edit</span>&nbsp;&nbsp;'+lu('x')+'</span></div><div class="rd-t">'+pick[1]+'</div>'+
           det.map(([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+'<span class="dirb">Directions</span></div>'+
           '<div class="col"><span>8:50</span><div class="tb">'+sf('house','on')+sf('todo')+sf('suitcase')+sf('person')+'</div></div></div>';
@@ -1242,7 +1244,7 @@ body{margin:0;background:#fff}
     else if('day' in d){ state.day=(state.day+Number(d.day)+days.length)%days.length; renderFeature(); if(state.pane==='trip'&&state.seg===0) renderPhone(); }
     else if('feature' in d){ state.feature=Number(d.feature); renderFeature(); }
     else if('device' in d){ state.device=Number(d.device); renderDevice(); flash(device); }
-    else if('duo' in d){ state.duo=Number(d.duo); renderDevice(); }
+    else if('duo' in d){ state.duo=d.duo; renderDevice(); }
     else if('la' in d){ state.la=Number(d.la); shipTime(); }
     else if('cp' in d){ state.cp=d.cp==='back'?null:Number(d.cp); renderDevice(); }
     else {
@@ -1266,7 +1268,7 @@ body{margin:0;background:#fff}
   root.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&find('#p-nav').classList.contains('open')){ closeMenu(); find('#p-menu').focus(); }
     const t=event.target.closest('[data-duo]');
-    if(t&&(event.key==='Enter'||event.key===' ')){ event.preventDefault(); state.duo=Number(t.dataset.duo); renderDevice(); }
+    if(t&&(event.key==='Enter'||event.key===' ')){ event.preventDefault(); state.duo=t.dataset.duo; renderDevice(); }
   });
   render();
 })();
