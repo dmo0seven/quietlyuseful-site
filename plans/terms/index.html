@@ -22,7 +22,8 @@ a:focus-visible{outline:3px solid #488fc2;outline-offset:3px;border-radius:6px}
 .llinks{display:flex;gap:24px;font-size:13px;font-weight:550}
 .llinks a{color:#2a3f55;text-decoration:none}
 .llinks a:hover,.llinks a[aria-current]{color:var(--org-d)}
-.soon{background:var(--navy);color:#fff;border-radius:980px;padding:5px 13px;font-size:12px;font-weight:600;white-space:nowrap}
+.soon{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-size:12.5px;font-weight:600;white-space:nowrap;opacity:.8}
+.soon:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--org)}
 .head{background:var(--paper);padding-block:clamp(56px,7vw,96px) clamp(40px,5vw,64px)}
 .head .eyebrow{font-size:clamp(16px,1.5vw,19px);font-weight:650;color:var(--org-d);margin:0 0 12px}
 h1{font:720 clamp(44px,6vw,76px)/1.02 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;letter-spacing:-.022em;margin:0}
@@ -45,60 +46,84 @@ main strong{color:var(--ink);font-weight:650}
 .flinks a{color:#c6d3e2;text-decoration:none;padding:0 10px;border-left:1px solid #ffffff33}
 .flinks a:first-child{border-left:0;padding-left:0}
 .flinks a:hover{color:#fff;text-decoration:underline}
-@media(max-width:730px){.llinks{display:none}.soon{display:none}}
+.menu{display:none;width:40px;height:40px;border:0;background:none;color:var(--ink);border-radius:10px;cursor:pointer;place-items:center}
+.menu svg{width:22px;height:22px}
+.dated{margin:14px 0 0;font-size:15px;color:#5b6b7a}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.jump a{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 13px}
+.jump a:hover{border-color:var(--org-d);color:var(--org-d)}
+main h2{scroll-margin-top:70px}
+@media(max-width:730px){.soon{display:none}.menu{display:grid}
+.llinks{display:none;position:absolute;left:0;right:0;top:54px;flex-direction:column;gap:0;background:rgba(250,248,243,.98);border-bottom:1px solid rgba(16,41,67,.1);padding:4px max(5vw,16px) 10px;font-size:16px}
+.llinks.open{display:flex}
+.llinks a{padding:12px 0;border-top:1px solid rgba(16,41,67,.08)}
+.llinks a:first-child{border-top:0}}
 </style>
 </head>
 <body>
 <nav class="lnav" aria-label="Plans"><div class="wrap lnav-in">
   <a class="lname" href="/plans/"><span class="appmark"></span>Plans</a>
-  <div class="llinks"><a href="/plans/#p-tour">The app</a><a href="/plans/#p-devices">Beyond the app</a><a href="/plans/#p-plus">Plans<span style="color:var(--org)">+</span></a><a href="/plans/#p-faq">FAQ</a><a href="/plans/terms/" aria-current="page">Terms</a></div>
+  <div class="llinks" id="llinks"><a href="/plans/#p-tour">The app</a><a href="/plans/#p-devices">Beyond the app</a><a href="/plans/#p-plus">Plans<span style="color:var(--org)">+</span></a><a href="/plans/#p-faq">FAQ</a><a href="/plans/terms/" aria-current="page">Terms</a></div>
   <span class="soon">Coming soon</span>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="llinks" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
 <header class="head"><div class="wrap">
   <p class="eyebrow">Plans · Quietly Useful LLC</p>
   <h1>Terms<span class="dot">.</span></h1>
   <p class="lede">Plans is licensed to you under Apple's standard license agreement for apps. The short sections below add how Plans+ works and a few plain points about using the app.</p>
+  <p class="dated">Effective December 13, 2026</p>
 </div></header>
 <main class="wrap">
   <h2>The license</h2>
-  <p>Your use of Plans is covered by Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a>. Nothing here takes away from it.</p>
+  <p>Your use of Plans is covered by Apple's Licensed Application End User License Agreement. Nothing here takes away from it.</p>
 
   <h2>Your first trip is free</h2>
-  <p>Your first trip is free, with everything included. Joining a trip that someone shares with you is always free.</p>
+  <p>Your first trip includes every feature and has no time limit. Plans+ is needed to make more trips of your own, including duplicating a trip or importing a new one.</p>
+  <p>If you delete your free trip within seven days of making it, or before its first day begins, you can make another free trip. Plans tells you whether your free trip will come back before you confirm the delete. If your plans change, you can also change the trip's dates.</p>
 
   <h2>Plans+</h2>
-  <ul>
-    <li><strong>What it is.</strong> Plans+ is a yearly subscription that lets you make as many trips of your own as you like.</li>
-    <li><strong>The price.</strong> The app shows the price in your currency before you subscribe.</li>
-    <li><strong>Payment.</strong> Payment is charged to your Apple Account when you confirm the purchase.</li>
-    <li><strong>Renewal.</strong> Plans+ renews each year at the price shown unless you cancel at least 24 hours before the end of the year you have paid for.</li>
-    <li><strong>Cancelling.</strong> You can manage or cancel Plans+ in the Settings app, under your name, in Subscriptions.</li>
-    <li><strong>If it ends.</strong> The trips you have made stay yours and keep working in full. You need Plans+ again only to make another trip.</li>
-    <li><strong>Family Sharing.</strong> Plans+ can be used by the members of your Family Sharing group.</li>
-    <li><strong>Refunds.</strong> Apple handles purchases and refunds. You can ask Apple for a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
-  </ul>
-  <p>A Plans+ Lifetime membership, where one has been given, does not renew and does not end.</p>
+  <p><strong>What it is.</strong> Plans+ is a yearly subscription that lets you make as many trips of your own as you like.</p>
+  <p><strong>The price.</strong> The app shows the price in your currency before you subscribe.</p>
+  <p><strong>Payment.</strong> Payment is charged to your Apple Account when you confirm the purchase.</p>
+  <p><strong>Renewal.</strong> Plans+ renews automatically each year at the price shown until you cancel. Apple may charge your account up to 24 hours before the renewal date. To avoid the next charge, cancel at least 24 hours before your renewal date.</p>
+  <p><strong>Cancelling.</strong> You can manage or cancel Plans+ in the Settings app, under your name, in Subscriptions.</p>
+  <p><strong>If it ends.</strong> The trips you have made stay yours and keep working in full. You need Plans+ again only to make another trip.</p>
+  <p><strong>Family Sharing.</strong> Plans+ can be used by the members of your Family Sharing group.</p>
+  <p><strong>Refunds.</strong> Apple handles purchases and refunds. You can ask Apple for a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+  <p><strong>Plans+ Lifetime.</strong> If you have been given Plans+ Lifetime, there is no recurring fee and it has no scheduled end. It can be used by your Family Sharing group too.</p>
 
-  <h2>Check your times</h2>
-  <p>Plans shows what you, and the people you share with, put into it. Flights, sailings and all aboard times change. Always confirm them with your airline, cruise line or other operator. Leave-by times, travel times and weather are estimates, and Plans can be wrong.</p>
+  <h2>Three ways to use a trip</h2>
+  <p><strong>Joining a trip someone shares with you</strong> is always free and doesn't use your free trip. You can see the trip but not change it.</p>
+  <p><strong>Owning a trip</strong> means you made it. Your first one is free, and more need Plans+.</p>
+  <p><strong>Plans+ through Family Sharing</strong> lets the members of your family group make their own trips under your subscription.</p>
+
+  <h2>Check with your travel provider</h2>
+  <p>Plans helps you organize your trip, and it shows what you, and the people you share with, put into it. Flight times, boarding and all aboard times, hotel bookings and sailings can change. Always confirm important details with your airline, hotel, cruise line or other provider.</p>
+  <p>Leave-by times, travel times and weather are estimates, and Plans can be wrong. Reminders depend on your iPhone's settings, such as notifications and Focus, and on your iPhone being on. Don't rely on Plans alone for a deadline you can't miss, like all aboard.</p>
 
   <h2>Your trips are yours</h2>
-  <p>What you put into Plans belongs to you. We do not have a copy. Our <a href="/plans/privacy/">privacy page</a> says where it lives and who can see it.</p>
+  <p>What you put into Plans belongs to you. We do not have a copy. <a href="/plans/privacy/">Our privacy page</a> says where it lives and who can see it.</p>
 
   <h2>Sharing</h2>
-  <p>When you invite someone to a trip, they can see its itinerary. Invite only the people you want to see it.</p>
+  <p>When you invite someone to a trip, they can see its itinerary, including anything you type into its notes. Invite only the people you want to see it.</p>
 
   <h2>Changes</h2>
-  <p>If these terms change, the date below changes with them, and the new version is published at this address.</p>
+  <p>If these terms change, the date at the top changes with them, and the new version is published at this address.</p>
 
   <hr>
   <div class="meta">
-    <div><span>Effective</span><span>December 12, 2026</span></div><div><span>Questions</span><span><a href="mailto:support@quietlyuseful.com">support@quietlyuseful.com</a></span></div><div><span>Privacy</span><span><a href="/plans/privacy/">quietlyuseful.com/plans/privacy</a></span></div><div><span>Quietly Useful LLC</span><span>Built in the USA</span></div>
+    <div><span>Effective</span><span>December 13, 2026</span></div><div><span>Questions</span><span><a href="mailto:support@quietlyuseful.com">support@quietlyuseful.com</a></span></div><div><span>Privacy</span><span><a href="/plans/privacy/">quietlyuseful.com/plans/privacy</a></span></div><div><span>Quietly Useful LLC</span><span>Built in the USA</span></div>
   </div>
 </main>
 <footer class="foot"><div class="wrap">
   <p class="fn">Plans is coming soon to the App Store.</p>
   <div class="frow"><span>© 2026 Quietly Useful LLC</span><span class="flinks"><a href="/plans/">Plans</a><a href="/plans/privacy/">Privacy</a><a href="/plans/terms/">Terms</a><a href="mailto:support@quietlyuseful.com">Support</a><a href="https://quietlyuseful.com/">Quietly Useful</a></span></div>
 </div></footer>
+<script>
+{const b=document.getElementById('menu'),l=document.getElementById('llinks');
+b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',String(o))});
+l.addEventListener('click',e=>{if(e.target.closest('a')){l.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&l.classList.contains('open')){l.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}});}
+</script>
 </body>
 </html>
