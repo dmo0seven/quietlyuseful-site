@@ -34,9 +34,9 @@ body{margin:0;background:#fff}
 #plans-alaska .wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 #plans-alaska .wrap.narrow{max-width:820px}
 #plans-alaska .center{text-align:center}
-#plans-alaska h1,#plans-alaska h2,#plans-alaska .device-copy h3,#plans-alaska .fblock h3{font-family:PlansSans,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:720}
-#plans-alaska h1{font-size:clamp(46px,6.2vw,88px);line-height:1.02;letter-spacing:-.05em}
-#plans-alaska h2{font-size:clamp(38px,5.2vw,68px);line-height:1.04;letter-spacing:-.045em}
+#plans-alaska h1,#plans-alaska h2,#plans-alaska .device-copy h3,#plans-alaska .fblock h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;font-weight:720}
+#plans-alaska h1{font-size:clamp(46px,6.2vw,88px);line-height:1.02;letter-spacing:-.022em}
+#plans-alaska h2{font-size:clamp(38px,5.2vw,68px);line-height:1.04;letter-spacing:-.02em}
 #plans-alaska .dot{color:var(--org)}
 #plans-alaska .subt{font-size:clamp(18px,1.8vw,22px);line-height:1.42;color:var(--grey);max-width:34em;margin:18px auto 0;font-weight:500}
 #plans-alaska .subt.dark{color:#c9d3e2}
@@ -56,7 +56,7 @@ body{margin:0;background:#fff}
 /* local nav */
 #plans-alaska .lnav{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(16,41,67,.1)}
 #plans-alaska .lnav-in{max-width:1120px;margin:0 auto;height:54px;display:flex;align-items:center;gap:22px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-#plans-alaska .lname{display:flex;align-items:center;gap:9px;font:800 22px/1 PlansSans,sans-serif;letter-spacing:-.05em;margin-right:auto}
+#plans-alaska .lname{display:flex;align-items:center;gap:9px;font:800 22px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;letter-spacing:-.025em;margin-right:auto}
 #plans-alaska .appmark{width:28px;height:28px;border-radius:24%;background:url(assets/plans-icon.svg) center/cover;flex:none;box-shadow:0 1px 3px #15294123}
 #plans-alaska .llinks{display:flex;gap:24px;font-size:13px;font-weight:550;color:#2a3f55}
 #plans-alaska .llinks a:hover{color:var(--org-d)}
@@ -119,7 +119,7 @@ body{margin:0;background:#fff}
 #plans-alaska .fblock{min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
 #plans-alaska .fblock .fic{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:#7a8794;margin-bottom:18px;transition:background .35s,color .35s}
 #plans-alaska .fblock .fic .lu{width:22px;height:22px}
-#plans-alaska .fblock h3{font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.04em;color:#8c96a3;transition:color .35s}
+#plans-alaska .fblock h3{font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.015em;color:#8c96a3;transition:color .35s}
 #plans-alaska .fblock p{font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:#6b7684;margin-top:12px;max-width:26em;font-weight:500;transition:color .35s}
 #plans-alaska .fblock.on h3{color:var(--ink)}
 #plans-alaska .fblock.on p{color:var(--grey)}
@@ -154,7 +154,7 @@ body{margin:0;background:#fff}
 #plans-alaska .seg-pill button{border-radius:980px;padding:9px 18px;font-size:15px;font-weight:600;color:var(--ink);transition:background .25s,color .25s}
 #plans-alaska .seg-pill button[aria-pressed=true]{background:var(--navy);color:#fff}
 #plans-alaska .device-preview{background:#fff;border-radius:30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:40px;padding:40px 48px;min-height:440px;box-shadow:0 2px 14px rgba(16,41,67,.05)}
-#plans-alaska .device-copy h3{font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-.04em}
+#plans-alaska .device-copy h3{font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-.015em}
 #plans-alaska .device-copy p{color:var(--grey);font-size:19px;margin-top:12px;font-weight:500;line-height:1.4}
 
 /* privacy: navy band */
@@ -169,8 +169,8 @@ body{margin:0;background:#fff}
 #plans-alaska .card{position:relative;background:#f9e6c8;border-radius:28px;max-width:640px;margin:46px auto 0;padding:40px 44px;text-align:left}
 #plans-alaska .card .lighthouse{--part:50%;position:absolute;right:26px;top:-26px;transform:rotate(9deg);width:84px}
 #plans-alaska .card-top{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding-bottom:22px;border-bottom:2px dashed #d8bb93;padding-right:90px}
-#plans-alaska .pplus-big{font:800 32px/1 PlansSans,sans-serif;letter-spacing:-.05em}
-#plans-alaska .amount{font:750 42px/1 PlansSans,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+#plans-alaska .pplus-big{font:800 32px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;letter-spacing:-.02em}
+#plans-alaska .amount{font:750 42px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 #plans-alaska .amount small{font-size:16px;font-weight:550;color:var(--grey);letter-spacing:-.01em}
 #plans-alaska .card ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:13px;font-size:18px;font-weight:550}
 #plans-alaska .card li{display:flex;gap:12px;align-items:center}
@@ -246,7 +246,7 @@ body{margin:0;background:#fff}
 #plans-alaska .hl-text{color:#fff;max-width:28em}
 #plans-alaska .hl-text .fic{width:48px;height:48px;border-radius:14px;background:rgba(255,122,61,.18);color:#ffab78;display:grid;place-items:center;margin-bottom:20px}
 #plans-alaska .hl-text .fic .lu{width:24px;height:24px}
-#plans-alaska .hl-text h3{font:720 clamp(32px,3.6vw,48px)/1.05 PlansSans,-apple-system,sans-serif;letter-spacing:-.045em}
+#plans-alaska .hl-text h3{font:720 clamp(32px,3.6vw,48px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;letter-spacing:-.02em}
 #plans-alaska .hl-text p{font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:#dbe4ee;margin-top:14px;font-weight:500}
 #plans-alaska .hl-panel{display:grid;justify-items:center;align-content:center}
 #plans-alaska .hl-panel>*{width:min(100%,372px)}
@@ -464,8 +464,8 @@ body{margin:0;background:#fff}
 #plans-alaska .sample{width:min(100%,372px);position:relative}
 #plans-alaska .app-panel{background:var(--a-bg);color:var(--a-ink);box-shadow:0 15px 46px #081a3640,inset 0 1px 0 #ffffff1c;padding:18px 16px 16px;border-radius:28px;font:400 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,sans-serif;letter-spacing:-.01em;--trip:#2a7392}
 #plans-alaska .app-panel .scrbit{font-size:16px}
-#plans-alaska .panel-cap{font:600 12px/1.2 PlansSans,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7f9ab6;margin:0 2px 10px}
-#plans-alaska .stage-nav{display:flex;justify-content:space-between;margin-top:12px;font:650 14px/1 PlansSans,sans-serif;color:#24557a}
+#plans-alaska .panel-cap{font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7f9ab6;margin:0 2px 10px}
+#plans-alaska .stage-nav{display:flex;justify-content:space-between;margin-top:12px;font:650 14px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;color:#24557a}
 #plans-alaska .stage-nav button{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 4px}
 #plans-alaska .stage-nav button:hover{color:var(--orange)}
 #plans-alaska .stage-nav .lu{width:16px;height:16px}
