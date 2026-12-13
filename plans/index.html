@@ -1045,7 +1045,7 @@ body{margin:0;background:#fff}
   }
   function renderReminders(){
     const items=[['Daily briefing','On trip mornings'],['Time to leave','Whale watching · 20 min before'],['All aboard reminder','Every port day · 1 hr before']];
-    const notes=[['7:00 AM','All aboard 4:30 PM. Whale watching 9:30 AM, dinner on board 6 PM. 57°, showers later.','Day 3 · Juneau'],['9:10 AM','Starts 9:30 AM at Statter Harbor.','Time to leave for Whale watching'],['3:30 PM','Back on Northern Aurora by 4:30 PM ship’s time.','All aboard in 1 hour']];
+    const notes=[['7:00 AM','All aboard 4:30 PM. Whale watching 9:30 AM, Dinner on board 6 PM. 57°, showers later.','Day 3 · Juneau'],['9:10 AM','Starts 9:30 AM at Statter Harbor.','Time to leave for Whale watching'],['3:30 PM','Back on Northern Aurora by 4:30 PM ship’s time.','All aboard in 1 hour']];
     return panelCap('Reminders for Tue, Jun 9')+'<div class="app-panel"><div class="grp">'+items.map(([t,s],i)=>'<button class="tg" data-alert="'+i+'" aria-pressed="'+bool(state.alerts.includes(i))+'"><div class="tx"><b>'+t+'</b><small>'+s+'</small></div><span class="sw"></span></button>').join('')+'</div>'+
       (state.alerts.length?notes.filter((_,i)=>state.alerts.includes(i)).map(([at,body,title])=>'<div class="notif"><span class="appi"></span><div class="tx"><b><em>'+title+'</em><span>'+at+'</span></b>'+body+'</div></div>').join(''):'<div class="qsub" style="margin:12px 0 0">No reminders that day.</div>')+'</div>';
   }
