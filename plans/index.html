@@ -60,7 +60,8 @@ body{margin:0;background:#fff}
 #plans-alaska .appmark{width:28px;height:28px;border-radius:24%;background:url(assets/plans-icon.svg) center/cover;flex:none;box-shadow:0 1px 3px #15294123}
 #plans-alaska .llinks{display:flex;gap:24px;font-size:13px;font-weight:550;color:#2a3f55}
 #plans-alaska .llinks a:hover{color:var(--org-d)}
-#plans-alaska .soon{background:var(--navy);color:#fff;border-radius:980px;padding:5px 13px;font-size:12px;font-weight:600;white-space:nowrap}
+#plans-alaska .soon{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-size:12.5px;font-weight:600;white-space:nowrap;cursor:default;opacity:.8}
+#plans-alaska .soon:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--org,#e8692e)}
 #plans-alaska #p-menu{display:none;width:40px;height:40px;place-items:center}
 
 /* hero: copy over three devices standing on the coast */
@@ -267,9 +268,7 @@ body{margin:0;background:#fff}
   #plans-alaska .hl-card:before{background:linear-gradient(180deg,rgba(9,22,44,.82) 0%,rgba(9,22,44,.5) 40%,rgba(9,22,44,.25) 100%),url(assets/alaska-coast.webp) center/cover no-repeat}
   #plans-alaska .hl-text{margin-bottom:22px;text-align:center}
   #plans-alaska .hl-text .fic{margin-left:auto;margin-right:auto}
-  #plans-alaska .hl-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:100%;margin:26px auto 22px;scrollbar-width:none;scroll-snap-type:x proximity}
-  #plans-alaska .hl-tabs::-webkit-scrollbar{display:none}
-  #plans-alaska .hl-tabs button{flex:none;scroll-snap-align:start}
+  #plans-alaska .hl-tabs{display:flex;flex-wrap:wrap;justify-content:center;max-width:100%;margin:26px auto 22px;border-radius:22px}
 }
 
 /* the feature's glyph, in the app's colours */
@@ -306,6 +305,9 @@ body{margin:0;background:#fff}
   #plans-alaska .cp{aspect-ratio:auto;min-height:250px}
   #plans-alaska .cpbtns span{font-size:12px;padding:7px 4px}
 }
+
+#plans-alaska .privacy .offline{max-width:34em;margin:14px auto 0;color:#c9d3e2;font-size:clamp(17px,1.5vw,19px)}
+#plans-alaska .privacy .offline b{color:#fff}
 
 
 /* ===== Plans app UI, drawn to match the real app (dark appearance) ===== */
@@ -643,6 +645,14 @@ body{margin:0;background:#fff}
 #plans-alaska .bought-ask button{flex:none;background:#E8692E;color:#fff;font-weight:650;border-radius:99px;padding:6px 13px;font-size:14px}
 #plans-alaska .btag{font-style:normal;font-size:11px;color:#E8A84A;border:1px solid #E8A84A66;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
 
+#plans-alaska .sunl .sep{opacity:.6}
+#plans-alaska button.earlier{width:100%;text-align:left}
+#plans-alaska .done{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+#plans-alaska .done .ic{width:22px;height:22px;color:var(--c-org);flex:none;margin-top:1px}
+#plans-alaska .done b{display:block;font-weight:700}
+#plans-alaska .done small{display:block;font-size:13px;color:var(--a-sub);margin-top:2px}
+#plans-alaska .wscr .wr small.gold{color:var(--c-gold)}
+
 </style>
 <div id="plans-alaska"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="l-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
 <symbol id="l-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
@@ -718,7 +728,7 @@ body{margin:0;background:#fff}
   <div class="lnav-in">
     <a class="lname" href="#p-top"><span class="appmark"></span>Plans</a>
     <div class="llinks" id="p-nav">
-      <a href="#p-tour">The app</a><a href="#p-devices">Everywhere</a><a href="#p-plus">Plans<span class="o">+</span></a><a href="#p-faq">FAQ</a>
+      <a href="#p-tour">The app</a><a href="#p-devices">Beyond the app</a><a href="#p-plus">Plans<span class="o">+</span></a><a href="#p-faq">FAQ</a>
     </div>
     <span class="soon">Coming soon</span>
     <button id="p-menu" aria-controls="p-nav" aria-expanded="false" aria-label="Menu"><svg class="lu" aria-hidden="true"><use href="#l-menu"/></svg></button>
@@ -729,8 +739,8 @@ body{margin:0;background:#fff}
   <div class="wrap center hero-copy">
     <p class="eyebrow">Plans for iPhone</p>
     <h1>Your whole trip, in order<span class="dot">.</span></h1>
-    <p class="lede">Flights, hotel stays and days at sea, on one timeline that shows you what’s next.</p>
-    <p class="ctas"><a class="pill" href="#p-tour">Explore the app</a><a class="more" href="#p-plus">Your first trip is free <span aria-hidden="true">›</span></a></p>
+    <p class="lede">From flights and hotel check-ins to days at sea, see what’s next and when to be there.</p>
+    <p class="ctas"><a class="pill" href="#p-tour">Try the sample trip</a><a class="more" href="#p-plus">Your first trip is free <span aria-hidden="true">›</span></a></p>
     <p class="avail">Coming soon for iPhone, Apple Watch and CarPlay.</p>
   </div>
   <div class="trio">
@@ -762,7 +772,7 @@ body{margin:0;background:#fff}
 <section class="tour" id="p-tour">
   <div class="wrap center">
     <h2>A week in Alaska<span class="dot">.</span></h2>
-    <p class="subt">Try a sample trip, from packing at home to exploring Juneau. Everything here works.</p>
+    <p class="subt">Explore a week in Alaska. Switch days, pack for the weather, or import a glacier tour.</p>
     <div class="hl-tabs seg-pill" role="group" aria-label="Choose a feature"></div>
   </div>
   <div class="wrap">
@@ -778,7 +788,7 @@ body{margin:0;background:#fff}
 <section class="devices" id="p-devices">
   <div class="wrap center">
     <h2>Right where you look<span class="dot">.</span></h2>
-    <p class="subt">Plans on your wrist, your Lock Screen, your car and your voice.</p>
+    <p class="subt">Glance at your Lock Screen, check your wrist, ask Siri, or follow the day in your car.</p>
     <div class="device-options seg-pill" role="group" aria-label="Choose a device preview"></div>
   </div>
   <div class="wrap">
@@ -794,6 +804,7 @@ body{margin:0;background:#fff}
     <div class="lockmark"><svg class="lu" aria-hidden="true"><use href="#l-lock"/></svg></div>
     <h2>Quiet by design<span class="dot">.</span></h2>
     <p class="subt">Your trips live on your devices and in your own iCloud. There’s no Plans account to create, no advertising, no tracking, and no selling your information.</p>
+    <p class="offline"><b>No signal? No problem.</b> Your saved itinerary and booking details are still on your phone.</p>
     <p><a class="more" href="/plans/privacy/">Read the privacy policy <span aria-hidden="true">›</span></a></p>
   </div>
 </section>
@@ -905,14 +916,14 @@ body{margin:0;background:#fff}
   // each feature's glyph and colours, as the app draws them (the You tab's squares and the event types)
   const glyphs=[['calendar','#6fa8ff','#1d3558'],['sun','#f2c24b','#4a3a12'],['ferry','#5ba8e8','#173a55'],['bell','#f2c24b','#4a3a12'],['suitcase','#ee80b0','#4a2238'],['calendar','#a79df3','#2b2f63'],['person2','#4fcf80','#173d2b']];
   const deviceText = [
+    ['Live Activities','Time you can see.','A flight-day or all-aboard countdown on your Lock Screen. Out whale watching in Juneau? It shows when you need to be back on board, on the ship’s clock. Tap a time to see how it changes.'],
     ['Apple Watch','A glance on the pier.','The next stop, the all-aboard time and the rest of the trip, on your wrist.'],
     ['Widgets','The plan at a glance.','Today’s plans on your Home Screen, and the next one on your Lock Screen.'],
-    ['Live Activities','Time you can see.','A flight-day or all-aboard countdown on your Lock Screen. Out whale watching in Juneau? It shows when you need to be back on board, on the ship’s clock. Tap a time to see how it changes.'],
     ['CarPlay','Straight to the next stop.','Today’s stops and Home base, with directions, and a call to your hotel when its number is saved. Notes and booking numbers stay off the car display. Tap a row to open it.'],
     ['Siri','Just ask.','Ask Siri what’s next, or when you need to be back on board.'],
-    ['iPhone Duo','Your day, side by side.','Unfold it: the day on the left, the plan you chose on the right.']
+    ['iPhone Duo','Your day, side by side.','Pick an event on the left. Its details open on the right, with the rest of your day still in view.']
   ];
-  const defaults = {la:0,cp:null,day:TODAY,pane:'trip',seg:0,feature:0,device:0,minutes:856,duo:1,packMode:0,packed:[0,1],repacked:[],sugg:[],suggOff:false,bought:0,souvDone:[],tasks:[0,1,2],alerts:[0,1,2],importStep:0,answer:-1,sharing:0,conf:false,notes:false};
+  const defaults = {la:0,cp:null,day:TODAY,pane:'trip',seg:0,feature:0,device:0,minutes:856,duo:1,early:true,imported:null,packMode:0,packed:[0,1],repacked:[],sugg:[],suggOff:false,bought:0,souvDone:[],tasks:[0,1,2],alerts:[0,1,2],importStep:0,answer:-1,sharing:0,conf:false,notes:false};
   const state = structuredClone(defaults);
   const phone = find('#ph');
   const device = find('.device-drawing');
@@ -938,12 +949,13 @@ body{margin:0;background:#fff}
     return '<div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="'+r+'" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2.2"/><circle cx="22" cy="22" r="'+r+'" fill="none" stroke="#9fd0ff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="'+(c*f)+' '+c+'"/></svg><div><small>Day</small><b>'+day+'</b></div></div>';
   }
   function earlier(d){ return d>0 ? '<div class="earlier"><span>Earlier · '+(d===1?'Day 1':'Days 1–'+d)+'</span>'+sf('chev-r')+'</div>' : ''; }
+  function earlierBtn(d){ return d>0 ? '<button class="earlier" data-early="1" aria-expanded="'+bool(state.early)+'"><span>Earlier · '+(d===1?'Day 1':'Days 1–'+d)+'</span>'+sf(state.early?'chev-d':'chev-r')+'</button>' : ''; }
   function timelineBody(d){
     return earlier(d)+[0,1,2].filter(k=>d+k<days.length).map(k=>dayCard(d+k,true)).join('');
   }
   function todayBody(){
     const ev3=days[TODAY][4];
-    return '<div class="greet">Good morning.</div><div class="sunl">'+sf('sunset')+'9:48 PM</div>'+
+    return '<div class="greet">Good morning.</div><div class="sunl">'+sf('cloud')+'57° / 47° <span class="sep">·</span> '+sf('sunset')+'sunset 9:48 PM</div>'+
       '<div class="hb">'+sf('ferry')+'<div class="tx"><small>HOME BASE</small><b>Northern Aurora</b></div><div class="dl"><small>All aboard</small>4:30 PM</div></div>'+
       '<div class="upn"><div class="lab">Up next</div><div class="r"><span class="k-activity" style="display:contents">'+sf('star')+'</span><div><b>Whale watching</b><small>Statter Harbor</small><div class="when">9:30 AM · in 40 m</div></div></div></div>'+
       '<div class="grp">'+ev(ev3[2])+'<div class="note">'+sf('clock')+'Arrives 8 AM · All aboard 4:30 PM</div></div>';
@@ -1034,7 +1046,8 @@ body{margin:0;background:#fff}
   // ---------- the feature tour ----------
   function panelCap(t){return '<div class="panel-cap">'+t+'</div>';}
   function renderDay(){
-    return panelCap('Timeline')+'<div class="app-panel">'+earlier(state.day)+dayCard(state.day,true)+'</div>'+
+    const past = state.early ? [...Array(state.day).keys()].map(k=>dayCard(k,k===0)).join('') : '';
+    return panelCap('Timeline')+'<div class="app-panel">'+earlierBtn(state.day)+past+dayCard(state.day,true)+'</div>'+
       '<div class="stage-nav"><button data-day="-1">'+lu('chevron-left')+(state.day===0?'Last day':'Day '+state.day)+'</button><button data-day="1">'+(state.day===7?'Day 1':'Day '+(state.day+2))+lu('chevron-right')+'</button></div>';
   }
   function renderToday(){ return panelCap('Today · Tue, Jun 9')+'<div class="app-panel">'+todayBody()+'</div>'; }
@@ -1057,21 +1070,41 @@ body{margin:0;background:#fff}
     return panelCap('Alaska')+'<div class="app-panel"><div class="mini-tabs" role="group" aria-label="Lists"><button data-pack="0" aria-pressed="'+bool(mode===0)+'">Pack</button><button data-pack="1" aria-pressed="'+bool(mode===1)+'">To-do</button><button data-pack="2" aria-pressed="'+bool(mode===2)+'">Repack</button></div>'+
       (mode===1?'':'<div class="prog" style="margin-top:0"><div class="bar"><i style="width:'+(100*n/total)+'%"></i></div>'+Math.round(100*n/total)+'% '+(mode===2?'repacked':'packed')+'</div>')+body+'</div>';
   }
+  const GLACIER='Mendenhall Glacier tour';
+  function doImport(){
+    const kinds=['activity','flight','stay','food'];
+    if(state.imported||state.answer<0||state.answer>3) return;
+    const row=[kinds[state.answer],GLACIER,'Until 3:30 PM','sub','1 PM',''];
+    const list=days[TODAY][4]; const at=list.findIndex(e=>e[1]==='Dinner on board');
+    list.splice(at<0?list.length:at,0,row); state.imported=row;
+  }
+  function unImport(){
+    if(!state.imported) return;
+    const list=days[TODAY][4]; const i=list.indexOf(state.imported);
+    if(i>=0) list.splice(i,1);
+    state.imported=null; if(state.duo>=list.length) state.duo=1; renderPhone();
+  }
   function renderImport(){
     if(state.importStep===0){
-      const opts=[['airplane','flight','Flight'],['bed','stay','Stay'],['star','activity','Activity'],['fork','food','Food and drink']];
+      const opts=[['airplane','flight','Flight',1],['bed','stay','Stay',2],['star','activity','Activity',0],['fork','food','Food and drink',3]];
       return panelCap('From Calendar')+'<div class="app-panel"><div class="q">What is this?</div>'+
-        '<div class="qev"><b>Mendenhall Glacier tour</b><small>Tue, Jun 9 · 1 PM – 3:30 PM</small></div>'+
-        '<div class="answers">'+opts.map(([ic,k,l],i)=>'<button data-answer="'+i+'"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span>'+l+'</button>').join('')+'<button class="leave" data-answer="9">Leave it out</button></div>'+
+        '<div class="qev"><b>'+GLACIER+'</b><small>Tue, Jun 9 · 1 PM – 3:30 PM</small></div>'+
+        '<div class="answers">'+opts.map(([ic,k,l,n])=>'<button data-answer="'+n+'"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span>'+l+'</button>').join('')+'<button class="leave" data-answer="9">Leave it out</button></div>'+
         '<button class="skipq" data-answer="8">Skip the questions</button></div>';
     }
     const kinds=[['activity','Activity'],['flight','Flight'],['stay','Stay'],['food','Food and drink']];
     const picked=state.answer>=0&&state.answer<4?kinds[state.answer]:null;
-    const rows=[['flight','DTW → SEA','Sun, Jun 7','sub','7:05 AM',''],['stay','Pike Place Hotel','Sun, Jun 7 · Check-in','sub','3 PM',''],['food','Dinner on the waterfront','Sun, Jun 7','sub','7 PM','']];
-    if(picked) rows.push([picked[0],'Mendenhall Glacier tour','Tue, Jun 9','sub','1 PM','']);
-    const notAdded = picked?0:1;
-    return panelCap('From Calendar')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Ready to add</div><div class="grp">'+rows.map(r=>ev(r)).join('')+'</div>'+
-      '<button class="cta" data-restart="1">Add '+rows.length+' events</button>'+(notAdded?'<span class="linkline">1 not added · Find out why</span>':'')+'</div>';
+    if(state.importStep===2&&state.imported){
+      return panelCap('From Calendar')+'<div class="app-panel"><div class="done">'+sf('checked')+'<div><b>Added to Tue, Jun 9</b><small>Between whale watching and dinner on board.</small></div></div>'+
+        '<div class="grp">'+ev(state.imported)+'</div>'+
+        '<button class="cta" data-viewtl="1">View in Timeline</button><button class="skipq" data-restart="1">Start over</button></div>';
+    }
+    if(!picked){
+      return panelCap('From Calendar')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Nothing to add</div>'+
+        '<span class="linkline">1 not added · Find out why</span><button class="skipq" data-restart="1">Start over</button></div>';
+    }
+    return panelCap('From Calendar')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Ready to add</div><div class="grp">'+ev([picked[0],GLACIER,'Tue, Jun 9 · Until 3:30 PM','sub','1 PM',''])+'</div>'+
+      '<button class="cta" data-doimport="1">Add 1 event</button><button class="skipq" data-restart="1">Start over</button></div>';
   }
   function renderShare(){
     const tabs='<div class="mini-tabs" role="group" aria-label="Sharing"><button data-sharing="0" aria-pressed="'+bool(state.sharing===0)+'">Invite people…</button><button data-sharing="1" aria-pressed="'+bool(state.sharing===1)+'">Export itinerary</button></div>';
@@ -1132,8 +1165,8 @@ body{margin:0;background:#fff}
     const d3=days[TODAY][4];
     const scenes=[
       ()=>'<div class="watchband"><div class="wscr"><div class="wt"><span>Alaska</span>8:50</div><div class="dh">Today</div>'+
+        '<div class="wr"><span class="k-cruise" style="display:contents">'+sf('ferry')+'</span><div><b>Juneau</b><small class="gold">All aboard 4:30 PM</small></div></div>'+
         '<div class="nxl">Next</div><div class="wr"><span class="k-activity" style="display:contents">'+sf('star')+'</span><div><b>Whale watching</b><small>9:30 AM</small></div></div>'+
-        '<div class="wr"><span class="k-food" style="display:contents">'+sf('fork')+'</span><div><b>Dinner on board</b><small>6 PM</small></div></div>'+
         '<div class="dh">Tomorrow</div><div class="wr"><span class="k-cruise" style="display:contents">'+sf('ferry')+'</span><div><b>Skagway</b><small>7 AM</small></div></div></div></div>',
       ()=>{
         const dots=[...Array(8)].map((_,i)=>'<circle cx="'+(6+i*(288/7))+'" cy="9" r="'+(i<=TODAY?2.6:2.2)+'" fill="'+(i<=TODAY?'#6fa8ff':'#3e5f8f')+'"/>').join('');
@@ -1150,7 +1183,7 @@ body{margin:0;background:#fff}
       ()=>'<div class="siri"><span class="orb"></span><div class="ask">“What’s next in Plans?”</div><div class="ans">Next is Whale watching today at 9:30 AM.</div><div class="ask">“When’s all aboard in Plans?”</div><div class="ans">All aboard is 4:30 PM ship’s time, in Juneau.</div></div>',
       ()=>{
         const evs=d3; const pick=evs[state.duo];
-        const det={0:[['Arrives','8 AM'],['All aboard','4:30 PM ship’s time'],['Port','Juneau, Alaska']],1:[['When','Tue, Jun 9 · 9:30 AM'],['Where','Statter Harbor'],['Remind me','20 min before']],2:[['When','Tue, Jun 9 · 6 PM'],['Where','Dining room, deck 5'],['Remind me','Off']]}[state.duo];
+        const det={'Juneau':[['Arrives','8 AM'],['All aboard','4:30 PM ship’s time'],['Port','Juneau, Alaska']],'Whale watching':[['When','Tue, Jun 9 · 9:30 AM'],['Where','Statter Harbor'],['Remind me','20 min before']],'Mendenhall Glacier tour':[['When','Tue, Jun 9 · 1 PM – 3:30 PM'],['Where','Mendenhall Glacier'],['Remind me','Off']],'Dinner on board':[['When','Tue, Jun 9 · 6 PM'],['Where','Dining room, deck 5'],['Remind me','Off']]}[pick[1]];
         const kindName={cruise:'Port day',activity:'Activity',food:'Food and drink'}[pick[0]];
         return '<div class="duo"><div class="half"><div class="dth">'+sf('chev-l')+'Alaska <small>· Jun 7 – 14</small></div><div class="dayc">'+
           '<div class="dayh"><span>Day 3 · Tue, Jun 9 · Juneau</span><span class="w">'+sf('cloud')+'57° / 47°</span></div>'+
@@ -1161,10 +1194,10 @@ body{margin:0;background:#fff}
       }
     ];
     all('[data-device]').forEach((el,i)=>el.setAttribute('aria-pressed',bool(state.device===i)));
-    device.innerHTML=scenes[state.device]();
+    device.innerHTML=scenes[[2,0,1,3,4,5][state.device]]();  // scenes are drawn in their old order; Live Activities shows first
     const [,title,description]=deviceText[state.device];
     find('.device-copy').innerHTML='<h3>'+title+'</h3><p>'+description+'</p>';
-    if(state.device===2) shipTime(); else clearInterval(laTimer);
+    if(state.device===0) shipTime(); else clearInterval(laTimer);
   }
   const cpStops=[
     {home:true,ic:'bed',k:'stay',name:'Pike Place Hotel',line:'check-out Mon 10 AM',rows:[['Address','1400 1st Ave, Seattle'],['Check-out','Mon, Jun 8 · 10 AM'],['Phone','(206) 555-0142']],call:true},
@@ -1222,7 +1255,10 @@ body{margin:0;background:#fff}
       if('sharing' in d) state.sharing=Number(d.sharing);
       if('inc' in d) state[d.inc]=!state[d.inc];
       if('answer' in d){ const a=Number(d.answer); state.answer=a===9?-1:(a===8?-1:a); state.importStep=1; }
-      if('restart' in d){ state.importStep=0; state.answer=-1; }
+      if('restart' in d){ unImport(); state.importStep=0; state.answer=-1; }
+      if('doimport' in d){ doImport(); state.importStep=2; renderPhone(); }
+      if('early' in d) state.early=!state.early;
+      if('viewtl' in d){ state.feature=0; state.day=TODAY; state.early=false; }
       renderFeature();
       if('check' in d) renderPhone();
     }
