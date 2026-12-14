@@ -13,12 +13,7 @@
 </head>
 <body>
 <style>
-/* VOICE occasion, a product launch for an indie travel app
-   IDEA a launch page with the restraint of a device maker's site, dressed as a travel poster
-   PICTURE the Lock Screen, the live app and the Watch standing together on a photographed Alaska coast
-   COLOUR warm paper and white, Plans navy #0b1430 for dark bands, ink #102943, Plans orange #FF7A3D
-   TYPE PlansSans (DM Sans) for headlines with the wordmark's orange full stop, the system face for text
-   LAYOUT copy left and phone right on laptops; a sticky stage beside the tour; everything stacks on phones */
+
 @font-face{font-family:PlansSans;src:url(assets/plans-sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
 :root{color-scheme:light}
 html{scroll-padding-top:60px}
@@ -48,12 +43,12 @@ body{margin:0;background:#fff}
 #plans-alaska .more{color:var(--org-d);font-weight:600}
 #plans-alaska .more:hover{text-decoration:underline}
 
-/* fade-ins: headlines and big objects only, short and quick */
+
 #plans-alaska.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.65,.2,1),transform .6s cubic-bezier(.2,.65,.2,1)}
 #plans-alaska.js [data-reveal].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#plans-alaska.js [data-reveal]{opacity:1;transform:none;transition:none}}
 
-/* local nav */
+
 #plans-alaska .lnav{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(16,41,67,.1)}
 #plans-alaska .lnav-in{max-width:1120px;margin:0 auto;height:54px;display:flex;align-items:center;gap:22px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 #plans-alaska .lname{display:flex;align-items:center;gap:9px;font:800 22px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;letter-spacing:-.025em;margin-right:auto}
@@ -64,7 +59,7 @@ body{margin:0;background:#fff}
 #plans-alaska .soon:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--org,#e8692e)}
 #plans-alaska #p-menu{display:none;width:40px;height:40px;place-items:center}
 
-/* hero: copy over three devices standing on the coast */
+
 #plans-alaska .hero{position:relative;isolation:isolate;background:linear-gradient(180deg,#fbf8f2 0%,#f6efe3 100%);overflow:hidden;padding-top:clamp(44px,5vw,76px)}
 #plans-alaska .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56%;z-index:-1;background:linear-gradient(180deg,#f6efe3 0%,rgba(246,239,227,0) 30%),url(assets/alaska-coast.webp) center 62%/cover no-repeat}
 #plans-alaska .hero .lede{font-size:clamp(18px,1.7vw,23px);line-height:1.42;color:#223951;max-width:26em;margin:18px auto 0;font-weight:500}
@@ -74,7 +69,7 @@ body{margin:0;background:#fff}
 #plans-alaska .trio{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;margin-top:clamp(36px,4vw,56px);padding:0 16px}
 #plans-alaska .hero-phone{position:relative;z-index:2}
 #plans-alaska .hero-phone .phone{position:relative;right:auto;top:auto;inset:auto;transform:none;width:clamp(250px,23vw,330px);margin:0}
-/* the Lock Screen phone */
+
 #plans-alaska .lockphone{position:relative;z-index:1;width:clamp(210px,19vw,280px);aspect-ratio:1/2.07;padding:.6em;border-radius:3.3em;font-size:clamp(11px,1vw,15px);margin-right:clamp(14px,2.2vw,34px);margin-bottom:3%;background:linear-gradient(123deg,#c0c4c8,#3d4753 10%,#111922 23%,#92979a 48%,#2a3440 60%,#11151a 84%,#8a928e);box-shadow:0 26px 42px -10px #0018294d}
 #plans-alaska .lp-glass{position:relative;height:100%;border-radius:2.8em;overflow:hidden;background:#0b1430 url(assets/alaska-coast.webp) 30% center/cover;container-type:inline-size;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,sans-serif;text-align:center}
 #plans-alaska .lp-glass:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,34,.25),rgba(8,14,34,0) 40%,rgba(8,14,34,.35))}
@@ -97,7 +92,7 @@ body{margin:0;background:#fff}
 #plans-alaska .la.mini .cd b.big{font-size:8.6cqw}
 #plans-alaska .lp-btns{position:absolute;left:8cqw;right:8cqw;bottom:7cqw;display:flex;justify-content:space-between}
 #plans-alaska .lp-btns i{width:12cqw;height:12cqw;border-radius:50%;background:rgba(30,36,52,.55);backdrop-filter:blur(6px)}
-/* the Watch, drawn plainly with a navy band */
+
 #plans-alaska .hwatch{position:relative;z-index:3;width:clamp(120px,11vw,160px);margin-left:clamp(14px,2.2vw,34px);margin-bottom:5%;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 18px 22px rgba(0,20,40,.35))}
 #plans-alaska .hw-band{width:62%;height:clamp(46px,4.4vw,64px);background:repeating-linear-gradient(0deg,#16284a 0 2px,#1d3359 2px 4px);border-radius:10px}
 #plans-alaska .hw-band.top{border-radius:14px 14px 4px 4px}
@@ -114,7 +109,7 @@ body{margin:0;background:#fff}
 #plans-alaska .hw-r b{display:block;font-size:8.6cqw;font-weight:600}
 #plans-alaska .hw-r small{display:block;font-size:7.4cqw;color:#a7adb8}
 
-/* the tour */
+
 #plans-alaska .tour{padding:clamp(90px,10vw,140px) 0 40px}
 #plans-alaska .tour-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;margin-top:56px}
 #plans-alaska .fblock{min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
@@ -140,7 +135,7 @@ body{margin:0;background:#fff}
 #plans-alaska .stamp:before{content:"";position:absolute;inset:0;background:#fffdf5;-webkit-mask:radial-gradient(circle at 3.5px 3.5px,transparent 2.5px,#000 2.8px) -3.5px -3.5px/7px 7px;mask:radial-gradient(circle at 3.5px 3.5px,transparent 2.5px,#000 2.8px) -3.5px -3.5px/7px 7px}
 #plans-alaska .stamp:after{content:"";display:block;position:absolute;inset:8px;background:url(assets/stamps.webp) var(--part,0%) center/313% 100%;transition:background-position .4s}
 
-/* cruise: the night scene */
+
 #plans-alaska .cruise{position:relative;isolation:isolate;background:var(--navy);color:#f5f7fb;padding:clamp(90px,10vw,140px) 0 clamp(240px,30vw,420px)}
 #plans-alaska .cruise:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--navy) 0%,rgba(11,20,48,.6) 42%,rgba(11,20,48,0) 72%),url(assets/whale-sunset.webp) 70% bottom/cover no-repeat}
 #plans-alaska .sea{width:min(100%,430px);margin:44px auto 0;text-align:left}
@@ -149,7 +144,7 @@ body{margin:0;background:#fff}
 #plans-alaska .sea label strong{color:#fff;font-weight:650}
 #plans-alaska .sea input{width:100%;margin:10px 0 0;accent-color:var(--org);height:30px}
 
-/* devices */
+
 #plans-alaska .devices{background:var(--paper);padding:clamp(90px,10vw,140px) 0 clamp(70px,8vw,110px)}
 #plans-alaska .seg-pill{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#e9e3d8;border-radius:980px;padding:4px;margin:38px auto 32px}
 #plans-alaska .seg-pill button{border-radius:980px;padding:9px 18px;font-size:15px;font-weight:600;color:var(--ink);transition:background .25s,color .25s}
@@ -158,14 +153,14 @@ body{margin:0;background:#fff}
 #plans-alaska .device-copy h3{font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-.015em}
 #plans-alaska .device-copy p{color:var(--grey);font-size:19px;margin-top:12px;font-weight:500;line-height:1.4}
 
-/* privacy: navy band */
+
 #plans-alaska .privacy{background:var(--navy);color:#f5f7fb;padding:clamp(90px,10vw,140px) 0}
 #plans-alaska .privacy .subt{color:#c9d3e2}
 #plans-alaska .lockmark{width:76px;height:76px;margin:0 auto 26px;border-radius:22px;background:linear-gradient(160deg,#1A3A8C,#13224a);border:1px solid #ffffff22;color:#ffab78;display:grid;place-items:center}
 #plans-alaska .lockmark .lu{width:34px;height:34px}
 #plans-alaska .privacy .more{display:inline-block;margin-top:22px;font-size:18px;color:#ffab78}
 
-/* price */
+
 #plans-alaska .price{background:#fff;padding:clamp(70px,8vw,110px) 0}
 #plans-alaska .card{position:relative;background:#f9e6c8;border-radius:28px;max-width:640px;margin:46px auto 0;padding:40px 44px;text-align:left}
 #plans-alaska .card .lighthouse{--part:50%;position:absolute;right:26px;top:-26px;transform:rotate(9deg);width:84px}
@@ -179,7 +174,7 @@ body{margin:0;background:#fff}
 #plans-alaska .fine{color:#6b7684;font-size:13px;margin-top:20px}
 #plans-alaska .invited{display:flex;justify-content:center;align-items:center;gap:10px;font-weight:650;margin-top:20px;font-size:17px}
 
-/* faq */
+
 #plans-alaska .faq{background:var(--paper);padding:clamp(90px,10vw,130px) 0}
 #plans-alaska .faq h2{margin-bottom:32px}
 #plans-alaska details{border-bottom:1px solid var(--line)}
@@ -191,7 +186,7 @@ body{margin:0;background:#fff}
 #plans-alaska details[open] summary:after{transform:rotate(45deg)}
 #plans-alaska details p{color:var(--grey);font-size:17px;padding:0 40px 24px 0;line-height:1.6}
 
-/* support and footer */
+
 #plans-alaska .support{background:#fff;padding:clamp(80px,9vw,120px) 0}
 #plans-alaska .support .pill{margin-top:26px}
 #plans-alaska .foot{background:var(--navy);color:#c6d3e2;padding:24px 0 36px;font-size:12.5px;line-height:1.5}
@@ -232,7 +227,7 @@ body{margin:0;background:#fff}
   #plans-alaska .seg-pill button{padding:8px 12px;font-size:14px}
 }
 
-/* Lock Screen widget, and the torch and camera */
+
 #plans-alaska .lp-wid{position:relative;width:58cqw;margin:4cqw auto 0;padding:3.4cqw 4.4cqw;border-radius:5.5cqw;background:rgba(22,32,58,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:left;font-size:5cqw;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.25)}
 #plans-alaska .lp-wid b{display:flex;align-items:center;gap:1.4cqw;font-weight:600}
 #plans-alaska .lp-wid b .ic{width:4.4cqw;height:4.4cqw;flex:none}
@@ -240,7 +235,7 @@ body{margin:0;background:#fff}
 #plans-alaska .lp-btns i{display:grid;place-items:center;color:#fff}
 #plans-alaska .lp-btns i .ic{width:5.4cqw;height:5.4cqw}
 
-/* highlights: tabs over one large card */
+
 #plans-alaska .hl-tabs{margin:34px auto 30px}
 #plans-alaska .hl-card{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px;align-items:center;padding:52px 56px;min-height:600px;background:#1d4664}
 #plans-alaska .hl-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,22,44,.86) 0%,rgba(9,22,44,.55) 45%,rgba(9,22,44,.15) 100%),url(assets/alaska-coast.webp) center/cover no-repeat}
@@ -255,7 +250,7 @@ body{margin:0;background:#fff}
 #plans-alaska .hl-panel .stage-nav{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 #plans-alaska .tour{padding-bottom:clamp(80px,9vw,120px)}
 
-/* the Live Activity and its slider, inside the devices card */
+
 #plans-alaska .device-drawing .sea{width:min(100%,380px);margin:0}
 #plans-alaska .device-drawing .sea label{color:var(--grey)}
 #plans-alaska .device-drawing .sea label strong{color:var(--ink)}
@@ -271,11 +266,11 @@ body{margin:0;background:#fff}
   #plans-alaska .hl-tabs{display:flex;flex-wrap:wrap;justify-content:center;max-width:100%;margin:26px auto 22px;border-radius:22px}
 }
 
-/* the feature's glyph, in the app's colours */
+
 #plans-alaska .hl-text h3{display:flex;align-items:center;gap:16px}
 #plans-alaska .fsq{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 #plans-alaska .fsq .ic{width:28px;height:28px}
-/* Live Activity moments */
+
 #plans-alaska .la-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px;background:#ece6db;border-radius:16px;padding:4px}
 #plans-alaska .la-pick button{border-radius:12px;padding:8px 6px;text-align:center;line-height:1.2;color:var(--ink)}
 #plans-alaska .la-pick button b{display:block;font-size:15px;font-weight:700}
@@ -283,7 +278,7 @@ body{margin:0;background:#fff}
 #plans-alaska .la-pick button[aria-pressed=true]{background:var(--navy);color:#fff}
 #plans-alaska .la-pick button[aria-pressed=true] span{color:#c9d3e2}
 #plans-alaska .la-cap{font-size:14px;color:var(--grey);margin-top:10px;text-align:center}
-/* CarPlay rows that open */
+
 #plans-alaska .cp .cr{width:100%;text-align:left;cursor:pointer;border:0;color:#fff;font:inherit}
 #plans-alaska .cp .cr:hover{background:#2c2c2e}
 #plans-alaska .cp .cr .tx{display:block}
@@ -309,7 +304,7 @@ body{margin:0;background:#fff}
 #plans-alaska .privacy .offline{max-width:34em;margin:14px auto 0;color:#c9d3e2;font-size:clamp(17px,1.5vw,19px)}
 #plans-alaska .privacy .offline b{color:#fff}
 
-/* Plans+ ticket and who-needs-it (Dec 13) */
+
 #plans-alaska .ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 170px;text-align:left;max-width:640px;margin:46px auto 0;filter:drop-shadow(0 12px 20px #0a234a2e);color:var(--ink)}
 #plans-alaska .tk-main,#plans-alaska .tk-stub{background:#fff5e1;display:flex;flex-direction:column;justify-content:center;position:relative}
 #plans-alaska .tk-main{border-radius:24px 0 0 24px;padding:30px 30px 28px 36px;-webkit-mask:radial-gradient(circle at right top,transparent 11px,#000 12px) top/100% 51% no-repeat,radial-gradient(circle at right bottom,transparent 11px,#000 12px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at right top,transparent 11px,#000 12px) top/100% 51% no-repeat,radial-gradient(circle at right bottom,transparent 11px,#000 12px) bottom/100% 51% no-repeat}
@@ -347,7 +342,7 @@ body{margin:0;background:#fff}
 }
 #plans-alaska .tk-stub .pstamp{width:122px;height:122px;color:#1d4cab;transform:rotate(-14deg)}
 @media(max-width:640px){#plans-alaska .tk-stub .pstamp{width:84%;height:auto}}
-/* discoverability: a quiet hint per demo and a one-time touch ripple */
+
 #plans-alaska{position:relative}
 #plans-alaska .hl-panel .panel-cap{min-height:32px;display:flex;align-items:center}
 #plans-alaska .panel-cap.hint{gap:7px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;background:rgba(8,16,38,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:6px 14px 6px 11px;text-shadow:none;width:fit-content;max-width:100%}
@@ -374,10 +369,10 @@ body{margin:0;background:#fff}
 #plans-alaska .hero .lede{font-size:clamp(17px,1.5vw,21px)}
 #plans-alaska .trio{padding-bottom:0!important}
 #plans-alaska .avail.on-photo{position:relative;z-index:3;margin:0;padding:20px 16px 26px;color:#fff;font-size:15px;font-weight:600;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.55)}
-/* import: the added event shown in place */
+
 #plans-alaska .ev.just{background:rgba(255,122,61,.1);border-radius:.6em;box-shadow:inset 3px 0 0 var(--c-org)}
 #plans-alaska .nx.added{background:var(--c-org)}
-/* CarPlay: directions and a call, drawn (not Apple's own screens) */
+
 #plans-alaska .cp .cpbtns button{flex:1;text-align:center;white-space:nowrap;background:#2c2c2e;border-radius:10px;padding:8px;font-size:13px;font-weight:600;color:#fff}
 #plans-alaska .cp .cpbtns button.go{background:#0a84ff}
 #plans-alaska .cp .dock .apps i.on{box-shadow:0 0 0 2px #fff}
@@ -418,7 +413,7 @@ body{margin:0;background:#fff}
   #plans-alaska .cp .eta .et b{font-size:13px}
   #plans-alaska .cp .eta .end{padding:5px 10px}
 }
-/* Today's later rows; a promised Directions shows what happens in the app */
+
 #plans-alaska .lab2{color:#c2cbe4;font-size:.9em;margin:.2em .2em .35em}
 #plans-alaska .dirdone{display:flex;flex-direction:column;align-items:flex-start;gap:.35em;padding:.4em 0}
 #plans-alaska .dirdone>.ic{width:1.7em;height:1.7em;color:#30d158}
@@ -436,8 +431,21 @@ body{margin:0;background:#fff}
 }
 #plans-alaska .duo .dirdone .skipq{font-size:.95em}
 
+#plans-alaska .privacy .pchecks{list-style:none;margin:34px auto 0;padding:0;max-width:880px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+#plans-alaska .privacy .pchecks li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px 20px}
+#plans-alaska .privacy .pchecks .lu{width:26px;height:26px;flex:none;color:#ffab78;stroke-width:2.6;margin-top:1px}
+#plans-alaska .privacy .pchecks b{display:block;color:#fff;font-size:18px;font-weight:700;line-height:1.25}
+#plans-alaska .privacy .pchecks span{display:block;color:#c9d3e2;font-size:16px;line-height:1.45;margin-top:3px}
+#plans-alaska .privacy .offline{margin-top:26px}
+@media (max-width:700px){#plans-alaska .privacy .pchecks{grid-template-columns:minmax(0,1fr);gap:10px}#plans-alaska .privacy .pchecks li{padding:15px 16px}}
 
-/* ===== Plans app UI, drawn to match the real app (dark appearance) ===== */
+#plans-alaska .hl-panel{grid-auto-rows:max-content}
+#plans-alaska .hl-panel .panel-cap{align-self:start;height:auto;flex:none}
+@media (max-width:899px){#plans-alaska .hl-tabs{max-width:520px}}
+@media (max-width:730px){#plans-alaska .hl-tabs{max-width:420px}}
+
+
+
 #plans-alaska{
   --a-bg:#0b1430; --a-bg2:#0e1938; --a-card:#141e3b; --a-card2:#1a2850; --a-sep:rgba(255,255,255,.09);
   --a-ink:#f1f3f9; --a-sub:#8f99b6; --a-dim:#5f6a88;
@@ -447,12 +455,12 @@ body{margin:0;background:#fff}
 #plans-alaska .ic{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.14em}
 #plans-alaska .lu{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle;display:inline-block}
 
-/* the handset */
+
 #plans-alaska .phone{position:absolute;right:6.2%;top:3.5%;width:clamp(257px,22.8vw,370px);aspect-ratio:1/2.07;padding:.66em;border-radius:3.48em;font-size:clamp(12.25px,1.085vw,17.6px);background:linear-gradient(123deg,#c0c4c8,#3d4753 10%,#111922 23%,#92979a 48%,#2a3440 60%,#11151a 84%,#8a928e);box-shadow:0 1px 1px 1px #4a463f,0 8px 8px #02253720,0 26px 42px -7px #0018294d,0 54px 72px -20px #0525396b;transform:rotate(4deg);z-index:2}
 #plans-alaska .phone:before{position:absolute;content:"";inset:.18em;border-radius:3.34em;background:#06090c;box-shadow:inset 0 0 0 1px #000,0 0 0 1px #ffffff42}
 #plans-alaska .phone:after{position:absolute;content:"";width:.21em;height:2.5em;background:#404753;border-radius:4px;left:-.16em;top:10.75em;box-shadow:0 3.2em #384354,0 -3.55em #555b65}
 #plans-alaska .phone-glass{position:relative;height:100%;border-radius:2.9em;overflow:hidden;background:var(--a-bg);container-type:inline-size}
-/* 1em inside the screen = 17pt on a 402pt-wide iPhone */
+
 #plans-alaska .scr{position:absolute;inset:0;font:400 4.23cqw/1.28 -apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,"Helvetica Neue",sans-serif;color:var(--a-ink);letter-spacing:-.01em;display:flex;flex-direction:column;overflow:hidden;text-align:left}
 #plans-alaska .scr *{box-sizing:border-box}
 #plans-alaska .scr button{font:inherit;color:inherit;cursor:pointer}
@@ -464,14 +472,14 @@ body{margin:0;background:#fff}
 #plans-alaska .scr .body{flex:1;min-height:0;overflow:hidden;position:relative}
 #plans-alaska .scr .pad{padding:0 .94em}
 
-/* tab bar: the floating capsule */
+
 #plans-alaska .tabbar{position:absolute;left:1.1em;right:1.1em;bottom:1.45em;height:3.7em;border-radius:2em;background:rgba(28,38,70,.94);border:1px solid rgba(255,255,255,.1);display:flex;padding:.22em;z-index:4;box-shadow:0 .6em 1.6em rgba(0,0,0,.35)}
 #plans-alaska .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12em;font-size:.6em;font-weight:600;color:#e6e9f2;border-radius:1.8em;letter-spacing:0}
 #plans-alaska .tabbar button .ic{width:2.35em;height:2.35em}
 #plans-alaska .tabbar button[aria-pressed=true]{background:rgba(9,15,34,.75);color:var(--c-org)}
 #plans-alaska .homebar{position:absolute;left:50%;bottom:.42em;width:8em;height:.3em;border-radius:1em;background:rgba(255,255,255,.75);transform:translateX(-50%);z-index:5}
 
-/* trip header */
+
 #plans-alaska .th{position:relative;padding:.1em .94em .8em;background:linear-gradient(180deg,color-mix(in srgb,var(--trip) 70%,#0b1430) 0%,color-mix(in srgb,var(--trip) 22%,#0b1430) 72%,var(--a-bg) 100%);margin-top:-3.15em;padding-top:3.3em}
 #plans-alaska .th .nav{display:flex;justify-content:space-between;align-items:center;height:2.4em}
 #plans-alaska .th .back{display:flex;align-items:center;gap:.25em;font-size:1em}
@@ -489,7 +497,7 @@ body{margin:0;background:#fff}
 #plans-alaska .seg2 button{flex:1;text-align:center;font-size:.88em;font-weight:500;padding:.42em 0;border-radius:.95em;color:#8fb4ff}
 #plans-alaska .seg2 button[aria-pressed=true]{background:#fff;color:#0b1430;font-weight:600}
 
-/* the timeline */
+
 #plans-alaska .earlier{display:flex;justify-content:space-between;align-items:center;background:var(--a-card);border-radius:.9em;padding:.62em .85em;color:var(--a-sub);font-size:.9em;margin:.6em 0 .55em}
 #plans-alaska .earlier .ic{width:.9em;height:.9em}
 #plans-alaska .dayc{background:var(--a-card);border-radius:1em;padding:0 .85em;margin-bottom:.55em}
@@ -513,7 +521,7 @@ body{margin:0;background:#fff}
 #plans-alaska .k-food{--k:var(--c-food);color:var(--c-food)} #plans-alaska .k-cruise{--k:var(--c-cruise);color:var(--c-cruise)}
 #plans-alaska .gold{color:var(--c-gold)!important} #plans-alaska .sea{color:var(--c-sea)!important} #plans-alaska .sub{color:var(--a-sub)!important}
 
-/* Today */
+
 #plans-alaska .greet{font-size:1em;margin:.85em 0 .15em}
 #plans-alaska .sunl{display:flex;align-items:center;gap:.4em;font-size:.88em;color:#c9d0e2;margin-bottom:.7em}
 #plans-alaska .sunl .ic{width:1.2em;height:1.2em;color:#c9d0e2}
@@ -536,7 +544,7 @@ body{margin:0;background:#fff}
 #plans-alaska .grp .note{display:flex;gap:.6em;align-items:center;padding:.62em 0;border-top:1px solid var(--a-sep);color:#c9d0e2;font-size:.9em}
 #plans-alaska .grp .note .ic{width:1.1em;height:1.1em;color:var(--a-sub)}
 
-/* Home */
+
 #plans-alaska .hm-top{display:flex;justify-content:space-between;align-items:center;margin:.5em 0 .9em}
 #plans-alaska .wm{font-weight:800;font-size:1.3em;letter-spacing:.02em}
 #plans-alaska .wm i{font-style:normal;color:var(--c-org)}
@@ -556,7 +564,7 @@ body{margin:0;background:#fff}
 #plans-alaska .lcard .n{text-align:right;color:#e6a1d6;font-weight:700;font-size:1.25em;line-height:1}
 #plans-alaska .lcard .n small{color:#cfc4e4;font-weight:500;font-size:.6em}
 
-/* lists: To-do, Pack */
+
 #plans-alaska .lt{font-size:1.75em;font-weight:700;letter-spacing:-.02em;margin:.35em 0 .1em}
 #plans-alaska .pick{display:inline-flex;align-items:center;gap:.25em;color:#c9d0e2;font-size:.9em;margin-top:.4em}
 #plans-alaska .pick .ic{width:.75em;height:.75em}
@@ -576,7 +584,7 @@ body{margin:0;background:#fff}
 #plans-alaska .it[aria-pressed=true] .tx>span{color:var(--a-sub)}
 #plans-alaska .addrow{padding:.6em 0;color:var(--a-sub);border-top:1px solid var(--a-sep);font-size:.92em}
 
-/* You */
+
 #plans-alaska .yrow{display:flex;align-items:center;gap:.7em;padding:.62em 0;border-top:1px solid var(--a-sep)}
 #plans-alaska .yrow:first-child{border-top:0}
 #plans-alaska .yrow .sq{width:1.85em;height:1.85em;border-radius:.5em;display:grid;place-items:center;flex:none}
@@ -589,7 +597,7 @@ body{margin:0;background:#fff}
 #plans-alaska .pplus{font-weight:800}
 #plans-alaska .pplus i{font-style:normal;color:var(--c-org)}
 
-/* ===== the feature tour: a screen of the app in a card ===== */
+
 #plans-alaska .sample{width:min(100%,372px);position:relative}
 #plans-alaska .app-panel{background:var(--a-bg);color:var(--a-ink);box-shadow:0 15px 46px #081a3640,inset 0 1px 0 #ffffff1c;padding:18px 16px 16px;border-radius:28px;font:400 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,sans-serif;letter-spacing:-.01em;--trip:#2a7392}
 #plans-alaska .app-panel .scrbit{font-size:16px}
@@ -641,7 +649,7 @@ body{margin:0;background:#fff}
 #plans-alaska .pdf .nt{color:#566079;font-style:italic}
 #plans-alaska .alsoinc{font-size:13px;font-weight:600;color:var(--a-sub);margin:4px 0 0}
 
-/* ===== the Live Activity, as the app draws it ===== */
+
 #plans-alaska .la{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;background:rgba(18,22,34,.92);box-shadow:0 15px 50px #00142d3d,inset 0 1px 1px #fff2;color:#fff;width:100%;max-width:360px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",PlansSans,sans-serif;line-height:1.25;text-align:left}
 #plans-alaska .la .ci{width:42px;height:42px;border-radius:50%;background:rgba(232,168,74,.18);border:1px solid rgba(232,168,74,.35);display:grid;place-items:center;color:var(--c-gold);flex:none}
 #plans-alaska .la .ci .ic{width:19px;height:19px}
@@ -655,9 +663,9 @@ body{margin:0;background:#fff}
 #plans-alaska .la .cd b.big{font-size:30px}
 #plans-alaska .lsnote{font-size:13px;color:#cbd8e6;margin-top:10px}
 
-/* ===== device drawings ===== */
+
 #plans-alaska .device-drawing{display:grid;place-items:center;min-height:360px;padding:10px 8px;min-width:0}
-/* watch */
+
 #plans-alaska .watchband{width:150px;height:360px;background:repeating-linear-gradient(0deg,#122438 0,#172d43 2px,#27405a 3px);display:grid;align-items:center;justify-content:center;border-radius:14px}
 #plans-alaska .wscr{width:206px;height:250px;border-radius:52px;background:#000;border:5px solid #3d424a;box-shadow:inset 0 0 0 5px #08090b,0 0 0 2px #111722,0 11px 23px #0b234636;position:relative;color:#fff;padding:20px 15px 14px;font-family:-apple-system,"SF Pro Text",PlansSans,sans-serif;line-height:1.25;overflow:hidden;text-align:left}
 #plans-alaska .wscr:before{position:absolute;content:"";right:-13px;top:52px;width:8px;height:37px;border-radius:0 5px 5px 0;background:repeating-linear-gradient(#152535,#6e7883 2px)}
@@ -669,7 +677,7 @@ body{margin:0;background:#fff}
 #plans-alaska .wscr .wr .ic{width:16px;height:16px;margin-top:1px}
 #plans-alaska .wscr .wr b{display:block;font-size:15px;font-weight:600;line-height:1.2}
 #plans-alaska .wscr .wr small{display:block;font-size:12.5px;color:#a7adb8}
-/* widgets */
+
 #plans-alaska .wgrid{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
 #plans-alaska .wid{width:min(100%,338px);border-radius:22px;background:#0b0f1d;color:#fff;padding:16px 16px 14px;box-shadow:0 16px 30px #0c32522b;font-family:-apple-system,"SF Pro Text",PlansSans,sans-serif;line-height:1.25;text-align:left}
 #plans-alaska .wid .wh{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
@@ -694,7 +702,7 @@ body{margin:0;background:#fff}
 #plans-alaska .lockbg{background:linear-gradient(160deg,#2b4a6b,#18304a);border-radius:22px;padding:14px;width:min(100%,338px)}
 #plans-alaska .lockbg .inl{color:#fff;text-align:center;font:500 14px -apple-system,"SF Pro Text",PlansSans,sans-serif;margin-bottom:8px;display:flex;gap:5px;align-items:center;justify-content:center}
 #plans-alaska .lockbg .inl .ic{width:14px;height:14px}
-/* CarPlay */
+
 #plans-alaska .cp{width:min(100%,470px);aspect-ratio:16/8.6;border:7px solid #182230;border-radius:22px;background:#000;display:flex;overflow:hidden;box-shadow:0 16px 28px #00112033;font-family:-apple-system,"SF Pro Text",PlansSans,sans-serif;color:#fff;text-align:left}
 #plans-alaska .cp .dock{width:58px;background:#1c1c1e;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;font-size:11px;font-weight:600}
 #plans-alaska .cp .dock .apps{display:flex;flex-direction:column;gap:9px}
@@ -711,12 +719,12 @@ body{margin:0;background:#fff}
 #plans-alaska .cp .cr b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #plans-alaska .cp .cr small{display:block;font-size:11.5px;color:#a1a1a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #plans-alaska .cp .cr>.lu{width:14px;height:14px;color:#636366}
-/* Siri */
+
 #plans-alaska .siri{max-width:330px;display:flex;flex-direction:column;gap:10px;width:100%}
 #plans-alaska .siri .orb{width:52px;height:52px;border-radius:50%;margin:0 auto 4px;background:radial-gradient(ellipse at 50% 30%,#fcfcfc 0%,#b8faff 17%,transparent 43%),conic-gradient(#22e7da,#4684ff,#bc54fe,#ff71cf,#6c6bff,#3cf3f0);box-shadow:0 3px 15px #7862f456,inset 0 1px 5px #fff8}
 #plans-alaska .siri .ask{align-self:flex-end;background:#fff;box-shadow:0 1px 2px #10294322;color:var(--ink);border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:600;font-size:15px}
 #plans-alaska .siri .ans{align-self:flex-start;background:#142943;color:#fff;border-radius:18px 18px 18px 4px;padding:11px 15px;font-size:15px;text-align:left;font-family:-apple-system,"SF Pro Text",PlansSans,sans-serif}
-/* Duo, unfolded */
+
 #plans-alaska .duo{width:min(100%,470px);aspect-ratio:890/560;border:7px solid #182230;border-radius:22px;background:var(--a-bg);display:flex;overflow:hidden;box-shadow:0 16px 28px #00112033;color:var(--a-ink);text-align:left;container-type:inline-size}
 #plans-alaska .duo .half{flex:1;min-width:0;padding:3.2cqw 2.6cqw;font:400 2.75cqw/1.28 -apple-system,"SF Pro Text",PlansSans,sans-serif;overflow:hidden}
 #plans-alaska .duo .half+.half{border-left:1px solid #26314f;background:#0d1735}
@@ -941,7 +949,13 @@ body{margin:0;background:#fff}
   <div class="wrap center">
     <div class="lockmark"><svg class="lu" aria-hidden="true"><use href="#l-lock"/></svg></div>
     <h2>Quiet by design<span class="dot">.</span></h2>
-    <p class="subt">Your trips live on your devices and in your own iCloud. There’s no Plans account to create, no advertising, no tracking, and no selling your information.</p>
+    <p class="subt">Your trip stays between you and the people you invite.</p>
+    <ul class="pchecks">
+      <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg><div><b>No account, no servers</b><span>Trips live on your devices and sync through your own iCloud. Quietly Useful never sees them.</span></div></li>
+      <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg><div><b>No ads, no tracking</b><span>Nothing in Plans follows you around, and nothing about you is sold.</span></div></li>
+      <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg><div><b>You choose what guests see</b><span>They see the itinerary. Confirmation and phone number fields stay with you.</span></div></li>
+      <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg><div><b>Locked when you want</b><span>Lock Plans with Face ID or your passcode, and keep details off the Lock Screen.</span></div></li>
+    </ul>
     <p class="offline"><b>No signal? No problem.</b> Your saved itinerary and booking details are still on your phone.</p>
     <p><a class="more" href="/plans/privacy/">Read the privacy policy <span aria-hidden="true">›</span></a></p>
   </div>
@@ -1036,9 +1050,7 @@ body{margin:0;background:#fff}
   const mobile = matchMedia('(max-width:730px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 
-  // The sample trip. Kinds use the app's own types and colours.
   const K = {flight:'airplane', stay:'bed', transit:'car', activity:'star', food:'fork', cruise:'ferry'};
-  // [kind, title, subtitle, subtitle style, time, caption under the time]
   const days = [
     ['Sun, Jun 7','Seattle','58° / 49°','cloudsun',[
       ['flight','DTW → SEA','','', '7:05 AM','Detroit'],
@@ -1070,7 +1082,7 @@ body{margin:0;background:#fff}
       ['transit','Ride to SEA','','','9 AM',''],
       ['flight','SEA → DTW','','','12:15 PM','']]]
   ];
-  const TODAY = 2, NEXT = 1; // "now" in the sample: Day 3, 8:50 AM, whale watching is next
+  const TODAY = 2, NEXT = 1;
 
   const todos = [['Book whale watching',''],['Check passport dates',''],['Print luggage tags',''],['Download the excursion tickets','']];
   const packing = ['Passport','Rain jacket','Binoculars','Phone charger','Walking shoes'];
@@ -1083,7 +1095,6 @@ body{margin:0;background:#fff}
     ['calendar-plus','Calendar and file imports','Bring bookings in from Calendar or a file. Plans asks about anything unclear, then shows what it will add.'],
     ['users-round','Sharing and export','Invite people to see the trip for free, or export a PDF. Plans leaves out the confirmation and phone number fields, but guests can read your notes, so keep codes out of them.']
   ];
-  // each feature's glyph and colours, as the app draws them (the You tab's squares and the event types)
   const glyphs=[['calendar','#6fa8ff','#1d3558'],['sun','#f2c24b','#4a3a12'],['ferry','#5ba8e8','#173a55'],['bell','#f2c24b','#4a3a12'],['suitcase','#ee80b0','#4a2238'],['calendar','#a79df3','#2b2f63'],['person2','#4fcf80','#173d2b']];
   const deviceText = [
     ['Live Activities','Time you can see.','A flight-day or all-aboard countdown on your Lock Screen. Out whale watching in Juneau? It shows when you need to be back on board, on the ship’s clock. Tap a time to see how it changes.'],
@@ -1099,7 +1110,6 @@ body{margin:0;background:#fff}
   const device = find('.device-drawing');
   const toggleNum = (list,n) => list.includes(n) ? list.filter(x=>x!==n) : [...list,n];
 
-  // ---------- pieces of the app ----------
   function ev([kind,title,sub,subStyle,time,cap], opts={}){
     const subCls = subStyle==='k' ? 'k-'+kind : subStyle;
     const icon = sf(K[kind]);
@@ -1230,8 +1240,6 @@ body{margin:0;background:#fff}
     phone.innerHTML=statusBar()+'<div class="body" aria-live="polite">'+body+'</div>'+tabBar();
   }
 
-  // ---------- the feature tour ----------
-  // ---------- discoverability: one quiet hint per demo, retired after the first real interaction ----------
   const done=new Set(), rippled=new Set();
   const hand='<svg class="lu hand" aria-hidden="true"><use href="#l-pointer"/></svg>';
   function featureHint(){
@@ -1387,7 +1395,6 @@ body{margin:0;background:#fff}
     all('[data-feature]').forEach((el,i)=>el.setAttribute('aria-pressed',bool(i===state.feature)));
   }
 
-  // ---------- the all-aboard Live Activity ----------
   function clock12(m){return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m<720?' AM':' PM');}
   let laTimer=null;
   const laStates=[
@@ -1414,7 +1421,6 @@ body{margin:0;background:#fff}
     return '<div class="la"><span class="ci">'+sf('ferry')+'</span><div class="tx"><b>Juneau</b><span class="dl la-dl">All aboard 4:30 PM</span><small>Alaska</small></div><div class="cd la-slot"></div></div>';
   }
 
-  // ---------- devices ----------
   function renderDevice(){
     const d3=days[TODAY][4];
     const scenes=[
@@ -1460,7 +1466,7 @@ body{margin:0;background:#fff}
       }
     ];
     all('[data-device]').forEach((el,i)=>el.setAttribute('aria-pressed',bool(state.device===i)));
-    device.innerHTML=scenes[[2,0,1,3,4,5][state.device]]();  // scenes are drawn in their old order; Live Activities shows first
+    device.innerHTML=scenes[[2,0,1,3,4,5][state.device]]();
     const [,title,description]=deviceText[state.device];
     const dh=deviceHint();
     find('.device-copy').innerHTML='<h3>'+title+'</h3><p>'+description+'</p>'+(dh?'<p class="dhint">'+hand+'<span>'+dh+'</span></p>':'');
