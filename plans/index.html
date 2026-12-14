@@ -166,7 +166,7 @@ body{margin:0;background:#fff}
 #plans-alaska .privacy .more{display:inline-block;margin-top:22px;font-size:18px;color:#ffab78}
 
 /* price */
-#plans-alaska .price{background:#fff;padding:clamp(90px,10vw,140px) 0}
+#plans-alaska .price{background:#fff;padding:clamp(70px,8vw,110px) 0}
 #plans-alaska .card{position:relative;background:#f9e6c8;border-radius:28px;max-width:640px;margin:46px auto 0;padding:40px 44px;text-align:left}
 #plans-alaska .card .lighthouse{--part:50%;position:absolute;right:26px;top:-26px;transform:rotate(9deg);width:84px}
 #plans-alaska .card-top{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding-bottom:22px;border-bottom:2px dashed #d8bb93;padding-right:90px}
@@ -308,6 +308,116 @@ body{margin:0;background:#fff}
 
 #plans-alaska .privacy .offline{max-width:34em;margin:14px auto 0;color:#c9d3e2;font-size:clamp(17px,1.5vw,19px)}
 #plans-alaska .privacy .offline b{color:#fff}
+
+/* Plans+ ticket and who-needs-it (Dec 13) */
+#plans-alaska .ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 170px;text-align:left;max-width:640px;margin:46px auto 0;filter:drop-shadow(0 12px 20px #0a234a2e);color:var(--ink)}
+#plans-alaska .tk-main,#plans-alaska .tk-stub{background:#fff5e1;display:flex;flex-direction:column;justify-content:center;position:relative}
+#plans-alaska .tk-main{border-radius:24px 0 0 24px;padding:30px 30px 28px 36px;-webkit-mask:radial-gradient(circle at right top,transparent 11px,#000 12px) top/100% 51% no-repeat,radial-gradient(circle at right bottom,transparent 11px,#000 12px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at right top,transparent 11px,#000 12px) top/100% 51% no-repeat,radial-gradient(circle at right bottom,transparent 11px,#000 12px) bottom/100% 51% no-repeat}
+#plans-alaska .tk-stub{align-items:center;border-radius:0 24px 24px 0;background:#fbe6c4;-webkit-mask:radial-gradient(circle at left top,transparent 11px,#000 12px) top/100% 51% no-repeat,radial-gradient(circle at left bottom,transparent 11px,#000 12px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at left top,transparent 11px,#000 12px) top/100% 51% no-repeat,radial-gradient(circle at left bottom,transparent 11px,#000 12px) bottom/100% 51% no-repeat}
+#plans-alaska .tk-stub:before{content:"";position:absolute;left:0;top:16px;bottom:16px;border-left:2px dashed #c59f6a8a}
+#plans-alaska .tk-stub .stamp{width:104px;transform:rotate(7deg)}
+#plans-alaska .tk-main .pplus-big{font-size:26px}
+#plans-alaska .tk-cost{font:760 clamp(34px,4vw,46px)/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;letter-spacing:-.025em;margin:4px 0 8px;white-space:nowrap}
+#plans-alaska .tk-cost small{font-weight:570;font-size:18px;letter-spacing:-.01em;color:var(--grey)}
+#plans-alaska .tk-inc{font-size:17px;font-weight:600}
+#plans-alaska .tk-fine{font-size:13px;color:#6b7684;margin-top:10px}
+#plans-alaska .who-h{font:700 clamp(24px,2.6vw,30px)/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;letter-spacing:-.015em;margin:54px 0 0}
+#plans-alaska .who{display:flex;justify-content:center;gap:clamp(10px,4vw,56px);margin:26px auto 18px}
+#plans-alaska .who button{display:flex;flex-direction:column;gap:14px;align-items:center;font-weight:650;color:var(--grey);width:150px;font-size:16px}
+#plans-alaska .who .stamp{display:block;width:clamp(70px,10vw,104px);transition:transform .25s;transform:rotate(var(--tilt))}
+#plans-alaska .who button:hover .stamp,#plans-alaska .who button[aria-pressed=true] .stamp{transform:translateY(-5px) rotate(0)}
+#plans-alaska .who b{font:inherit;border-bottom:3px solid transparent;padding-bottom:4px}
+#plans-alaska .who [aria-pressed=true] b{border-color:var(--org);color:var(--ink)}
+#plans-alaska .who-a{max-width:34em;margin:0 auto;min-height:3.4em;font-size:18px;color:var(--grey)}
+#plans-alaska .who-a p{margin:0}
+#plans-alaska .yours{max-width:640px;margin:36px auto 0;padding:26px 30px;border-radius:24px;background:var(--navy);color:#fff}
+#plans-alaska .yours h3{font:700 clamp(24px,2.6vw,30px)/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display",PlansSans,sans-serif;letter-spacing:-.015em;margin:0 0 8px}
+#plans-alaska .yours p{margin:0;color:#c9d3e2;font-size:17px}
+@media(max-width:640px){
+#plans-alaska .ticket{grid-template-columns:minmax(0,1fr) 28%}
+#plans-alaska .tk-main{padding:22px 14px 20px 20px}
+#plans-alaska .tk-stub .stamp{width:74%}
+#plans-alaska .tk-main .pplus-big{font-size:20px}
+#plans-alaska .tk-cost{font-size:30px}
+#plans-alaska .tk-cost small,#plans-alaska .tk-inc{font-size:14px}
+#plans-alaska .tk-fine{font-size:12px}
+#plans-alaska .who button{font-size:14px;gap:10px;width:auto;flex:1}
+#plans-alaska .who-a{font-size:16px;min-height:6.3em}
+#plans-alaska .yours{padding:22px 20px}
+}
+#plans-alaska .tk-stub .pstamp{width:122px;height:122px;color:#1d4cab;transform:rotate(-14deg)}
+@media(max-width:640px){#plans-alaska .tk-stub .pstamp{width:84%;height:auto}}
+/* discoverability: a quiet hint per demo and a one-time touch ripple */
+#plans-alaska{position:relative}
+#plans-alaska .hl-panel .panel-cap{min-height:32px;display:flex;align-items:center}
+#plans-alaska .panel-cap.hint{gap:7px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;background:rgba(8,16,38,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:6px 14px 6px 11px;text-shadow:none;width:fit-content;max-width:100%}
+#plans-alaska .lu.hand{width:17px;height:17px;flex:none;stroke:var(--org);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#plans-alaska .device-copy .dhint{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--ink);font-weight:600;margin-top:16px;background:#f3ece1;border-radius:999px;padding:7px 15px 7px 12px}
+#plans-alaska .device-copy .dhint .hand{width:18px;height:18px}
+#plans-alaska .tap-ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,122,61,.38);border:2px solid #FF7A3D;pointer-events:none;z-index:60;opacity:0;animation:p-tap 1.3s ease-out forwards}
+@keyframes p-tap{0%{transform:scale(.9);opacity:0}14%{transform:scale(.62);opacity:1}40%{transform:scale(.62);opacity:1}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){#plans-alaska .tap-ripple{display:none}}
+#plans-alaska [data-todayopen]{cursor:pointer}
+#plans-alaska .tback{display:flex;align-items:center;gap:.2em;color:#8fb4ff;font-weight:600;margin:0 0 .7em -.2em}
+#plans-alaska .tback .ic{width:1em;height:1em}
+#plans-alaska .wscr button.wr{width:100%;text-align:left}
+#plans-alaska .wscr .wback{display:flex;align-items:center;gap:2px;color:var(--c-org);font-weight:600}
+#plans-alaska .wscr .wback .ic{width:13px;height:13px}
+#plans-alaska .wdet .wk{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;margin-top:4px}
+#plans-alaska .wdet .wk .ic{width:13px;height:13px}
+#plans-alaska .wdet .wtt{display:block;font-size:17px;font-weight:650;line-height:1.15;margin:3px 0 4px}
+#plans-alaska .wdet small{display:block;font-size:12.5px;color:#c9ced8;line-height:1.35}
+#plans-alaska .wdet small.wn{color:#a7adb8;margin-top:3px}
+#plans-alaska .wdet .wdir{display:block;text-align:center;margin-top:9px;background:#2a2d33;border-radius:16px;padding:6px 0;font-size:13px;font-weight:600}
+#plans-alaska .hero .try-line{font-size:15px;color:var(--grey);margin-top:12px;font-weight:500}
+#plans-alaska .faq details p a{color:var(--org-d);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+#plans-alaska .hero .lede{font-size:clamp(17px,1.5vw,21px)}
+#plans-alaska .trio{padding-bottom:0!important}
+#plans-alaska .avail.on-photo{position:relative;z-index:3;margin:0;padding:20px 16px 26px;color:#fff;font-size:15px;font-weight:600;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+/* import: the added event shown in place */
+#plans-alaska .ev.just{background:rgba(255,122,61,.1);border-radius:.6em;box-shadow:inset 3px 0 0 var(--c-org)}
+#plans-alaska .nx.added{background:var(--c-org)}
+/* CarPlay: directions and a call, drawn (not Apple's own screens) */
+#plans-alaska .cp .cpbtns button{flex:1;text-align:center;white-space:nowrap;background:#2c2c2e;border-radius:10px;padding:8px;font-size:13px;font-weight:600;color:#fff}
+#plans-alaska .cp .cpbtns button.go{background:#0a84ff}
+#plans-alaska .cp .dock .apps i.on{box-shadow:0 0 0 2px #fff}
+#plans-alaska .cp .cpmap{position:relative;overflow:hidden}
+#plans-alaska .cp .mapsv{position:absolute;inset:0;width:100%;height:100%}
+#plans-alaska .cp .mnv{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:9px;background:rgba(28,28,30,.94);border-radius:12px;padding:8px 12px 8px 9px;max-width:62%}
+#plans-alaska .cp .mnv .lu{width:28px;height:28px;stroke-width:2.6;color:#fff}
+#plans-alaska .cp .mnv b{display:block;font-size:17px;font-weight:700;line-height:1.1}
+#plans-alaska .cp .mnv span{display:block;font-size:12px;color:#d1d1d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plans-alaska .cp .eta{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:14px;background:rgba(28,28,30,.94);border-radius:12px;padding:7px 10px 7px 12px}
+#plans-alaska .cp .eta .et b{display:block;font-size:15px;font-weight:700;line-height:1.1}
+#plans-alaska .cp .eta .et small{display:block;font-size:11px;color:#a1a1a8}
+#plans-alaska .cp .eta .end{margin-left:auto;background:#ff453a;color:#fff;font-size:13px;font-weight:700;border-radius:9px;padding:6px 14px}
+#plans-alaska .cp .eta .dst{min-width:0;flex:1}
+#plans-alaska .cp .eta .dst b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:730px){#plans-alaska .cp .eta .dst{display:none}}
+#plans-alaska .cp .cpcall{background:linear-gradient(180deg,#2a2d33,#111214);align-items:center;justify-content:center;gap:16px;padding:12px}
+#plans-alaska .cp .cpcall .cwho{text-align:center;display:block}
+#plans-alaska .cp .cpcall .cwho b{display:block;font-size:19px;font-weight:700}
+#plans-alaska .cp .cpcall .cwho span{display:block;font-size:13px;color:#a1a1a8;margin-top:3px;font-variant-numeric:tabular-nums}
+#plans-alaska .cp .cpcall .keys{display:flex;gap:14px}
+#plans-alaska .cp .cpcall .k{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}
+#plans-alaska .cp .cpcall .k .lu{width:44px;height:44px;padding:11px;border-radius:50%;background:#3a3a3c;stroke-width:2}
+#plans-alaska .cp .cpcall .k small{font-size:10.5px;color:#d1d1d6}
+#plans-alaska .cp .cpcall .hang .lu{background:#ff3b30;transform:rotate(135deg)}
+@media (max-width:730px){
+  #plans-alaska .cp .cpcall .keys{gap:9px}
+  #plans-alaska .cp .cpcall .k .lu{width:38px;height:38px;padding:9px}
+  #plans-alaska .cp .mnv b{font-size:15px}
+}
+@media (max-width:730px){#plans-alaska .cp .mnv{max-width:72%}#plans-alaska .cp .mnv span{white-space:normal}}
+#plans-alaska .cp .eta .et b,#plans-alaska .cp .eta .et small{white-space:nowrap}
+@media (max-width:360px){
+  #plans-alaska .cp .cpcall .keys{gap:6px}
+  #plans-alaska .cp .cpcall .k .lu{width:34px;height:34px;padding:8px}
+  #plans-alaska .cp .cpcall .k small{font-size:9.5px}
+  #plans-alaska .cp .eta{gap:9px;padding:6px 8px}
+  #plans-alaska .cp .eta .et b{font-size:13px}
+  #plans-alaska .cp .eta .end{padding:5px 10px}
+}
 
 
 /* ===== Plans app UI, drawn to match the real app (dark appearance) ===== */
@@ -684,7 +794,13 @@ body{margin:0;background:#fff}
 <symbol id="l-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 <symbol id="l-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="l-life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
-<symbol id="l-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="s-airplane" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 11.1 14.3 9.6 10.6 2.7c-.2-.4-.6-.6-1-.6H8.5l1.6 7.3-4.6-.5-1.5-2.3c-.2-.3-.5-.4-.8-.4H2l1.1 5.7L2 17.5h1.2c.3 0 .6-.2.8-.4l1.5-2.3 4.6-.5-1.6 7.3h1.1c.4 0 .8-.2 1-.6l3.7-6.9 7.3-1.5c.6-.1 1-.5 1-1s-.4-.4-1-.5z" transform="rotate(-45 12 12)"/></symbol>
+<symbol id="l-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="l-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+<symbol id="l-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="l-mic-off" viewBox="0 0 24 24"><line x1="2" x2="22" y1="2" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+<symbol id="l-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+<symbol id="l-grid-3x3" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.3" fill="currentColor"/><circle cx="12" cy="6" r="1.3" fill="currentColor"/><circle cx="18" cy="6" r="1.3" fill="currentColor"/><circle cx="6" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18" cy="12" r="1.3" fill="currentColor"/><circle cx="6" cy="18" r="1.3" fill="currentColor"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/><circle cx="18" cy="18" r="1.3" fill="currentColor"/></symbol>
+<symbol id="l-corner-up-right" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></symbol>
+<symbol id="s-airplane" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 11.1 14.3 9.6 10.6 2.7c-.2-.4-.6-.6-1-.6H8.5l1.6 7.3-4.6-.5-1.5-2.3c-.2-.3-.5-.4-.8-.4H2l1.1 5.7L2 17.5h1.2c.3 0 .6-.2.8-.4l1.5-2.3 4.6-.5-1.6 7.3h1.1c.4 0 .8-.2 1-.6l3.7-6.9 7.3-1.5c.6-.1 1-.5 1-1s-.4-.4-1-.5z" transform="rotate(-45 12 12)"/></symbol>
 <symbol id="s-bed" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5.5c-.8 0-1.5.7-1.5 1.5v12h2.2v-2h14.6v2h2.2v-6.2c0-1.4-1.1-2.5-2.5-2.5H11V12H4.7V7c0-.8-.7-1.5-1.5-1.5H4zm4.2 2.2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
 <symbol id="s-car" viewBox="0 0 24 24"><path fill="currentColor" d="M18.6 5.8c-.2-.7-.9-1.3-1.7-1.3H7.1c-.8 0-1.5.5-1.7 1.3L3.5 11v7.3c0 .6.5 1.2 1.2 1.2h.9c.6 0 1.2-.5 1.2-1.2V17h10.4v1.3c0 .6.5 1.2 1.2 1.2h.9c.6 0 1.2-.5 1.2-1.2V11l-1.9-5.2zM7.2 14.6a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm9.6 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zM5.6 10l1.2-3.5c.1-.3.3-.4.6-.4h9.2c.3 0 .5.2.6.4l1.2 3.5H5.6z"/></symbol>
 <symbol id="s-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6c.4 0 .7.2.9.6l2.3 4.7 5.2.8c.8.1 1.1 1.1.5 1.7l-3.8 3.7.9 5.2c.1.8-.7 1.4-1.4 1L12 17.8l-4.6 2.5c-.7.4-1.6-.2-1.4-1l.9-5.2-3.8-3.7c-.6-.6-.3-1.6.5-1.7l5.2-.8 2.3-4.7c.2-.4.5-.6.9-.6z"/></symbol>
@@ -743,11 +859,9 @@ body{margin:0;background:#fff}
 
 <header class="hero" id="p-top">
   <div class="wrap center hero-copy">
-    <p class="eyebrow">Plans for iPhone</p>
     <h1>Your whole trip, in order<span class="dot">.</span></h1>
     <p class="lede">From flights and hotel check-ins to days at sea, see what’s next and when to be there.</p>
     <p class="ctas"><a class="pill" href="#p-tour">Try the sample trip</a><a class="more" href="#p-plus">Your first trip is free <span aria-hidden="true">›</span></a></p>
-    <p class="avail">Coming soon for iPhone, Apple Watch and CarPlay.</p>
   </div>
   <div class="trio">
     <div class="lockphone" aria-label="The all-aboard countdown on the Lock Screen" role="img">
@@ -773,12 +887,13 @@ body{margin:0;background:#fff}
       <div class="hw-band bottom"></div>
     </div>
   </div>
+  <p class="avail on-photo">Coming soon for iPhone, Apple Watch and CarPlay.</p>
 </header>
 
 <section class="tour" id="p-tour">
   <div class="wrap center">
     <h2>A week in Alaska<span class="dot">.</span></h2>
-    <p class="subt">Switch days, pack for the weather, or import a glacier tour.</p>
+    <p class="subt">Tap through a real trip in Plans. Switch days, pack for the weather, or import a glacier tour.</p>
     <div class="hl-tabs seg-pill" role="group" aria-label="Choose a feature"></div>
   </div>
   <div class="wrap">
@@ -819,16 +934,47 @@ body{margin:0;background:#fff}
   <div class="wrap center">
     <h2>Your first trip is free<span class="dot">.</span></h2>
     <p class="subt">Every feature. No time limit. Get Plans+ when you’re ready to plan another trip.</p>
-    <div class="card"><div class="stamp lighthouse" aria-hidden="true"></div>
-      <div class="card-top"><span class="pplus-big">Plans<span class="o">+</span></span><span class="amount">$39.99<small> per year</small></span></div>
-      <ul>
-        <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg>Plan unlimited trips of your own.</li>
-        <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg>Family Sharing included.</li>
-        <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg>Existing trips keep working if you cancel.</li>
-      </ul>
+    <div class="ticket">
+      <div class="tk-main">
+        <p class="pplus-big">Plans<span class="o">+</span></p>
+        <p class="tk-cost">$39.99 <small>per year</small></p>
+        <p class="tk-inc">Unlimited trips of your own. Family Sharing included.</p>
+        <p class="tk-fine">U.S. price. Renews annually until canceled. Your local price appears in the app.</p>
+      </div>
+      <div class="tk-stub"><svg class="pstamp" viewBox="0 0 160 160" aria-hidden="true">
+        <defs>
+          <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.2" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+          <path id="arcT" d="M 30 80 A 50 50 0 0 1 130 80"/>
+          <path id="arcB" d="M 26 80 A 54 54 0 0 0 134 80"/>
+        </defs>
+        <g filter="url(#ink)" fill="none" stroke="currentColor">
+          <circle cx="80" cy="80" r="72" stroke-width="5"/>
+          <circle cx="80" cy="80" r="64" stroke-width="2.2"/>
+          <circle cx="80" cy="80" r="40" stroke-width="2.2"/>
+          <g fill="currentColor" stroke="none" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif" font-weight="900" letter-spacing="2.4">
+            <text font-size="11.5"><textPath href="#arcT" startOffset="50%" text-anchor="middle">UNLIMITED TRIPS</textPath></text>
+            <text font-size="11.5"><textPath href="#arcB" startOffset="50%" text-anchor="middle">FAMILY SHARING</textPath></text>
+            <text x="80" y="86" text-anchor="middle" font-size="19" letter-spacing="0">PLANS+</text>
+            <circle cx="22" cy="80" r="2.6"/><circle cx="138" cy="80" r="2.6"/>
+          </g>
+          <path d="M 58 99 H 102" stroke-width="2.2"/>
+        </g>
+      </svg></div>
     </div>
-    <p class="fine">U.S. price. Renews annually until canceled. Your local price appears in the app.</p>
-    <p class="invited"><svg class="lu" aria-hidden="true"><use href="#l-users-round"/></svg>Joining a shared trip is always free.</p>
+
+    <h3 class="who-h">Who needs Plans<span class="o">+</span>?</h3>
+    <div class="who" role="group" aria-label="Who needs Plans+">
+      <button type="button" data-who="0" aria-pressed="true" aria-controls="who-a"><span class="stamp" style="--part:0%;--tilt:-6deg" aria-hidden="true"></span><b>You</b></button>
+      <button type="button" data-who="1" aria-pressed="false" aria-controls="who-a"><span class="stamp" style="--part:50%;--tilt:5deg" aria-hidden="true"></span><b>Your family</b></button>
+      <button type="button" data-who="2" aria-pressed="false" aria-controls="who-a"><span class="stamp" style="--part:100%;--tilt:-5deg" aria-hidden="true"></span><b>Friends you invite</b></button>
+    </div>
+    <div class="who-a" id="who-a" aria-live="polite">
+      <p data-a="0">Your first trip is free, with every feature and no time limit. Plans+ lets you make as many trips of your own as you like.</p>
+      <p data-a="1" hidden>One subscription covers your Family Sharing group. Each person plans their own trips, and their itineraries stay private unless they share them.</p>
+      <p data-a="2" hidden>Anyone you invite can follow your shared trip for free, through iCloud. They don’t need Plans+, and joining doesn’t use their own free trip.</p>
+    </div>
+
+    <div class="yours"><h3>Your trips stay yours<span class="dot">.</span></h3><p>Even if your subscription ends, you can still edit, share and export every trip you’ve made.</p></div>
   </div>
 </section>
 
@@ -837,6 +983,7 @@ body{margin:0;background:#fff}
     <h2>Before you go<span class="dot">.</span></h2>
     <div class="questions">
       <details><summary>When would I need Plans+?</summary><p>When you’re ready to create a second trip of your own. That includes duplicating a trip or importing a new one. You can keep editing, sharing, and exporting your existing trips for free.</p></details>
+      <details><summary>Can I try Plans before using my free trip?</summary><p>Yes. <a href="#p-tour">Explore the sample trip</a> on this page: open the timeline, check off packing items, import an event and see Plans on your watch, in your car and on iPhone Duo. No download needed, and your first trip is still waiting for you.</p></details>
       <details><summary>What if my first trip gets canceled?</summary><p>Delete it within seven days of creating it or before its first day begins, and you can make another free trip. Plans tells you whether you’ll get it back before you confirm. If you’re postponing, you can simply change the dates. Once seven days have passed and its first day has begun, it counts as used, and changing the dates won’t bring it back.</p></details>
       <details><summary>Does my travel companion need to pay?</summary><p>Not to join your trip. Joining a trip you share is free, through iCloud. Their own first trip is free too. After that they need Plans+, unless they’re in your Family Sharing group, where your Plans+ covers them.</p></details>
       <details><summary>What works without a connection?</summary><p>You can check the itinerary already saved on your phone, including times and booking details. You’ll need a connection to receive shared updates, sync changes between devices, or get fresh weather.</p></details>
@@ -911,7 +1058,7 @@ body{margin:0;background:#fff}
   const todos = [['Book whale watching',''],['Check passport dates',''],['Print luggage tags',''],['Download the excursion tickets','']];
   const packing = ['Passport','Rain jacket','Binoculars','Phone charger','Walking shoes'];
   const features = [
-    ['route','One timeline','Every day in order, each time on its own clock. Days fold away once they’re behind you.'],
+    ['route','One timeline','Every day in order, each time on its own clock, and each day’s forecast from Apple Weather as the trip gets close. Days fold away once they’re behind you.'],
     ['sun','Today at a glance','What’s next and when, tonight’s Home base, and the day’s weather.'],
     ['ship','Cruise days','Port days, sea days and scenic cruising, with the all-aboard time on the ship’s clock.'],
     ['bell-ring','Reminders','A morning briefing with the day’s deadline, plans and weather, a nudge when it’s time to leave, and an all-aboard reminder on the ship’s clock.'],
@@ -925,11 +1072,11 @@ body{margin:0;background:#fff}
     ['Live Activities','Time you can see.','A flight-day or all-aboard countdown on your Lock Screen. Out whale watching in Juneau? It shows when you need to be back on board, on the ship’s clock. Tap a time to see how it changes.'],
     ['Apple Watch','A glance on the pier.','The next stop, the all-aboard time and the rest of the trip, on your wrist.'],
     ['Widgets','The plan at a glance.','Today’s plans on your Home Screen, and the next one on your Lock Screen.'],
-    ['CarPlay','Straight to the next stop.','Today’s stops and Home base, with directions, and a call to your hotel when its number is saved. Notes and booking numbers stay off the car display. Tap a row to open it.'],
+    ['CarPlay','Straight to the next stop.','Today’s stops and Home base, with directions, and a call to your hotel when its number is saved. Notes and booking numbers stay off the car display.'],
     ['Siri','Just ask.','Ask Siri what’s next, or when you need to be back on board.'],
-    ['iPhone Duo','Your day, side by side.','Pick an event on the left. Its details open on the right, with the rest of your day still in view.']
+    ['iPhone Duo','Your day, side by side.','Your day on the left, and the plan you open on the right, with the rest of the day still in view.']
   ];
-  const defaults = {la:1,cp:null,day:TODAY,pane:'trip',seg:0,feature:0,device:0,minutes:856,duo:'Whale watching',early:true,imported:null,packMode:0,packed:[0,1],repacked:[],sugg:[],suggOff:false,bought:0,souvDone:[],tasks:[0,1,2],alerts:[0,1,2],importStep:0,answer:-1,sharing:0,conf:false,notes:false};
+  const defaults = {la:1,cp:null,day:TODAY,pane:'trip',seg:0,feature:0,device:0,minutes:856,duo:'Whale watching',early:false,todayOpen:null,watch:null,invited:false,imported:null,packMode:0,packed:[0,1],repacked:[],sugg:[],suggOff:false,bought:0,souvDone:[],tasks:[0,1,2],alerts:[0,1,2],importStep:0,answer:-1,sharing:0,conf:false,notes:false};
   const state = structuredClone(defaults);
   const phone = find('#ph');
   const device = find('.device-drawing');
@@ -939,8 +1086,8 @@ body{margin:0;background:#fff}
   function ev([kind,title,sub,subStyle,time,cap], opts={}){
     const subCls = subStyle==='k' ? 'k-'+kind : subStyle;
     const icon = sf(K[kind]);
-    return '<div class="ev'+(opts.past?' past':'')+'"'+(opts.attr||'')+'><span class="k-'+kind+'" style="display:contents">'+icon+'</span>'+
-      '<div class="tx"><b>'+title+'</b>'+(sub?'<small class="'+subCls+'">'+sub+'</small>':'')+(opts.next?'<span class="nx k-'+kind+'">Next</span>':'')+'</div>'+
+    return '<div class="ev'+(opts.past?' past':'')+(opts.added?' just':'')+'"'+(opts.attr||'')+'><span class="k-'+kind+'" style="display:contents">'+icon+'</span>'+
+      '<div class="tx"><b>'+title+'</b>'+(sub?'<small class="'+subCls+'">'+sub+'</small>':'')+(opts.next?'<span class="nx k-'+kind+'">Next</span>':'')+(opts.added?'<span class="nx added">Added</span>':'')+'</div>'+
       (time?'<div class="tm">'+time+(cap?'<small>'+cap+'</small>':'')+'</div>':'')+'</div>';
   }
   function dayCard(d, open=true){
@@ -959,12 +1106,22 @@ body{margin:0;background:#fff}
   function timelineBody(d){
     return earlier(d)+[0,1,2].filter(k=>d+k<days.length).map(k=>dayCard(d+k,true)).join('');
   }
+  const DET={'Juneau':['Port day',[['Arrives','8 AM'],['All aboard','4:30 PM ship’s time'],['Port','Juneau, Alaska']]],'Whale watching':['Activity',[['When','Tue, Jun 9 · 9:30 AM'],['Where','Statter Harbor'],['Remind me','20 min before']],'Bring layers and binoculars.'],'Mendenhall Glacier tour':['Activity',[['When','Tue, Jun 9 · 1 PM – 3:30 PM'],['Where','Mendenhall Glacier'],['Remind me','Off']]],'Dinner on board':['Food and drink',[['When','Tue, Jun 9 · 6 PM'],['Where','Dining room, deck 5'],['Remind me','Off']]]};
+  function todayDetail(name){
+    const e=days[TODAY][4].find(x=>x[1]===name)||days[TODAY][4][NEXT];
+    const [kind,rows,note]=DET[e[1]]||['Plan',[]];
+    return '<button class="tback" data-todayopen="back">'+sf('chev-l')+'Today</button>'+
+      '<div class="rd-h"><span class="k-'+e[0]+'">'+sf(K[e[0]])+kind+'</span></div><div class="rd-t">'+e[1]+'</div>'+
+      rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+
+      (note?'<div class="kv"><span>Notes</span><span>'+note+'</span></div>':'')+'<span class="dirb">Directions</span>';
+  }
   function todayBody(){
+    if(state.todayOpen) return todayDetail(state.todayOpen);
     const ev3=days[TODAY][4];
     return '<div class="greet">Good morning.</div><div class="sunl">'+sf('cloud')+'57° / 47° <span class="sep">·</span> '+sf('sunset')+'sunset 9:48 PM</div>'+
       '<div class="hb">'+sf('ferry')+'<div class="tx"><small>HOME BASE</small><b>Northern Aurora</b></div><div class="dl"><small>All aboard</small>4:30 PM</div></div>'+
-      '<div class="upn"><div class="lab">Up next</div><div class="r"><span class="k-activity" style="display:contents">'+sf('star')+'</span><div><b>Whale watching</b><small>Statter Harbor</small><div class="when">9:30 AM · in 40 m</div></div></div></div>'+
-      '<div class="grp">'+ev(ev3[2])+'<div class="note">'+sf('clock')+'Arrives 8 AM · All aboard 4:30 PM</div></div>';
+      '<div class="upn" role="button" tabindex="0" data-todayopen="Whale watching" aria-label="Open Whale watching"><div class="lab">Up next</div><div class="r"><span class="k-activity" style="display:contents">'+sf('star')+'</span><div><b>Whale watching</b><small>Statter Harbor</small><div class="when">9:30 AM · in 40 m</div></div></div></div>'+
+      '<div class="grp">'+ev(ev3[2],{attr:' role="button" tabindex="0" data-todayopen="Juneau" aria-label="Open Juneau"'})+'<div class="note">'+sf('clock')+'Arrives 8 AM · All aboard 4:30 PM</div></div>';
   }
   function tripHeader(){
     return '<div class="th"><div class="nav"><button class="back" data-pane="home">'+sf('chev-l')+'Home</button><span class="navr">'+sf('filter')+sf('ellipsis')+'</span></div>'+
@@ -1050,7 +1207,56 @@ body{margin:0;background:#fff}
   }
 
   // ---------- the feature tour ----------
-  function panelCap(t){return '<div class="panel-cap">'+t+'</div>';}
+  // ---------- discoverability: one quiet hint per demo, retired after the first real interaction ----------
+  const done=new Set(), rippled=new Set();
+  const hand='<svg class="lu hand" aria-hidden="true"><use href="#l-pointer"/></svg>';
+  function featureHint(){
+    const f=state.feature;
+    if(done.has('f'+f)) return '';
+    if(f===0) return state.day>0?'Tap Earlier to see the start of your trip.':'';
+    if(f===1) return state.todayOpen?'':'Tap a plan to see the details.';
+    if(f===3) return 'Try switching a reminder off.';
+    if(f===4) return ['Check off an item or add a suggestion.','Check off a task.','Add a souvenir, or check off what’s packed.'][state.packMode];
+    if(f===5) return state.importStep===0?'Tell Plans what the glacier tour is.':'';
+    if(f===6) return state.sharing===0&&!state.invited?'Tap Export itinerary to choose what your PDF includes.':'';
+    return '';
+  }
+  const deviceHints={1:'Tap an event to take a closer look.',3:'Choose a stop to see its details.',5:'Select a plan to see it alongside your timeline.'};
+  function deviceHint(){
+    const d=state.device;
+    if(done.has('d'+d)||!deviceHints[d]) return '';
+    if(d===1&&state.watch) return ''; if(d===3&&state.cp!=null) return '';
+    return deviceHints[d];
+  }
+  function panelCap(t){ const h=featureHint(); return h?'<div class="panel-cap hint">'+hand+'<span>'+h+'</span></div>':'<div class="panel-cap">'+t+'</div>'; }
+  const rippleTarget={
+    f0:()=>find('.hl-panel [data-early]'), f1:()=>find('.hl-panel .upn[data-todayopen]'), f4:()=>state.packMode===0?find('.hl-panel [data-sugg]'):null,
+    d1:()=>find('.device-drawing [data-watch="Whale watching"]'), d3:()=>find('.device-drawing .cr[data-cp="1"]'), d5:()=>find('.device-drawing [data-duo]:not([aria-current])')};
+  let idle=null, live=null;
+  function clearRipple(){ if(live){ live.remove(); live=null; } }
+  function settle(){ clearTimeout(idle); clearRipple(); idle=setTimeout(maybeRipple,1500); }
+  function inView(el,share){
+    const r=el.getBoundingClientRect(), vh=innerHeight;
+    const seen=Math.min(r.bottom,vh)-Math.max(r.top,0);
+    return r.width>0 && seen>=Math.min(r.height*share, vh*share);
+  }
+  function maybeRipple(){
+    if(reduced.matches||live) return;
+    const keys=[['f'+state.feature,'.hl-panel',featureHint()],['d'+state.device,'.device-drawing',deviceHint()]];
+    for(const [k,box,hint] of keys){
+      if(!hint||rippled.has(k)||!rippleTarget[k]) continue;
+      const t=rippleTarget[k](), b=find(box);
+      if(!t||!b||!inView(t,1)||!inView(b,.6)) continue;
+      const r=t.getBoundingClientRect(), base=root.getBoundingClientRect();
+      const x=r.left-base.left+(r.width>160?Math.min(r.width/2,70):r.width/2), y=r.top-base.top+r.height/2;
+      live=document.createElement('span'); live.className='tap-ripple'; live.setAttribute('aria-hidden','true');
+      live.style.left=x+'px'; live.style.top=y+'px'; root.appendChild(live);
+      const me=live; setTimeout(()=>{ if(live===me) clearRipple(); },950);
+      rippled.add(k); return;
+    }
+  }
+  addEventListener('scroll',settle,{passive:true});
+  addEventListener('resize',settle,{passive:true});
   function renderDay(){
     const past = state.early ? [...Array(state.day).keys()].map(k=>dayCard(k,k===0)).join('') : '';
     return panelCap('Timeline')+'<div class="app-panel">'+earlierBtn(state.day)+past+dayCard(state.day,true)+'</div>'+
@@ -1100,6 +1306,13 @@ body{margin:0;background:#fff}
     }
     const kinds=[['activity','Activity'],['flight','Flight'],['stay','Stay'],['food','Food and drink']];
     const picked=state.answer>=0&&state.answer<4?kinds[state.answer]:null;
+    if(state.importStep===3&&state.imported){
+      const [date,place,temp,wx,events]=days[TODAY];
+      const rows=events.map((e,i)=>ev(e,{past:i<NEXT&&e[0]!=='cruise',next:i===NEXT,added:e===state.imported})).join('');
+      return panelCap('Your timeline')+'<div class="app-panel"><button class="tback" data-backdone="1">'+sf('chev-l')+'Import</button>'+
+        '<div class="dayc"><div class="dayh"><span>Day 3 · '+date+' · '+place+'</span><span class="w">'+sf(wx)+temp+'</span></div>'+rows+'</div>'+
+        '<button class="skipq" data-restart="1">Start over</button></div>';
+    }
     if(state.importStep===2&&state.imported){
       return panelCap('From Calendar')+'<div class="app-panel"><div class="done">'+sf('checked')+'<div><b>Added to Tue, Jun 9</b><small>Between whale watching and dinner on board.</small></div></div>'+
         '<div class="grp">'+ev(state.imported)+'</div>'+
@@ -1117,12 +1330,17 @@ body{margin:0;background:#fff}
   }
   function renderShare(){
     const tabs='<div class="mini-tabs" role="group" aria-label="Sharing"><button data-sharing="0" aria-pressed="'+bool(state.sharing===0)+'">Invite people…</button><button data-sharing="1" aria-pressed="'+bool(state.sharing===1)+'">Export itinerary</button></div>';
+    if(state.sharing===0&&state.invited){
+      return panelCap('Invite people')+'<div class="app-panel">'+tabs+'<div class="sheet-h">Choose who to invite</div>'+
+        '<div class="inv">'+sf('personcircle')+'<span>In Plans, Apple’s share sheet opens here so you can choose who to invite.</span></div>'+
+        '<button class="skipq" data-invited="0">Back</button></div>';
+    }
     if(state.sharing===0){
       return panelCap('Before you invite people')+'<div class="app-panel">'+tabs+'<div class="sheet-h">Before you invite people</div>'+
-        '<div class="inv">'+sf('eye')+'<span>They’ll see this trip’s plans: each event’s name, day, time, place and notes.</span></div>'+
+        '<div class="inv">'+sf('eye')+'<span>They’ll see this trip’s plans: each event’s name, day, time, place and notes. Anything typed in a note, like a booking number or door code, is visible to them.</span></div>'+
         '<div class="inv">'+sf('lock')+'<span>They can’t change anything.</span></div>'+
         '<div class="inv">'+sf('personcircle')+'<span>Confirmation numbers, phone numbers, reminders, to-dos and your packing list stay with you.</span></div>'+
-        '<div class="cta" style="margin-top:12px">Continue</div></div>';
+        '<button class="cta" style="margin-top:12px" data-invited="1">Continue</button></div>';
     }
     return panelCap('Export itinerary · PDF')+'<div class="app-panel">'+tabs+
       '<div class="pdf"><h6>Alaska</h6><div class="pd">Tue, Jun 9 · Juneau</div>'+
@@ -1173,10 +1391,18 @@ body{margin:0;background:#fff}
   function renderDevice(){
     const d3=days[TODAY][4];
     const scenes=[
-      ()=>'<div class="watchband"><div class="wscr"><div class="wt"><span>Alaska</span>8:50</div><div class="dh">Today</div>'+
-        '<div class="wr"><span class="k-cruise" style="display:contents">'+sf('ferry')+'</span><div><b>Juneau</b><small class="gold">All aboard 4:30 PM</small></div></div>'+
-        '<div class="nxl">Next</div><div class="wr"><span class="k-activity" style="display:contents">'+sf('star')+'</span><div><b>Whale watching</b><small>9:30 AM</small></div></div>'+
-        '<div class="dh">Tomorrow</div><div class="wr"><span class="k-cruise" style="display:contents">'+sf('ferry')+'</span><div><b>Skagway</b><small>7 AM</small></div></div></div></div>',
+      ()=>{
+        const W={'Juneau':['ferry','cruise','Port day',['Arrives 8 AM','All aboard 4:30 PM'],'Juneau, Alaska'],'Whale watching':['star','activity','Activity',['Today · 9:30 AM'],'Statter Harbor','Bring layers and binoculars.'],'Skagway':['ferry','cruise','Port day',['Tomorrow · 7 AM','All aboard 5 PM'],'Skagway, Alaska']};
+        if(state.watch&&W[state.watch]){
+          const [ic,k,kind,lines,place,note]=W[state.watch];
+          return '<div class="watchband"><div class="wscr wdet"><div class="wt"><button class="wback" data-watch="back" aria-label="Back to Alaska">'+sf('chev-l')+'Alaska</button>8:50</div>'+
+            '<div class="wk k-'+k+'">'+sf(ic)+kind+'</div><b class="wtt">'+state.watch+'</b>'+lines.map(l=>'<small>'+l+'</small>').join('')+'<small>'+place+'</small>'+(note?'<small class="wn">'+note+'</small>':'')+'<span class="wdir">Directions</span></div></div>';
+        }
+        const row=(name,ic,k,sub,cls)=>'<button class="wr" data-watch="'+name+'" aria-label="Open '+name+'"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span><div><b>'+name+'</b><small'+(cls?' class="'+cls+'"':'')+'>'+sub+'</small></div></button>';
+        return '<div class="watchband"><div class="wscr"><div class="wt"><span>Alaska</span>8:50</div><div class="dh">Today</div>'+
+          row('Juneau','ferry','cruise','All aboard 4:30 PM','gold')+'<div class="nxl">Next</div>'+row('Whale watching','star','activity','9:30 AM')+
+          '<div class="dh">Tomorrow</div>'+row('Skagway','ferry','cruise','7 AM')+'</div></div>';
+      },
       ()=>{
         const dots=[...Array(8)].map((_,i)=>'<circle cx="'+(6+i*(288/7))+'" cy="9" r="'+(i<=TODAY?2.6:2.2)+'" fill="'+(i<=TODAY?'#6fa8ff':'#3e5f8f')+'"/>').join('');
         const px=6+TODAY*(288/7);
@@ -1192,7 +1418,7 @@ body{margin:0;background:#fff}
       ()=>'<div class="siri"><span class="orb"></span><div class="ask">“What’s next in Plans?”</div><div class="ans">Next is Whale watching today at 9:30 AM.</div><div class="ask">“When’s all aboard in Plans?”</div><div class="ans">All aboard is 4:30 PM ship’s time, in Juneau.</div></div>',
       ()=>{
         const evs=d3; const pick=evs.find(e=>e[1]===state.duo)||evs[NEXT];
-        const det={'Juneau':[['Arrives','8 AM'],['All aboard','4:30 PM ship’s time'],['Port','Juneau, Alaska']],'Whale watching':[['When','Tue, Jun 9 · 9:30 AM'],['Where','Statter Harbor'],['Remind me','20 min before']],'Mendenhall Glacier tour':[['When','Tue, Jun 9 · 1 PM – 3:30 PM'],['Where','Mendenhall Glacier'],['Remind me','Off']],'Dinner on board':[['When','Tue, Jun 9 · 6 PM'],['Where','Dining room, deck 5'],['Remind me','Off']]}[pick[1]];
+        const det=(DET[pick[1]]||['',[]])[1];
         const kindName={cruise:'Port day',activity:'Activity',food:'Food and drink',flight:'Flight',stay:'Stay',transit:'Transit'}[pick[0]]||'Plan';
         return '<div class="duo"><div class="half"><div class="dth">'+sf('chev-l')+'Alaska <small>· Jun 7 – 14</small></div><div class="dayc">'+
           '<div class="dayh"><span>Day 3 · Tue, Jun 9 · Juneau</span><span class="w">'+sf('cloud')+'57° / 47°</span></div>'+
@@ -1205,14 +1431,40 @@ body{margin:0;background:#fff}
     all('[data-device]').forEach((el,i)=>el.setAttribute('aria-pressed',bool(state.device===i)));
     device.innerHTML=scenes[[2,0,1,3,4,5][state.device]]();  // scenes are drawn in their old order; Live Activities shows first
     const [,title,description]=deviceText[state.device];
-    find('.device-copy').innerHTML='<h3>'+title+'</h3><p>'+description+'</p>';
+    const dh=deviceHint();
+    find('.device-copy').innerHTML='<h3>'+title+'</h3><p>'+description+'</p>'+(dh?'<p class="dhint">'+hand+'<span>'+dh+'</span></p>':'');
     if(state.device===0) shipTime(); else clearInterval(laTimer);
+    callTick();
   }
   const cpStops=[
     {home:true,ic:'bed',k:'stay',name:'Pike Place Hotel',line:'check-out Mon 10 AM',rows:[['Address','1400 1st Ave, Seattle'],['Check-out','Mon, Jun 8 · 10 AM'],['Phone','(206) 555-0142']],call:true},
     {ic:'fork',k:'food',name:'Dinner on the waterfront',line:'Today 7 PM · 1301 Alaskan Way',rows:[['Address','1301 Alaskan Way, Seattle'],['When','Today · 7 PM']]},
     {ic:'car',k:'transit',name:'Ride to Pier 91',line:'Tomorrow 10:30 AM · 2001 W Garfield St',rows:[['Drop-off','Pier 91, 2001 W Garfield St'],['When','Mon, Jun 8 · 10:30 AM']]}];
   function cpRow(s,i){ return '<button class="cr" data-cp="'+i+'"><span class="k-'+s.k+'" style="display:contents">'+sf(s.ic)+'</span><span class="tx"><b>'+s.name+'</b><small>'+s.line+'</small></span>'+lu('chevron-right')+'</button>'; }
+  const cpRoutes=[['Turn right','0.2 mi','1st Ave','6:44 PM','4 min','0.9 mi'],['Turn left','0.3 mi','Alaskan Way','6:46 PM','6 min','1.4 mi'],['Turn right','0.4 mi','Elliott Ave W','6:52 PM','12 min','3.8 mi']];
+  let callTimer=null;
+  function callText(){ const s=Math.floor((Date.now()-(state.callAt||Date.now()))/1000)-2; return s<0?'Calling…':Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+  function callTick(){ clearInterval(callTimer); if(state.device!==3||state.cpMode!=='call') return; callTimer=setInterval(()=>{ const el=find('.cpcall .st'); if(el) el.textContent=callText(); else clearInterval(callTimer); },500); }
+  function cpMap(i){
+    const s=cpStops[i], r=cpRoutes[i];
+    const map='<svg class="mapsv" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+      '<rect width="400" height="230" fill="#22262d"/><path d="M0 0H120C100 60 92 120 70 230H0Z" fill="#1b2a3d"/>'+
+      '<g stroke="#343a44" stroke-width="7" fill="none"><path d="M150 0 120 230"/><path d="M215 0 190 230"/><path d="M285 0 262 230"/><path d="M350 0 330 230"/><path d="M110 40H400"/><path d="M100 100H400"/><path d="M92 165H400"/></g>'+
+      '<g stroke="#4a515c" stroke-width="11" fill="none"><path d="M128 0C112 70 104 150 86 230"/></g>'+
+      '<path d="M200 160 206 100 H290 L294 72" stroke="#0a3d7a" stroke-width="13" fill="none" stroke-linejoin="round"/>'+
+      '<path d="M200 160 206 100 H290 L294 72" stroke="#0a84ff" stroke-width="8" fill="none" stroke-linejoin="round"/>'+
+      '<circle cx="294" cy="70" r="7" fill="#ff453a" stroke="#fff" stroke-width="2"/>'+
+      '<circle cx="200" cy="160" r="9" fill="#0a84ff" stroke="#fff" stroke-width="3"/></svg>';
+    return '<div class="main cpmap">'+map+
+      '<div class="mnv">'+lu('corner-up-right')+'<div><b>'+r[1]+'</b><span>'+r[0]+' onto '+r[2]+'</span></div></div>'+
+      '<div class="eta"><div class="et"><b>'+r[3]+'</b><small>arrival</small></div><div class="et"><b>'+r[4]+'</b><small>'+r[5]+'</small></div><div class="et dst"><b>'+s.name+'</b><small>destination</small></div><button class="end" data-cpgo="back">End</button></div></div>';
+  }
+  function cpCall(i){
+    const s=cpStops[i];
+    return '<div class="main cpcall"><div class="cwho"><b>'+s.name+'</b><span class="st">'+callText()+'</span></div>'+
+      '<div class="keys"><span class="k">'+lu('mic-off')+'<small>Mute</small></span><span class="k">'+lu('grid-3x3')+'<small>Keypad</small></span><span class="k">'+lu('volume-2')+'<small>Audio</small></span>'+
+      '<button class="k hang" data-cpgo="back" aria-label="End call">'+lu('phone')+'<small>End</small></button></div></div>';
+  }
   function carPlay(){
     const dock='<div class="dock"><span>6:40</span><div class="apps"><i style="background:#3a3a3c">'+sf('mappin')+'</i><i style="background:#3a3a3c">'+sf('music')+'</i><i style="background:url(assets/plans-icon.svg) center/cover"></i></div>'+sf('grid')+'</div>';
     if(state.cp==null){
@@ -1220,9 +1472,11 @@ body{margin:0;background:#fff}
         '<div class="sh">Home base</div>'+cpRow(cpStops[0],0)+'<div class="sh">Today · Sun, Jun 7</div>'+cpRow(cpStops[1],1)+'<div class="sh">Tomorrow · Mon, Jun 8</div>'+cpRow(cpStops[2],2)+'</div></div></div>';
     }
     const s=cpStops[state.cp];
+    if(state.cpMode==='maps') return '<div class="cp">'+dock.replace('<i style="background:#3a3a3c">'+sf('mappin'),'<i class="on" style="background:#30d158">'+sf('mappin'))+cpMap(state.cp)+'</div>';
+    if(state.cpMode==='call') return '<div class="cp">'+dock+cpCall(state.cp)+'</div>';
     return '<div class="cp">'+dock+'<div class="main"><div class="bar"><button class="cpback" data-cp="back">'+lu('chevron-left')+'Alaska</button></div><div class="lst cpd">'+
       '<div class="cpt"><span class="k-'+s.k+'" style="display:contents">'+sf(s.ic)+'</span>'+s.name+'</div>'+s.rows.map(([k,v])=>'<div class="cpkv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+
-      '<div class="cpbtns"><span class="go">Start Directions</span>'+(s.call?'<span>Call</span>':'')+'</div></div></div></div>';
+      '<div class="cpbtns"><button class="go" data-cpgo="maps">Start Directions</button>'+(s.call?'<button data-cpgo="call">Call</button>':'')+'</div></div></div></div>';
   }
   function closeMenu(){ find('#p-nav')?.classList.remove('open'); find('#p-menu')?.setAttribute('aria-expanded','false'); }
   function flash(el){ el.classList.remove('appear'); void el.offsetHeight; el.classList.add('appear'); }
@@ -1240,7 +1494,7 @@ body{margin:0;background:#fff}
       if(href.startsWith('#p-')){ event.preventDefault(); find(href).scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'}); }
       return;
     }
-    const button=event.target.closest('button,[data-duo]');
+    const button=event.target.closest('button,[data-duo],[data-todayopen]');
     if(!button){ closeMenu(); return; }
     if(button.id==='p-menu'){ const o=find('#p-nav').classList.toggle('open'); button.setAttribute('aria-expanded',bool(o)); return; }
     closeMenu();
@@ -1250,35 +1504,43 @@ body{margin:0;background:#fff}
     else if('open' in d){ const n=Number(d.open); if(n!==state.day){ state.day=n; renderPhone(); renderFeature(); } }
     else if('day' in d){ state.day=(state.day+Number(d.day)+days.length)%days.length; renderFeature(); if(state.pane==='trip'&&state.seg===0) renderPhone(); }
     else if('feature' in d){ state.feature=Number(d.feature); renderFeature(); }
-    else if('device' in d){ state.device=Number(d.device); renderDevice(); flash(device); }
-    else if('duo' in d){ state.duo=d.duo; renderDevice(); }
+    else if('device' in d){ state.device=Number(d.device); state.cpMode=null; renderDevice(); flash(device); }
+    else if('duo' in d){ state.duo=d.duo; done.add('d5'); renderDevice(); }
+    else if('watch' in d){ state.watch=d.watch==='back'?null:d.watch; if(state.watch) done.add('d1'); renderDevice(); }
+    else if('todayopen' in d){ state.todayOpen=d.todayopen==='back'?null:d.todayopen; if(state.todayOpen) done.add('f1'); renderPhone(); renderFeature(); }
     else if('la' in d){ state.la=Number(d.la); shipTime(); }
-    else if('cp' in d){ state.cp=d.cp==='back'?null:Number(d.cp); renderDevice(); }
+    else if('cp' in d){ state.cp=d.cp==='back'?null:Number(d.cp); state.cpMode=null; if(state.cp!=null) done.add('d3'); renderDevice(); }
+    else if('cpgo' in d){ state.cpMode=d.cpgo==='back'?null:d.cpgo; if(state.cpMode==='call') state.callAt=Date.now(); renderDevice(); }
     else {
-      if('check' in d){ state[d.check]=toggleNum(state[d.check],Number(d.num)); }
-      if('alert' in d) state.alerts=toggleNum(state.alerts,Number(d.alert));
+      if('check' in d){ state[d.check]=toggleNum(state[d.check],Number(d.num)); done.add('f4'); }
+      if('alert' in d){ state.alerts=toggleNum(state.alerts,Number(d.alert)); done.add('f3'); }
       if('pack' in d) state.packMode=Number(d.pack);
-      if('sugg' in d){ const i=Number(d.sugg); if(!state.sugg.includes(i)){ state.sugg=[...state.sugg,i]; packing.push(suggestions[i][0]); } }
+      if('sugg' in d){ const i=Number(d.sugg); if(!state.sugg.includes(i)){ state.sugg=[...state.sugg,i]; packing.push(suggestions[i][0]); } done.add('f4'); }
       if('suggoff' in d) state.suggOff=true;
-      if('bought' in d) state.bought=Math.min(souvenirs.length,state.bought+1);
-      if('sharing' in d) state.sharing=Number(d.sharing);
-      if('inc' in d) state[d.inc]=!state[d.inc];
-      if('answer' in d){ const a=Number(d.answer); state.skipped=a===8; state.why=false; state.answer=a===9?-1:(a===8?-1:a); state.importStep=1; }
+      if('bought' in d){ state.bought=Math.min(souvenirs.length,state.bought+1); done.add('f4'); }
+      if('sharing' in d){ state.sharing=Number(d.sharing); state.invited=false; if(state.sharing===1) done.add('f6'); }
+      if('invited' in d){ state.invited=d.invited==='1'; done.add('f6'); }
+      if('who' in d){ const n=d.who; all('[data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===n))); all('#who-a [data-a]').forEach(p=>p.hidden=p.dataset.a!==n); return; }
+      if('inc' in d){ state[d.inc]=!state[d.inc]; done.add('f6'); }
+      if('answer' in d){ const a=Number(d.answer); state.skipped=a===8; state.why=false; state.answer=a===9?-1:(a===8?-1:a); state.importStep=1; done.add('f5'); }
       if('why' in d) state.why=!state.why;
       if('restart' in d){ unImport(); state.importStep=0; state.answer=-1; }
       if('doimport' in d){ doImport(); state.importStep=2; renderPhone(); }
-      if('early' in d) state.early=!state.early;
-      if('viewtl' in d){ state.feature=0; state.day=TODAY; state.early=false; }
+      if('early' in d){ state.early=!state.early; done.add('f0'); }
+      if('viewtl' in d){ state.importStep=3; }
+      if('backdone' in d){ state.importStep=2; }
       renderFeature();
       if('check' in d) renderPhone();
     }
   });
+  root.addEventListener('pointerdown',clearRipple);
+  root.addEventListener('click',settle);
   root.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&find('#p-nav').classList.contains('open')){ closeMenu(); find('#p-menu').focus(); }
-    const t=event.target.closest('[data-duo]');
-    if(t&&(event.key==='Enter'||event.key===' ')){ event.preventDefault(); state.duo=t.dataset.duo; renderDevice(); }
+    const t=event.target.closest('[data-duo],[data-todayopen]');
+    if(t&&(event.key==='Enter'||event.key===' ')){ event.preventDefault(); t.click(); }
   });
-  render();
+  render(); settle();
 })();
 
 </script>
