@@ -418,6 +418,23 @@ body{margin:0;background:#fff}
   #plans-alaska .cp .eta .et b{font-size:13px}
   #plans-alaska .cp .eta .end{padding:5px 10px}
 }
+/* Today's later rows; a promised Directions shows what happens in the app */
+#plans-alaska .lab2{color:#c2cbe4;font-size:.9em;margin:.2em .2em .35em}
+#plans-alaska .dirdone{display:flex;flex-direction:column;align-items:flex-start;gap:.35em;padding:.4em 0}
+#plans-alaska .dirdone>.ic{width:1.7em;height:1.7em;color:#30d158}
+#plans-alaska .dirdone b{font-size:1.15em;font-weight:700;line-height:1.25}
+#plans-alaska .dirdone span{color:var(--a-sub);font-size:.92em;line-height:1.4}
+#plans-alaska .dirdone .skipq{margin:.5em 0 0}
+#plans-alaska button.dirb{color:inherit}
+#plans-alaska .wdet button.wdir{width:100%;color:#fff}
+@media (max-width:430px){
+  #plans-alaska .cp .lg{display:none}
+  #plans-alaska .cp{aspect-ratio:auto;height:auto}
+  #plans-alaska .cp .lst.cpd{overflow:visible;padding-bottom:12px}
+  #plans-alaska .cpt{font-size:16px;margin-bottom:6px}
+  #plans-alaska .cpkv{padding:5px 0;font-size:12px}
+}
+#plans-alaska .duo .dirdone .skipq{font-size:.95em}
 
 
 /* ===== Plans app UI, drawn to match the real app (dark appearance) ===== */
@@ -1110,18 +1127,25 @@ body{margin:0;background:#fff}
   function todayDetail(name){
     const e=days[TODAY][4].find(x=>x[1]===name)||days[TODAY][4][NEXT];
     const [kind,rows,note]=DET[e[1]]||['Plan',[]];
+    if(state.dirs==='today') return dirsDone(e[1],'today');
     return '<button class="tback" data-todayopen="back">'+sf('chev-l')+'Today</button>'+
       '<div class="rd-h"><span class="k-'+e[0]+'">'+sf(K[e[0]])+kind+'</span></div><div class="rd-t">'+e[1]+'</div>'+
       rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+
-      (note?'<div class="kv"><span>Notes</span><span>'+note+'</span></div>':'')+'<span class="dirb">Directions</span>';
+      (note?'<div class="kv"><span>Notes</span><span>'+note+'</span></div>':'')+'<button class="dirb" data-dirs="today">Directions</button>';
   }
+  function placeOf(name){ const r=(DET[name]||['',[]])[1].find(([k])=>k==='Where'||k==='Port'); return r?r[1]:name; }
+  function dirsDone(name,where){
+    return '<div class="dirdone">'+sf('mappin')+'<b>Directions to '+placeOf(name)+'</b><span>In Plans, Apple Maps opens here with your destination ready.</span>'+
+      '<button class="skipq" data-dirs="off">Back</button></div>';
+  }
+  function laterToday(){ return days[TODAY][4].filter((e,i)=>i>NEXT&&e[0]!=='cruise'); }
   function todayBody(){
     if(state.todayOpen) return todayDetail(state.todayOpen);
     const ev3=days[TODAY][4];
     return '<div class="greet">Good morning.</div><div class="sunl">'+sf('cloud')+'57° / 47° <span class="sep">·</span> '+sf('sunset')+'sunset 9:48 PM</div>'+
       '<div class="hb">'+sf('ferry')+'<div class="tx"><small>HOME BASE</small><b>Northern Aurora</b></div><div class="dl"><small>All aboard</small>4:30 PM</div></div>'+
       '<div class="upn" role="button" tabindex="0" data-todayopen="Whale watching" aria-label="Open Whale watching"><div class="lab">Up next</div><div class="r"><span class="k-activity" style="display:contents">'+sf('star')+'</span><div><b>Whale watching</b><small>Statter Harbor</small><div class="when">9:30 AM · in 40 m</div></div></div></div>'+
-      '<div class="grp">'+ev(ev3[2],{attr:' role="button" tabindex="0" data-todayopen="Juneau" aria-label="Open Juneau"'})+'<div class="note">'+sf('clock')+'Arrives 8 AM · All aboard 4:30 PM</div></div>';
+      '<div class="lab2">Later today</div><div class="grp">'+laterToday().map(e=>ev(e,{attr:' role="button" tabindex="0" data-todayopen="'+e[1]+'" aria-label="Open '+e[1]+'"'})).join('')+'</div>';
   }
   function tripHeader(){
     return '<div class="th"><div class="nav"><button class="back" data-pane="home">'+sf('chev-l')+'Home</button><span class="navr">'+sf('filter')+sf('ellipsis')+'</span></div>'+
@@ -1270,7 +1294,9 @@ body{margin:0;background:#fff}
   }
   function renderReminders(){
     const items=[['Daily briefing','On trip mornings'],['Time to leave','Whale watching · 20 min before'],['All aboard reminder','Every port day · 1 hr before']];
-    const notes=[['7:00 AM','All aboard 4:30 PM. Whale watching 9:30 AM, Dinner on board 6 PM. 57°, showers later.','Day 3 · Juneau'],['9:10 AM','Starts 9:30 AM at Statter Harbor.','Time to leave for Whale watching'],['3:30 PM','Back on Northern Aurora by 4:30 PM ship’s time.','All aboard in 1 hour']];
+    const plans=days[TODAY][4].filter(e=>e[0]!=='cruise');
+    const two=plans.slice(0,2).map(e=>e[1]+' '+e[4]).join(', ')+(plans.length>2?', and '+(plans.length-2)+' more':'');
+    const notes=[['7:00 AM','All aboard 4:30 PM. '+two+'. 57°, showers later.','Day 3 · Juneau'],['9:10 AM','Starts 9:30 AM at Statter Harbor.','Time to leave for Whale watching'],['3:30 PM','Back on Northern Aurora by 4:30 PM ship’s time.','All aboard in 1 hour']];
     return panelCap('Reminders for Tue, Jun 9')+'<div class="app-panel"><div class="grp">'+items.map(([t,s],i)=>'<button class="tg" data-alert="'+i+'" aria-pressed="'+bool(state.alerts.includes(i))+'"><div class="tx"><b>'+t+'</b><small>'+s+'</small></div><span class="sw"></span></button>').join('')+'</div>'+
       (state.alerts.length?notes.filter((_,i)=>state.alerts.includes(i)).map(([at,body,title])=>'<div class="notif"><span class="appi"></span><div class="tx"><b><em>'+title+'</em><span>'+at+'</span></b>'+body+'</div></div>').join(''):'<div class="qsub" style="margin:12px 0 0">No reminders that day.</div>')+'</div>';
   }
@@ -1346,6 +1372,7 @@ body{margin:0;background:#fff}
       '<div class="pdf"><h6>Alaska</h6><div class="pd">Tue, Jun 9 · Juneau</div>'+
       '<div class="pr"><span>8 AM</span><span>Arrive in Juneau</span></div>'+
       '<div class="pr"><span>9:30 AM</span><span>Whale watching'+(state.conf?' · <span class="ref">Conf. WH-4821</span>':'')+(state.notes?'<br><span class="nt">Bring layers and binoculars.</span>':'')+'</span></div>'+
+      (state.imported?'<div class="pr"><span>1 PM</span><span>'+GLACIER+'</span></div>':'')+
       '<div class="pr"><span>4:30 PM</span><span>All aboard</span></div></div>'+
       '<div class="alsoinc">Also include</div><div class="grp">'+
       '<button class="tg" data-inc="conf" aria-pressed="'+bool(state.conf)+'"><span class="sub" style="display:contents">'+sf('number')+'</span><div class="tx"><b>Confirmation numbers</b></div><span class="sw"></span></button>'+
@@ -1393,10 +1420,15 @@ body{margin:0;background:#fff}
     const scenes=[
       ()=>{
         const W={'Juneau':['ferry','cruise','Port day',['Arrives 8 AM','All aboard 4:30 PM'],'Juneau, Alaska'],'Whale watching':['star','activity','Activity',['Today · 9:30 AM'],'Statter Harbor','Bring layers and binoculars.'],'Skagway':['ferry','cruise','Port day',['Tomorrow · 7 AM','All aboard 5 PM'],'Skagway, Alaska']};
+        if(state.watch&&W[state.watch]&&state.dirs==='watch'){
+          const place=W[state.watch][4];
+          return '<div class="watchband"><div class="wscr wdet"><div class="wt"><button class="wback" data-dirs="off" aria-label="Back">'+sf('chev-l')+'Back</button>8:50</div>'+
+            '<div class="wk" style="color:#30d158">'+sf('mappin')+'Maps</div><b class="wtt">Directions to '+place+'</b><small>Maps opens on your watch with the route ready.</small></div></div>';
+        }
         if(state.watch&&W[state.watch]){
           const [ic,k,kind,lines,place,note]=W[state.watch];
           return '<div class="watchband"><div class="wscr wdet"><div class="wt"><button class="wback" data-watch="back" aria-label="Back to Alaska">'+sf('chev-l')+'Alaska</button>8:50</div>'+
-            '<div class="wk k-'+k+'">'+sf(ic)+kind+'</div><b class="wtt">'+state.watch+'</b>'+lines.map(l=>'<small>'+l+'</small>').join('')+'<small>'+place+'</small>'+(note?'<small class="wn">'+note+'</small>':'')+'<span class="wdir">Directions</span></div></div>';
+            '<div class="wk k-'+k+'">'+sf(ic)+kind+'</div><b class="wtt">'+state.watch+'</b>'+lines.map(l=>'<small>'+l+'</small>').join('')+'<small>'+place+'</small>'+(note?'<small class="wn">'+note+'</small>':'')+'<button class="wdir" data-dirs="watch">Directions</button></div></div>';
         }
         const row=(name,ic,k,sub,cls)=>'<button class="wr" data-watch="'+name+'" aria-label="Open '+name+'"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span><div><b>'+name+'</b><small'+(cls?' class="'+cls+'"':'')+'>'+sub+'</small></div></button>';
         return '<div class="watchband"><div class="wscr"><div class="wt"><span>Alaska</span>8:50</div><div class="dh">Today</div>'+
@@ -1407,8 +1439,7 @@ body{margin:0;background:#fff}
         const dots=[...Array(8)].map((_,i)=>'<circle cx="'+(6+i*(288/7))+'" cy="9" r="'+(i<=TODAY?2.6:2.2)+'" fill="'+(i<=TODAY?'#6fa8ff':'#3e5f8f')+'"/>').join('');
         const px=6+TODAY*(288/7);
         return '<div class="wgrid"><div class="wid"><div class="wh"><span>'+sf('glyph')+'Alaska</span><small>Day 3 of 8</small></div><div class="tdy">Today</div>'+
-          '<div class="wr"><span class="k-activity" style="display:contents">'+sf('star')+'</span><span>Whale watching</span><b>9:30 AM</b></div>'+
-          '<div class="wr"><span class="k-food" style="display:contents">'+sf('fork')+'</span><span>Dinner on board</span><b>6 PM</b></div>'+
+          days[TODAY][4].filter((e,i)=>i>=NEXT&&e[0]!=='cruise').slice(0,2).map(e=>'<div class="wr"><span class="k-'+e[0]+'" style="display:contents">'+sf(K[e[0]])+'</span><span>'+e[1]+'</span><b>'+e[4]+'</b></div>').join('')+
           '<div class="tdy">Tomorrow</div><div class="wr"><span class="k-cruise" style="display:contents">'+sf('ferry')+'</span><span>Skagway</span><b>7 AM</b></div>'+
           '<div class="route"><svg viewBox="0 0 300 18" preserveAspectRatio="none"><line x1="6" y1="9" x2="294" y2="9" stroke="#3e5f8f" stroke-width="1.4" stroke-dasharray="1.5 4"/><line x1="6" y1="9" x2="'+px+'" y2="9" stroke="#6fa8ff" stroke-width="1.6"/>'+dots+'</svg></div><div class="rd"><span>JUN 7</span><span>JUN 14</span></div></div>'+
           '<div class="lockbg"><div class="lockw"><div class="rect"><b>'+sf('star')+'Whale watching</b><span>9:30 AM</span></div></div></div></div>';
@@ -1424,7 +1455,7 @@ body{margin:0;background:#fff}
           '<div class="dayh"><span>Day 3 · Tue, Jun 9 · Juneau</span><span class="w">'+sf('cloud')+'57° / 47°</span></div>'+
           evs.map((e,i)=>ev(e,{past:i<NEXT&&e[0]!=='cruise',next:i===NEXT,attr:' role="button" tabindex="0" data-duo="'+e[1]+'" aria-label="Open '+e[1]+'"'+(e===pick?' aria-current="true"':'')})).join('')+'</div></div>'+
           '<div class="half"><div class="rd-h"><span class="k-'+pick[0]+'">'+sf(K[pick[0]])+kindName+'</span><span><span class="ed">Edit</span>&nbsp;&nbsp;'+lu('x')+'</span></div><div class="rd-t">'+pick[1]+'</div>'+
-          det.map(([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+'<span class="dirb">Directions</span></div>'+
+          (state.dirs==='duo'?dirsDone(pick[1],'duo'):det.map(([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+'<button class="dirb" data-dirs="duo">Directions</button>')+'</div>'+
           '<div class="col"><span>8:50</span><div class="tb">'+sf('house','on')+sf('todo')+sf('suitcase')+sf('person')+'</div></div></div>';
       }
     ];
@@ -1476,7 +1507,7 @@ body{margin:0;background:#fff}
     if(state.cpMode==='call') return '<div class="cp">'+dock+cpCall(state.cp)+'</div>';
     return '<div class="cp">'+dock+'<div class="main"><div class="bar"><button class="cpback" data-cp="back">'+lu('chevron-left')+'Alaska</button></div><div class="lst cpd">'+
       '<div class="cpt"><span class="k-'+s.k+'" style="display:contents">'+sf(s.ic)+'</span>'+s.name+'</div>'+s.rows.map(([k,v])=>'<div class="cpkv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+
-      '<div class="cpbtns"><button class="go" data-cpgo="maps">Start Directions</button>'+(s.call?'<button data-cpgo="call">Call</button>':'')+'</div></div></div></div>';
+      '<div class="cpbtns"><button class="go" data-cpgo="maps"><span class="lg">Start </span>Directions</button>'+(s.call?'<button data-cpgo="call">Call</button>':'')+'</div></div></div></div>';
   }
   function closeMenu(){ find('#p-nav')?.classList.remove('open'); find('#p-menu')?.setAttribute('aria-expanded','false'); }
   function flash(el){ el.classList.remove('appear'); void el.offsetHeight; el.classList.add('appear'); }
@@ -1504,10 +1535,11 @@ body{margin:0;background:#fff}
     else if('open' in d){ const n=Number(d.open); if(n!==state.day){ state.day=n; renderPhone(); renderFeature(); } }
     else if('day' in d){ state.day=(state.day+Number(d.day)+days.length)%days.length; renderFeature(); if(state.pane==='trip'&&state.seg===0) renderPhone(); }
     else if('feature' in d){ state.feature=Number(d.feature); renderFeature(); }
-    else if('device' in d){ state.device=Number(d.device); state.cpMode=null; renderDevice(); flash(device); }
-    else if('duo' in d){ state.duo=d.duo; done.add('d5'); renderDevice(); }
-    else if('watch' in d){ state.watch=d.watch==='back'?null:d.watch; if(state.watch) done.add('d1'); renderDevice(); }
-    else if('todayopen' in d){ state.todayOpen=d.todayopen==='back'?null:d.todayopen; if(state.todayOpen) done.add('f1'); renderPhone(); renderFeature(); }
+    else if('device' in d){ state.device=Number(d.device); state.cpMode=null; state.dirs=null; renderDevice(); flash(device); }
+    else if('dirs' in d){ state.dirs=d.dirs==='off'?null:d.dirs; renderPhone(); renderFeature(); renderDevice(); }
+    else if('duo' in d){ state.duo=d.duo; state.dirs=null; done.add('d5'); renderDevice(); }
+    else if('watch' in d){ state.dirs=null; state.watch=d.watch==='back'?null:d.watch; if(state.watch) done.add('d1'); renderDevice(); }
+    else if('todayopen' in d){ state.dirs=null; state.todayOpen=d.todayopen==='back'?null:d.todayopen; if(state.todayOpen) done.add('f1'); renderPhone(); renderFeature(); }
     else if('la' in d){ state.la=Number(d.la); shipTime(); }
     else if('cp' in d){ state.cp=d.cp==='back'?null:Number(d.cp); state.cpMode=null; if(state.cp!=null) done.add('d3'); renderDevice(); }
     else if('cpgo' in d){ state.cpMode=d.cpgo==='back'?null:d.cpgo; if(state.cpMode==='call') state.callAt=Date.now(); renderDevice(); }
@@ -1524,8 +1556,8 @@ body{margin:0;background:#fff}
       if('inc' in d){ state[d.inc]=!state[d.inc]; done.add('f6'); }
       if('answer' in d){ const a=Number(d.answer); state.skipped=a===8; state.why=false; state.answer=a===9?-1:(a===8?-1:a); state.importStep=1; done.add('f5'); }
       if('why' in d) state.why=!state.why;
-      if('restart' in d){ unImport(); state.importStep=0; state.answer=-1; }
-      if('doimport' in d){ doImport(); state.importStep=2; renderPhone(); }
+      if('restart' in d){ unImport(); state.importStep=0; state.answer=-1; if(state.todayOpen===GLACIER) state.todayOpen=null; }
+      if('doimport' in d){ doImport(); state.importStep=2; renderPhone(); renderDevice(); }
       if('early' in d){ state.early=!state.early; done.add('f0'); }
       if('viewtl' in d){ state.importStep=3; }
       if('backdone' in d){ state.importStep=2; }
