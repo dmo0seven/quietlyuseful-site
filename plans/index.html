@@ -497,9 +497,10 @@ body{margin:0;background:#fff}
 @media (prefers-reduced-motion:no-preference){#plans-alaska .sr.upd .sv b{animation:p-upd 1.2s ease-out}@keyframes p-upd{0%{background:rgba(79,209,197,.35);border-radius:6px}100%{background:transparent}}}
 @media (max-width:860px){#plans-alaska .share-grid{grid-template-columns:minmax(0,1fr)}}
 
-@media (max-width:899px){#plans-alaska .hl-tabs{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}}
-@media (max-width:430px){#plans-alaska .hl-tabs button{padding:8px 9px}}
-@media (max-width:380px){#plans-alaska .hl-tabs{grid-template-columns:repeat(2,auto)}}
+@media (max-width:1099px){#plans-alaska .hl-tabs{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}}
+@media (max-width:374px){#plans-alaska .hl-tabs{grid-template-columns:repeat(3,auto)}}
+#plans-alaska .purp{font-size:.82em;color:var(--a-sub);margin:-.25em 0 .45em}
+@media (max-width:430px){#plans-alaska .hl-tabs button{padding:8px 10px}}
 #plans-alaska .hl-tabs button{white-space:nowrap}
 #plans-alaska button.addto,#plans-alaska button.addrow{display:block;width:100%}#plans-alaska button.addto{text-align:right}#plans-alaska button.addrow{text-align:left}#plans-alaska .noted{color:#ffb38a}#plans-alaska .tapnote{margin:.4em 0 .2em;font-size:.86em;line-height:1.35;color:#ffb38a}
 #plans-alaska .cpbtns button .lg{flex:none;background:none;padding:0;border-radius:0;font:inherit;color:inherit}
@@ -1164,15 +1165,17 @@ body{margin:0;background:#fff}
   const todos = [['Book whale watching',''],['Check passport dates',''],['Print luggage tags',''],['Download the excursion tickets','']];
   const packing = ['Passport','Rain jacket','Binoculars','Phone charger','Walking shoes'];
   const features = [
-    ['calendar-plus','Trip setup','Start with where and when, and Plans sketches the rest: travel there and back, your stay, Home base and a packing list. Then add bookings from Calendar or a file as they come in.'],
+    ['plus','Trip setup','Start with where and when, and Plans sketches the rest: travel there and back, your stay, Home base and a packing list.'],
     ['route','One timeline','Every day in order, each time on its own clock, and each day’s forecast from Apple Weather as the trip gets close. Days fold away once they’re behind you.'],
     ['sun','Today at a glance','What’s next and when, tonight’s Home base, and the day’s weather.'],
     ['ship','Cruise days','Port days, sea days and scenic cruising, with the all-aboard time on the ship’s clock.'],
     ['bell-ring','Reminders','A morning briefing with the day’s deadline, plans and weather, a nudge when it’s time to leave, and an all-aboard reminder on the ship’s clock.'],
-    ['list-checks','Packing and to-dos','Start from a packing template and tick things off. Plans suggests what the forecast calls for, and Repack makes room for what you bought.']
+    ['list-checks','Packing','Start from a packing template and tick things off. Plans suggests what the forecast calls for, and Repack makes room for what you bought.'],
+    ['check','To-dos','Before you go, on the trip and after you’re home: each task sits in the part of the trip it belongs to, with a reminder when it’s due.'],
+    ['calendar-plus','Calendar and file imports','Bring bookings in from Calendar or a file as they come in. Plans asks about anything unclear, then shows what it will add.']
   ];
-  const FEAT=['setup','timeline','today','cruise','reminders','pack'];
-  const glyphs=[['calendar','#a79df3','#2b2f63'],['calendar','#6fa8ff','#1d3558'],['sun','#f2c24b','#4a3a12'],['ferry','#5ba8e8','#173a55'],['bell','#f2c24b','#4a3a12'],['suitcase','#ee80b0','#4a2238']];
+  const FEAT=['setup','timeline','today','cruise','reminders','pack','todo','import'];
+  const glyphs=[['plus','#ff9a66','#4a2a18'],['calendar','#6fa8ff','#1d3558'],['sun','#f2c24b','#4a3a12'],['ferry','#5ba8e8','#173a55'],['bell','#f2c24b','#4a3a12'],['suitcase','#ee80b0','#4a2238'],['todo','#4fcf80','#173d2b'],['calendar','#a79df3','#2b2f63']];
   const deviceText = [
     ['Live Activities','Time you can see.','A flight-day or all-aboard countdown on your Lock Screen. Out whale watching in Juneau? It shows when you need to be back on board, on the ship’s clock. Tap a time to see how it changes.'],
     ['Apple Watch','A glance on the pier.','The next stop, the all-aboard time and the rest of the trip, on your wrist.'],
@@ -1250,7 +1253,8 @@ body{margin:0;background:#fff}
       const done=state.tasks.includes(i);
       return '<button class="it" data-check="tasks" data-num="'+i+'" aria-pressed="'+bool(done)+'"><div class="tx"><span>'+t+'</span>'+(due&&!done?'<small>'+due+'</small>':'')+'</div>'+sf(done?'checked':'circle')+'</button>';
     }).join('')+'<button class="addrow" data-note="Opens a new task in Plans." data-inline="1">+ Add a task</button></div>'+
-    '<div class="sec">On the trip</div><div class="lc"><button class="addrow" style="border-top:0" data-note="Opens a new task in Plans." data-inline="1">+ Add a task</button></div>';
+    '<div class="sec">On the trip</div><div class="purp">Things to do while you’re away.</div><div class="lc"><button class="addrow" style="border-top:0" data-note="Opens a new task in Plans." data-inline="1">+ Buy a gift for the cat sitter</button></div>'+
+    '<div class="sec">After you’re home</div><div class="purp">Loose ends once you’re back.</div><div class="lc"><button class="addrow" style="border-top:0" data-note="Opens a new task in Plans." data-inline="1">+ Send the photos round</button></div>';
   }
   function todoBody(){
     const left=todos.length-state.tasks.length;
@@ -1321,12 +1325,14 @@ body{margin:0;background:#fff}
   const hand='<svg class="lu hand" aria-hidden="true"><use href="#l-pointer"/></svg>';
   function featureHint(){
     const f=FEAT[state.feature];
-    if(f==='setup'){ if(state.setup===0) return done.has('fquick')||state.qt.step>0?'':(state.qt.where&&state.qt.when?'Tap Preview trip. The rest is optional.':'Pick a city and dates. That’s all it needs.'); return done.has('fimport')||state.importStep!==0?'':'Tell Plans what the glacier tour is.'; }
+    if(f==='setup') return done.has('fquick')||state.qt.step>0?'':(state.qt.where&&state.qt.when?'Tap Preview trip. The rest is optional.':'Pick a city and dates. That’s all it needs.');
+    if(f==='import') return done.has('fimport')||state.importStep!==0?'':'Tell Plans what the glacier tour is.';
     if(done.has('f'+f)) return '';
     if(f==='timeline') return state.day>0?'Tap Earlier to see the start of your trip.':'';
     if(f==='today') return state.todayOpen?'':'Tap a plan to see the details.';
     if(f==='reminders') return 'Try switching a reminder off.';
-    if(f==='pack') return ['Check off an item or add a suggestion.','Check off a task.','Add a souvenir, or check off what’s packed.'][state.packMode];
+    if(f==='pack') return state.packMode===2?'Add a souvenir, or check off what’s packed.':'Check off an item or add a suggestion.';
+    if(f==='todo') return 'Check off a task.';
     return '';
   }
   const deviceHints={1:'Tap an event to take a closer look.',3:'Choose a stop to see its details.',5:'Select a plan to see it alongside your timeline.'};
@@ -1338,7 +1344,7 @@ body{margin:0;background:#fff}
   }
   function panelCap(t){ const h=featureHint(); return h?'<div class="panel-cap hint">'+hand+'<span>'+h+'</span></div>':'<div class="panel-cap">'+t+'</div>'; }
   const rippleTarget={
-    fsetup:()=>state.setup===0&&!state.qt.where?find('.hl-panel [data-qtwhere]'):null, ftimeline:()=>find('.hl-panel [data-early]'), ftoday:()=>find('.hl-panel .upn[data-todayopen]'), fpack:()=>state.packMode===0?find('.hl-panel [data-sugg]'):null,
+    fsetup:()=>!state.qt.where?find('.hl-panel [data-qtwhere]'):null, fimport:()=>state.importStep===0?find('.hl-panel [data-answer]'):null, ftimeline:()=>find('.hl-panel [data-early]'), ftoday:()=>find('.hl-panel .upn[data-todayopen]'), fpack:()=>state.packMode!==2?find('.hl-panel [data-sugg]'):null, ftodo:()=>find('.hl-panel [data-check="tasks"]'),
     d1:()=>find('.device-drawing [data-watch="Whale watching"]'), d3:()=>find('.device-drawing .cr[data-cp="1"]'), d5:()=>find('.device-drawing [data-duo]:not([aria-current])')};
   let idle=null, live=null;
   function clearRipple(){ if(live){ live.remove(); live=null; } }
@@ -1388,9 +1394,13 @@ body{margin:0;background:#fff}
     const mode=state.packMode;
     const n=mode===2?state.repacked.length+state.souvDone.length:state.packed.length;
     const total=packing.length+(mode===2?state.bought:0);
-    const body = mode===1 ? todoList(false) : (mode===0 ? suggCard()+packList('packed') : boughtAsk()+souvList()+packList('repacked'));
-    return panelCap('Alaska')+'<div class="app-panel"><div class="mini-tabs" role="group" aria-label="Lists"><button data-pack="0" aria-pressed="'+bool(mode===0)+'">Pack</button><button data-pack="1" aria-pressed="'+bool(mode===1)+'">To-do</button><button data-pack="2" aria-pressed="'+bool(mode===2)+'">Repack</button></div>'+
-      (mode===1?'':'<div class="prog" style="margin-top:0"><div class="bar"><i style="width:'+(100*n/total)+'%"></i></div>'+Math.round(100*n/total)+'% '+(mode===2?'repacked':'packed')+'</div>')+body+'</div>';
+    const body = mode===2 ? boughtAsk()+souvList()+packList('repacked') : suggCard()+packList('packed');
+    return panelCap('Alaska')+'<div class="app-panel"><div class="mini-tabs" role="group" aria-label="Lists"><button data-pack="0" aria-pressed="'+bool(mode!==2)+'">Pack</button><button data-pack="2" aria-pressed="'+bool(mode===2)+'">Repack</button></div>'+
+      '<div class="prog" style="margin-top:0"><div class="bar"><i style="width:'+(100*n/total)+'%"></i></div>'+Math.round(100*n/total)+'% '+(mode===2?'repacked':'packed')+'</div>'+body+'</div>';
+  }
+  function renderTodo(){
+    const left=todos.length-state.tasks.length;
+    return panelCap('Alaska')+'<div class="app-panel"><div class="lt" style="font-size:1.35em;font-weight:750;margin:0 0 .3em">To-do'+(left?' · '+left+' left':'')+'</div><div class="prog" style="margin-top:0"><div class="bar"><i style="width:'+(100*state.tasks.length/todos.length)+'%"></i></div>'+state.tasks.length+' of '+todos.length+' done</div>'+todoList(false)+'</div>';
   }
   const GLACIER='Mendenhall Glacier tour';
   function doImport(){
@@ -1449,14 +1459,12 @@ body{margin:0;background:#fff}
       '<button class="cta" data-qtpreview="1"'+(ready?'':' disabled')+'>Preview trip</button>';
   }
   function renderSetup(){
-    const tabs='<div class="mini-tabs" role="group" aria-label="Trip setup"><button data-setup="0" aria-pressed="'+bool(state.setup===0)+'">Quick trip</button><button data-setup="1" aria-pressed="'+bool(state.setup===1)+'">Add a booking</button></div>';
-    if(state.setup===1){ const h=renderImport(); const k=h.indexOf('<div class="app-panel">')+'<div class="app-panel">'.length; return h.slice(0,k)+tabs+h.slice(k); }
-    return panelCap('New trip')+'<div class="app-panel">'+tabs+renderQuick()+'</div>';
+    return panelCap('New trip')+'<div class="app-panel">'+renderQuick()+'</div>';
   }
   function renderImport(){
     if(state.importStep===0){
       const opts=[['airplane','flight','Flight',1],['bed','stay','Stay',2],['star','activity','Activity',0],['fork','food','Food and drink',3]];
-      return panelCap('Add a booking')+'<div class="app-panel"><div class="q">What is this?</div>'+
+      return panelCap('Import')+'<div class="app-panel"><div class="q">What is this?</div>'+
         '<div class="qev"><b>'+GLACIER+'</b><small>Tue, Jun 9 · 1 PM – 3:30 PM</small></div>'+
         '<div class="answers">'+opts.map(([ic,k,l,n])=>'<button data-answer="'+n+'"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span>'+l+'</button>').join('')+'<button class="leave" data-answer="9">Leave it out</button></div>'+
         '<button class="skipq" data-answer="8">Skip the questions</button></div>';
@@ -1471,18 +1479,18 @@ body{margin:0;background:#fff}
         '<button class="skipq" data-restart="1">Start over</button></div>';
     }
     if(state.importStep===2&&state.imported){
-      return panelCap('Add a booking')+'<div class="app-panel"><div class="done">'+sf('checked')+'<div><b>Added to Tue, Jun 9</b><small>Between whale watching and dinner on board.</small></div></div>'+
+      return panelCap('Import')+'<div class="app-panel"><div class="done">'+sf('checked')+'<div><b>Added to Tue, Jun 9</b><small>Between whale watching and dinner on board.</small></div></div>'+
         '<div class="grp">'+ev(state.imported)+'</div>'+
         '<button class="cta" data-viewtl="1">View in Timeline</button><button class="skipq" data-restart="1">Start over</button></div>';
     }
     if(!picked){
       const why=state.skipped?'No type was chosen for the glacier tour. Choose one to add it.':'You chose to leave the glacier tour out.';
-      return panelCap('Add a booking')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Nothing to add</div>'+
+      return panelCap('Import')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Nothing to add</div>'+
         '<button class="linkline" data-why="1" aria-expanded="'+bool(state.why)+'">1 not added · Find out why</button>'+
         (state.why?'<div class="whybox"><b>'+GLACIER+'</b><span>'+why+'</span></div>':'')+
         (state.skipped?'<button class="cta" data-restart="1">Choose a type</button>':'<button class="skipq" data-restart="1">Start over</button>')+'</div>';
     }
-    return panelCap('Add a booking')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Ready to add</div><div class="grp">'+ev([picked[0],GLACIER,'Tue, Jun 9 · Until 3:30 PM','sub','1 PM',''])+'</div>'+
+    return panelCap('Import')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Ready to add</div><div class="grp">'+ev([picked[0],GLACIER,'Tue, Jun 9 · Until 3:30 PM','sub','1 PM',''])+'</div>'+
       '<button class="cta" data-doimport="1">Add 1 event</button><button class="skipq" data-restart="1">Start over</button></div>';
   }
   function renderShare(){
@@ -1510,7 +1518,7 @@ body{margin:0;background:#fff}
       '<button class="tg" data-inc="notes" aria-pressed="'+bool(state.notes)+'"><span class="sub" style="display:contents">'+sf('note')+'</span><div class="tx"><b>Notes</b></div><span class="sw"></span></button></div></div>';
   }
   function renderFeature(){
-    const panels=[renderSetup,renderDay,renderToday,renderCruise,renderReminders,renderPack];
+    const panels=[renderSetup,renderDay,renderToday,renderCruise,renderReminders,renderPack,renderTodo,renderImport];
     const [ic,label,copy]=features[state.feature];
     const [g,fg,bg]=glyphs[state.feature];
     find('.hl-text').innerHTML='<h3><span class="fsq" style="color:'+fg+';background:'+bg+'">'+sf(g)+'</span><span>'+label.replace('to-dos','to\u2011dos')+'</span></h3><p>'+copy+'</p>';
@@ -1643,7 +1651,7 @@ body{margin:0;background:#fff}
   function render(){ renderPhone(); renderFeature(); renderDevice(); shipTime(); }
 
   find('.device-options').innerHTML=deviceText.map(([name],i)=>'<button data-device="'+i+'">'+name+'</button>').join('');
-  const shortTabs=['Trip setup','Timeline','Today','Cruises','Reminders','Packing and to-dos'];
+  const shortTabs=['Trip setup','Timeline','Today','Cruises','Reminders','Packing','To-dos','Imports'];
   find('.hl-tabs').innerHTML=shortTabs.map((label,i)=>'<button data-feature="'+i+'">'+label.replace('to-dos','to\u2011dos')+'</button>').join('');
 
   root.addEventListener('click',event=>{
@@ -1674,7 +1682,7 @@ body{margin:0;background:#fff}
     else if('cp' in d){ state.cp=d.cp==='back'?null:Number(d.cp); state.cpMode=null; if(state.cp!=null) done.add('d3'); renderDevice(); }
     else if('cpgo' in d){ state.cpMode=d.cpgo==='back'?null:d.cpgo; if(state.cpMode==='call') state.callAt=Date.now(); renderDevice(); }
     else {
-      if('check' in d){ state[d.check]=toggleNum(state[d.check],Number(d.num)); done.add('fpack'); }
+      if('check' in d){ state[d.check]=toggleNum(state[d.check],Number(d.num)); done.add(d.check==='tasks'?'ftodo':'fpack'); }
       if('alert' in d){ state.alerts=toggleNum(state.alerts,Number(d.alert)); done.add('freminders'); }
       if('pack' in d) state.packMode=Number(d.pack);
       if('sugg' in d){ const i=Number(d.sugg); if(!state.sugg.includes(i)){ state.sugg=[...state.sugg,i]; packing.push(suggestions[i][0]); } done.add('fpack'); }
