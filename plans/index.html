@@ -1164,7 +1164,7 @@ body{margin:0;background:#fff}
   const todos = [['Book whale watching',''],['Check passport dates',''],['Print luggage tags',''],['Download the excursion tickets','']];
   const packing = ['Passport','Rain jacket','Binoculars','Phone charger','Walking shoes'];
   const features = [
-    ['calendar-plus','Trip setup','Start with where and when, and Plans sketches the rest: travel there and back, your stay, Home base and a packing list. Or bring bookings in from Calendar or a file.'],
+    ['calendar-plus','Trip setup','Start with where and when, and Plans sketches the rest: travel there and back, your stay, Home base and a packing list. Then add bookings from Calendar or a file as they come in.'],
     ['route','One timeline','Every day in order, each time on its own clock, and each day’s forecast from Apple Weather as the trip gets close. Days fold away once they’re behind you.'],
     ['sun','Today at a glance','What’s next and when, tonight’s Home base, and the day’s weather.'],
     ['ship','Cruise days','Port days, sea days and scenic cruising, with the all-aboard time on the ship’s clock.'],
@@ -1449,14 +1449,14 @@ body{margin:0;background:#fff}
       '<button class="cta" data-qtpreview="1"'+(ready?'':' disabled')+'>Preview trip</button>';
   }
   function renderSetup(){
-    const tabs='<div class="mini-tabs" role="group" aria-label="Trip setup"><button data-setup="0" aria-pressed="'+bool(state.setup===0)+'">Quick trip</button><button data-setup="1" aria-pressed="'+bool(state.setup===1)+'">From Calendar</button></div>';
+    const tabs='<div class="mini-tabs" role="group" aria-label="Trip setup"><button data-setup="0" aria-pressed="'+bool(state.setup===0)+'">Quick trip</button><button data-setup="1" aria-pressed="'+bool(state.setup===1)+'">Add a booking</button></div>';
     if(state.setup===1){ const h=renderImport(); const k=h.indexOf('<div class="app-panel">')+'<div class="app-panel">'.length; return h.slice(0,k)+tabs+h.slice(k); }
     return panelCap('New trip')+'<div class="app-panel">'+tabs+renderQuick()+'</div>';
   }
   function renderImport(){
     if(state.importStep===0){
       const opts=[['airplane','flight','Flight',1],['bed','stay','Stay',2],['star','activity','Activity',0],['fork','food','Food and drink',3]];
-      return panelCap('From Calendar')+'<div class="app-panel"><div class="q">What is this?</div>'+
+      return panelCap('Add a booking')+'<div class="app-panel"><div class="q">What is this?</div>'+
         '<div class="qev"><b>'+GLACIER+'</b><small>Tue, Jun 9 · 1 PM – 3:30 PM</small></div>'+
         '<div class="answers">'+opts.map(([ic,k,l,n])=>'<button data-answer="'+n+'"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span>'+l+'</button>').join('')+'<button class="leave" data-answer="9">Leave it out</button></div>'+
         '<button class="skipq" data-answer="8">Skip the questions</button></div>';
@@ -1471,18 +1471,18 @@ body{margin:0;background:#fff}
         '<button class="skipq" data-restart="1">Start over</button></div>';
     }
     if(state.importStep===2&&state.imported){
-      return panelCap('From Calendar')+'<div class="app-panel"><div class="done">'+sf('checked')+'<div><b>Added to Tue, Jun 9</b><small>Between whale watching and dinner on board.</small></div></div>'+
+      return panelCap('Add a booking')+'<div class="app-panel"><div class="done">'+sf('checked')+'<div><b>Added to Tue, Jun 9</b><small>Between whale watching and dinner on board.</small></div></div>'+
         '<div class="grp">'+ev(state.imported)+'</div>'+
         '<button class="cta" data-viewtl="1">View in Timeline</button><button class="skipq" data-restart="1">Start over</button></div>';
     }
     if(!picked){
       const why=state.skipped?'No type was chosen for the glacier tour. Choose one to add it.':'You chose to leave the glacier tour out.';
-      return panelCap('From Calendar')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Nothing to add</div>'+
+      return panelCap('Add a booking')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Nothing to add</div>'+
         '<button class="linkline" data-why="1" aria-expanded="'+bool(state.why)+'">1 not added · Find out why</button>'+
         (state.why?'<div class="whybox"><b>'+GLACIER+'</b><span>'+why+'</span></div>':'')+
         (state.skipped?'<button class="cta" data-restart="1">Choose a type</button>':'<button class="skipq" data-restart="1">Start over</button>')+'</div>';
     }
-    return panelCap('From Calendar')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Ready to add</div><div class="grp">'+ev([picked[0],GLACIER,'Tue, Jun 9 · Until 3:30 PM','sub','1 PM',''])+'</div>'+
+    return panelCap('Add a booking')+'<div class="app-panel"><div class="q" style="margin-bottom:10px">Ready to add</div><div class="grp">'+ev([picked[0],GLACIER,'Tue, Jun 9 · Until 3:30 PM','sub','1 PM',''])+'</div>'+
       '<button class="cta" data-doimport="1">Add 1 event</button><button class="skipq" data-restart="1">Start over</button></div>';
   }
   function renderShare(){
