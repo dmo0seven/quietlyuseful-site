@@ -264,7 +264,7 @@ function loadMap(){
   b.setAttribute('aria-label',names[code]+(visited?', raced':', still to go'));
   if(list){b.textContent=names[code];const tag=document.createElement('span');tag.textContent=visited?'Raced':'To go';b.append(tag)}
   else {b.textContent=code;b.style.gridColumn=i%10+1;b.style.gridRow=Math.floor(i/10)+1}
-  b.onclick=()=>{state=code;last=null;updateState();if(list&&matchMedia('(max-width:800px)').matches)document.querySelector('.state-copy').scrollIntoView({block:'nearest'})};m.append(b)
+  b.onclick=()=>{state=code;last=null;updateState();if(matchMedia('(max-width:800px)').matches)document.querySelector('.state-copy').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};m.append(b)
  });
  el('view-list').textContent=list?'View as map':'View as list';
  updateState();
