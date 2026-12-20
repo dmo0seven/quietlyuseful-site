@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9f5">
+<title>Counts · Your counts, in context.</title>
+<meta name="description" content="Follow your blood counts alongside shots, other treatments, phlebotomies and symptoms. Prepare for your next PV or ET visit with Counts for iPhone.">
+<link rel="canonical" href="https://quietlyuseful.com/counts/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Counts · Your counts, in context.">
+<meta property="og:description" content="Follow your blood counts alongside your treatments. Bring a clearer picture to your next PV or ET visit.">
+<meta property="og:image" content="https://quietlyuseful.com/counts/assets/counts-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Counts on iPhone: a hematocrit chart with shots and phlebotomies marked.">
+<meta property="og:url" content="https://quietlyuseful.com/counts/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/counts/assets/apple-touch-icon.png">
+<link rel="icon" href="/counts/assets/icon.png">
+<style>@font-face{font-family:Studio;src:url(/counts/assets/studio.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+:root{--ink:#122d38;--grey:#415966;--paper:#f3f6f3;--navy:#123c38;--teal:#106f61;--accent:#168575;--line:#dce6e4;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Studio,sans-serif;color-scheme:light;scroll-padding-top:54px}
+*{box-sizing:border-box;min-width:0}body{margin:0;color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Studio,sans-serif;letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);font-weight:720;text-wrap:balance}
+h1{font-size:clamp(46px,6.2vw,88px);line-height:1.02;letter-spacing:-.022em}h2{font-size:clamp(38px,4.7vw,60px);line-height:1.04;letter-spacing:-.022em}
+h3{font-size:clamp(30px,3vw,40px);line-height:1.09;letter-spacing:-.03em}h1 span,h2 span{color:var(--accent)}
+p{text-wrap:pretty}a,button{color:inherit;text-decoration:none}button{padding:0;border:0;background:none;font:inherit;cursor:pointer;letter-spacing:inherit}
+svg{vertical-align:middle}svg.ic{width:1.2em;height:1.2em;flex:none}
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #3b92fc;outline-offset:4px}
+.skip{position:fixed;left:8px;top:-200px;z-index:98;background:white;padding:12px}.skip:focus{top:8px}
+.wrap{max-width:1120px;padding-inline:clamp(20px,5vw,72px);margin:auto}.narrow{max-width:824px}.center{text-align:center}
+.space{padding-block:clamp(70px,6.7vw,100px)}.cream{background:var(--paper)}.sub{color:var(--grey);font-size:clamp(18px,1.75vw,22px);font-weight:500;line-height:1.42;max-width:32em;margin:18px auto 0;text-wrap:balance}
+.pill{display:inline-flex;justify-content:center;gap:9px;align-items:center;padding:12px 23px;border-radius:50px;font-weight:650;background:var(--teal);color:white;box-shadow:0 4px 14px #11665a26;transition:transform .2s,background .2s}
+.pill:hover{transform:translateY(-2px);background:#0a6559}.more,.textLink{color:var(--teal);font-weight:620;display:inline-flex;align-items:center;gap:7px;min-height:44px}
+.more:hover,.textLink:hover,footer a:hover,footer button:hover{text-decoration:underline;text-underline-offset:3px}
+.more b,.textLink b{font-size:1.4em;font-weight:500;line-height:.7}
+nav{position:sticky;top:0;z-index:50;background:#fafbf7eb;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #10294319}
+.navbar{max-width:1120px;padding:0 max(5vw,16px);margin:auto;display:flex;align-items:center;gap:22px;height:54px}
+.brand{font:800 22px/1 var(--display);display:flex;align-items:center;gap:9px;letter-spacing:-.025em;margin-right:auto}.brand img{border-radius:24%;box-shadow:0 1px 3px #15294123}
+#links{display:flex;gap:24px;font-size:13px;font-weight:560;color:#2a3f55}#links a:hover{color:var(--teal)}
+.soon{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#354259;white-space:nowrap}.soon:before{content:"";background:var(--accent);height:7px;width:7px;border-radius:50%}#menu{display:none;width:40px;height:40px}
+.phone{background:linear-gradient(125deg,#a0a9ae,#272d31 12%,#687379 26%,#1d2428 58%,#7c8587 85%,#333b42);padding:.64em;position:relative;box-shadow:0 28px 48px -14px #00332959,0 4px 10px #0a342d38,inset 0 0 0 1px #0210147d,inset 0 0 0 2px #ffffff70;border-radius:3.55em;isolation:isolate}
+.phone:before{content:"";position:absolute;inset:.17em;border-radius:3.38em;background:#07080a;z-index:-1}
+.phone:after{content:"";position:absolute;top:1.2em;left:50%;transform:translateX(-50%);height:1.82em;width:6.75em;border-radius:2em;background:radial-gradient(circle at 86% 50%,#242e47 0%,#0b1120 3%,#000 7%);z-index:3}
+.choices,.switch{margin:34px auto 30px;display:inline-flex;max-width:100%;padding:4px;background:#eef3f0;border-radius:50px;gap:2px;flex-wrap:wrap;justify-content:center}
+.choices button,.switch button{padding:11px 19px;border-radius:60px;font-weight:610;font-size:15px;line-height:1.28;transition:background .2s}
+.choices button:hover,.switch button:hover{background:#1029430e}
+.choices [aria-pressed=true],.choices [aria-pressed=true]:hover{color:white;background:var(--navy)}
+.story h3{font-size:clamp(34px,3.2vw,46px);line-height:1.045}.story p{font-size:clamp(17px,1.45vw,20px);line-height:1.46;margin:20px 0 16px;max-width:24em;color:var(--grey)}
+.demo{color:var(--ink);background:#fff;border:1px solid #fff;border-radius:26px;padding:24px;box-shadow:0 12px 35px #0e514818,0 1px 6px #0e514810;font-size:15px;font-variant-numeric:tabular-nums}
+.demo h4{font-size:21px;margin:0;line-height:1.14;letter-spacing:-.03em}.demo .hint{font-size:13px;color:#4c6072;line-height:1.4;margin-top:6px}
+.switch{display:flex;border-radius:12px;margin:16px 0 14px;background:#e9eeee}.switch button{padding:8px 4px;flex:1;border-radius:9px;font-size:14px}.switch [aria-pressed=true],.switch [aria-pressed=true]:hover{background:white;box-shadow:0 1px 3px #17344925;color:var(--teal)}
+.doses,.measure{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:13px}.doses{background:#ddefeb;color:#13443d;border-radius:13px;padding:11px 0}.doses strong,.measure strong{display:block;font-size:19px;line-height:1.3}.doses div+div,.measure strong+strong{border-left:1px solid #cddcda}
+.measure{padding:9px 0 10px;border-bottom:1px solid #dce3e6}.measure span{grid-column:1/-1;font-size:13px;margin-bottom:3px;color:#375063;font-weight:550}.measure strong{font-size:16px}.demo .meta{font-size:12px;color:#486371;margin:12px 0 0;line-height:1.45}
+.graphic{width:100%;display:block;margin:12px 0 8px}.graphline{color:var(--teal);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.graphline b{font-size:30px}.graphline span{font-size:14px;margin-left:auto}
+.point{cursor:pointer}.point:hover circle,.point:focus-visible circle{stroke:#128878;stroke-width:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.chips button{border-radius:11px;border:1px solid #b5c2c7;flex:auto;font-size:13px;font-weight:630;min-height:40px;padding:4px}
+.chips button[aria-pressed=true]{border-color:transparent;color:#105da8;background:#dceeff}.chips button:nth-child(2)[aria-pressed=true]{color:#703081;background:#f2e2ff}.chips button:nth-child(3)[aria-pressed=true]{background:#faedd4;color:#784304}
+.facts{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #d9e2e5;padding:15px 0;font-size:15px}.facts b{text-align:right}.facts small{display:block;color:var(--grey);font-size:13px}.quote{background:#ddefeb;border-radius:14px;padding:15px;color:#174736;margin:18px 0 6px;font-size:17px;font-weight:580}.quote small{display:block;font-weight:500;font-size:13px;margin-top:8px}
+#faq h2{margin-bottom:34px}details{border-top:1px solid #dce6e4}details:last-child{border-bottom:1px solid #dce6e4}
+summary{display:flex;justify-content:space-between;align-items:center;gap:15px;list-style:none;cursor:pointer;font-size:clamp(17px,1.65vw,21px);font-weight:650;padding:23px 0;line-height:1.35}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:28px;font-weight:400;color:var(--grey);line-height:1}details[open] summary:after{content:"−"}
+details p{color:#364e62;margin:-5px 0 22px;line-height:1.65}details button.more{margin:-14px 0 18px}.support .pill{margin-top:27px}
+footer{font-size:13px;color:#c2d6d3;padding:36px 0 30px}footer p{line-height:1.6}.footline,.footline div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:19px}.footline{margin-top:22px;border-top:1px solid #ffffff24;padding-top:22px}
+
+
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;border:0;border-radius:22px;width:min(860px,96vw);max-width:none;max-height:94vh;max-height:94dvh;color:var(--ink);background:white;overflow:hidden;box-shadow:0 28px 80px #070e2244}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#071328b3;backdrop-filter:blur(6px)}
+.readtop,.readfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 18px;flex:none}.readtop{border-bottom:1px solid #e3ebeb}.readfoot{border-top:1px solid #e3ebeb}
+.readtop button,.readfoot button{display:grid;place-items:center;border-radius:50%;background:var(--paper);height:43px;width:43px;flex:none;font-weight:650}.readfoot button:disabled{opacity:.36;cursor:default}.readfoot span{font-size:14px;flex:1;text-align:center;font-weight:600}.readfoot button[aria-pressed=true]{color:white;background:var(--teal)}
+#paperarea{overflow:auto;background:#e8ebea;overscroll-behavior:contain;height:calc(94vh - 126px);height:calc(94dvh - 126px);padding:8px}
+#paper img{display:block;width:min(100%,calc((94dvh - 143px)*.7727));height:auto;margin:auto;box-shadow:0 1px 8px #0b14301a;cursor:zoom-in}
+#paper.big img{width:975px;max-width:none;cursor:zoom-out}
+.reporttext{padding:22px;background:white;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+#policybox article{padding:25px clamp(20px,5vw,50px);overflow:auto;overscroll-behavior:contain;font-size:16px;line-height:1.65}article h2{font-size:24px;margin:30px 0 10px}article p{margin:0 0 14px}
+@media(max-width:800px){
+.navbar{padding:0 18px;gap:14px}#menu{display:grid;place-items:center;margin-right:-8px}#links{display:none;position:absolute;left:0;right:0;top:54px;background:#fbf8f2;padding:10px 20px 22px;box-shadow:0 18px 20px #11223716}#links.shown{display:grid;gap:0}#links a{font-size:17px;padding:12px;border-bottom:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.demo.swap,.feature.swap{animation:enter .3s ease-out}@keyframes enter{from{opacity:.55;transform:translateY(6px)}}}
+
+
+@media(max-width:650px){
+#reader{height:min(94dvh,calc(121vw + 120px))}#reader.wide{height:94dvh}
+#paperarea{flex:auto}#paper{margin-top:auto;margin-bottom:auto}#paper.big{margin:0}
+}
+
+.hero{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 55% 90% at 77% 64%,#c8ede2 0%,#e0f4ed 44%,transparent 89%),linear-gradient(119deg,#fbfaf5 10%,#f3f8f4 76%,#eef8f3)}
+.hero-layout{display:grid;grid-template-columns:54% 46%;align-items:center;padding-block:clamp(44px,4.5vw,78px)}
+.intro{z-index:2}
+h1{font-size:clamp(58px,6.15vw,86px);line-height:1.02;letter-spacing:-.037em}
+.lead{font-size:clamp(19px,1.68vw,23px);line-height:1.43;color:#304c57;max-width:19em;margin:22px 0 0;font-weight:500;letter-spacing:-.018em}
+.cta{display:flex;gap:22px;align-items:center;margin:30px 0 0}
+.device{position:relative;isolation:isolate;display:grid;place-items:center;transform:translateX(5%)}
+.phone{width:23em;font-size:clamp(10.5px,.91vw,13px)}
+.phone img{display:block;object-fit:cover;width:100%;height:auto;aspect-ratio:409/889;border-radius:2.95em}
+.trace{width:clamp(840px,78vw,1190px);position:absolute;left:50%;top:50%;z-index:-1;transform:translate(-50%,-50%);pointer-events:none;mask-image:linear-gradient(90deg,transparent 7%,black 32%,black 94%,transparent)}
+.stage{display:grid;grid-template-columns:1fr 1.08fr;text-align:left;align-items:center;padding:44px 6%;gap:7%;border-radius:32px;min-height:533px;background:radial-gradient(ellipse at 90% 30%,#d3ece4,transparent 71%),#eff6f2}
+.topic,.brow{color:var(--teal);display:flex;align-items:center;gap:8px;font-weight:650;margin:0 0 16px;font-size:17px}
+.textLink{font-size:16px}.story p{font-size:18px}.story h3{letter-spacing:-.035em}.demo{min-height:405px;display:flex;flex-direction:column;justify-content:center}
+.switch{width:100%}.graphic{width:100%}
+.consult{overflow:hidden;background:linear-gradient(116deg,#faf8f2,#f3f5ee 75%,#edf3ef)}
+.packet-grid{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding-block:clamp(76px,7.8vw,110px)}
+.packetcopy p{font-size:clamp(18px,1.5vw,21px);color:var(--grey);line-height:1.45;margin:22px 0 27px;max-width:22em}
+.packetcopy .pill b{font-weight:500;font-size:1.3em;line-height:.9}
+.papers{display:block;position:relative;aspect-ratio:1.12;isolation:isolate;width:100%}
+.papers img{position:absolute;width:71%;top:0;box-shadow:0 17px 34px -6px #0d322b2b,0 3px 7px #122d3812;border-radius:4px;transition:transform .3s}
+.frontpage{left:4%;transform:rotate(-6deg) translateY(-1%)}.backpage{right:3%;transform:rotate(8deg) translateY(1%)}
+@media(hover:hover){.papers:hover .frontpage{transform:rotate(-8deg) translate(-3%,-4%)}.papers:hover .backpage{transform:rotate(11deg) translateX(4%)}}
+.privacy{color:#f1faf7;background:#0e181b}.privacy .wrap{display:flex;gap:28px;align-items:flex-start;max-width:980px;padding-block:clamp(56px,6vw,96px)}
+.privacy h2{font-size:clamp(38px,4.3vw,56px)}.privacy h2 span{color:#48c5ae}.privacy p{font-weight:470;font-size:clamp(18px,1.75vw,21px);color:#e1edea;margin-top:18px;max-width:32em}
+.privacy .fine{font-size:15px;color:#adbfbe;margin-top:13px}.privacy .more{color:#5dd7bf;margin-top:12px}
+.lockicon{flex:none;display:grid;place-items:center;font-size:29px;color:#57d4bc;background:#16332f;border:1px solid #30554c;border-radius:20px;width:66px;height:66px}
+.faq-grid{display:grid;grid-template-columns:.85fr 1.25fr;gap:8%}.faq-left p{margin:25px 0 4px;color:var(--grey)}.faq-left a{color:var(--teal);font-weight:620}.faq-left a:hover{text-decoration:underline}
+#faq h2{max-width:7.9em;margin-bottom:0}summary{font-size:clamp(17px,1.4vw,19px);padding-block:20px}
+footer{background:#10272a}
+@media(max-width:1020px){
+ .stage{gap:4%;padding:34px 4%}.demo{padding:18px}.choices button{padding-inline:15px}
+ .lead{max-width:18.3em}.cta{gap:15px;font-size:15px}.cta .pill{font-size:15px;padding-inline:18px}
+}
+@media(max-width:800px){
+ .stage{grid-template-columns:1fr;min-height:auto;gap:18px;padding:30px 6%}.story,.demo{width:100%;max-width:486px;margin:auto}.demo{min-height:0}.story p{max-width:none;font-size:17px;margin:13px 0 6px}.topic{margin-bottom:10px}.story h3{font-size:35px}
+ .choices{border-radius:23px;justify-content:center;max-width:100%}.choices button{font-size:14px;padding:11px 12px}
+ h1{font-size:clamp(50px,7.4vw,60px)}.lead{font-size:18px}
+ .phone{font-size:9.55px}.trace{width:695px}.cta{gap:12px}.cta .pill{padding-inline:14px}
+ .device{transform:translateX(2%)}.faq-grid{grid-template-columns:1fr 1.55fr;gap:6%}.faq-left a{font-size:15px}
+}
+@media(max-width:680px){
+ .hero-layout{grid-template-columns:1fr;text-align:center;gap:32px;padding-top:43px;padding-bottom:38px}
+ .hero{background:radial-gradient(ellipse 87% 52% at 50% 75%,#c5ecdf,transparent),linear-gradient(#fcfaf5,#edf7f3)}
+ .intro .lead{font-size:17px;max-width:21em;text-wrap:balance;margin:15px auto 0}.cta{justify-content:center;margin-top:20px;gap:16px}.cta .pill{font-size:15px;padding-inline:16px}
+ h1{font-size:clamp(48px,13vw,64px)}.device{transform:none}.trace{width:clamp(570px,162vw,830px)}
+ .phone{font-size:clamp(8.6px,2.34vw,10.6px);box-shadow:0 20px 27px -12px #00332952,0 3px 8px #0a342d30,inset 0 0 0 1px #06141e88}
+ .space{padding-block:59px}h2{font-size:clamp(34px,9.3vw,43px)}.sub{font-size:17px;margin-top:15px}
+ #tour .wrap{padding:0 14px}#tour .sub{padding-inline:7px}.choices{background:transparent;gap:5px;padding:0;margin:22px 0}
+ .choices button{background:#edf3ef;font-size:13px;min-height:41px;padding:10px 13px}
+ .stage{padding:26px 12px 12px;border-radius:24px;gap:14px}.story{padding:0 9px}.topic{font-size:14px}.story h3{font-size:31px}.demo{border-radius:18px;padding:16px}.demo h4{font-size:19px}
+ .packet-grid{grid-template-columns:1fr;gap:38px;padding-block:55px}.packetcopy p{margin:15px auto 21px;font-size:17px}.packetcopy{text-align:center}.brow{justify-content:center;font-size:16px}
+ .papers{width:min(89%,365px);margin:auto}.privacy .wrap{display:block;padding-block:50px}.lockicon{width:52px;height:52px;border-radius:16px;font-size:23px;margin-bottom:18px}.privacy h2{font-size:34px}
+ .faq-grid{display:flex;flex-direction:column;gap:0}.faq-left{display:contents}.faq-left p{margin-top:28px}.faq-left p,.faq-left a{order:3}#faq h2{max-width:none;margin:0 0 22px}.faq-left a{font-size:17px}
+ summary{padding:17px 0}details p{font-size:16px}.footline{gap:12px;flex-direction:column}.readtop,.readfoot{padding:7px;gap:5px}.readtop{padding-left:15px}.readfoot span{font-size:13px}#paperarea{display:flex;align-items:flex-start;padding:6px}#paper{flex:none;width:100%}#paper img{width:100%}
+}
+@media(max-width:365px){
+ .cta,.cta .pill{font-size:14px}.cta{gap:10px}.cta .pill{padding-inline:13px}
+ .choices button{font-size:12px;padding-inline:9px}.stage{padding-inline:9px}.demo{padding:14px}.chips button{font-size:12px}.navbar{gap:9px}.readfoot button{width:36px;height:36px}.readfoot span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+@media(min-width:681px){.trace{mask-image:linear-gradient(90deg,transparent 22%,black 33%,black 94%,transparent)}}
+@media(min-width:681px) and (max-width:940px){.trace{mask-image:linear-gradient(90deg,transparent 27%,black 35%,black 94%,transparent)}}
+
+#policybox article a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+</style>
+</head><body>
+<a href="#main" class="skip">Skip to content</a>
+<nav aria-label="Counts"><div class="navbar">
+<a class="brand" href="#main"><img src="/counts/assets/icon.png" width="29" height="29" alt="">Counts</a>
+<div id="links"><a href="#tour">The app</a><a href="#packet">Doctor packet</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
+<span class="soon">Coming soon</span><button type="button" aria-label="Menu" aria-expanded="false" aria-controls="links" id="menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></nav>
+<main id="main">
+<header class="hero">
+<div class="wrap hero-layout">
+<div class="intro">
+<h1>Your counts,<br><span>in context.</span></h1>
+<p class="lead">See how your blood counts change across treatments. Bring a clearer picture to your next MPN visit.</p>
+<div class="cta"><a class="pill" href="#tour">Explore Counts</a><button class="more" data-doc="0">See a sample packet <b>›</b></button></div>
+</div>
+<div class="device">
+<svg viewBox="0 0 1020 700" class="trace" aria-hidden="true">
+<defs>
+<linearGradient id="ocean" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#38af97" stop-opacity="0"/><stop offset=".32" stop-color="#36a88d" stop-opacity=".5"/><stop offset="1" stop-color="#1b9e85" stop-opacity=".3"/></linearGradient>
+<linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop offset=".24" stop-color="#61c9ab" stop-opacity=".19"/><stop offset=".86" stop-color="#5ec4a2" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M20 478 L195 371 307 425 465 305 602 422 725 280 849 342 1034 199 V700H20Z" fill="url(#shade)"/>
+<path d="M20 478 L195 371 307 425 465 305 602 422 725 280 849 342 1034 199" fill="none" stroke="url(#ocean)" stroke-width="3"/>
+<g stroke="#17896d" stroke-opacity=".2" stroke-dasharray="4 7" stroke-width="1.5"><path d="M195 371V552 M307 425V552 M725 280V552 M849 342V552"/></g>
+<g stroke="#f3faf5" stroke-width="4" fill="#5faf9c"><circle cx="195" cy="371" r="8"/><circle cx="307" cy="425" r="9"/><circle cx="725" cy="280" r="9"/><circle cx="849" cy="342" r="9"/></g>
+</svg>
+<div class="phone"><img src="/counts/assets/trends.webp" width="818" height="1778" fetchpriority="high" alt="Trends shows six months of hematocrit results alongside shots, phlebotomies and a health event."></div>
+</div>
+</div></header>
+
+<section id="tour" class="space center"><div class="wrap">
+<h2>What changed between visits<span>?</span></h2>
+<p class="sub">Import labs from Apple Health or enter them by hand. Add treatment dates to see your results on each dose.</p>
+<div class="choices" id="tourbar" role="group" aria-label="Explore Counts features"><button aria-pressed="true">Compare doses</button><button aria-pressed="false">Trends</button><button aria-pressed="false">Phlebotomies</button><button aria-pressed="false">Symptoms</button><button aria-pressed="false">Visit plan</button></div>
+<div class="stage">
+<div class="story"><div class="topic" id="topic"></div><h3 id="question"></h3><p id="answer"></p><button class="textLink" id="related"></button></div>
+<div class="demo" id="demo"></div></div>
+</div></section>
+<section id="packet" class="consult"><div class="wrap packet-grid">
+<div class="packetcopy"><div class="brow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h4"/></svg> Doctor packet</div>
+<h2>Pick up where you left off<span>.</span></h2>
+<p>What did you agree to watch last time? Bring your plan, recent results and questions to your next visit in one PDF.</p>
+<button class="pill" data-doc="0">View a sample packet <b aria-hidden="true">›</b></button></div>
+<button class="papers" data-doc="0" aria-label="Open the five-page sample doctor packet">
+<img class="backpage" src="/counts/assets/report3.webp" alt="">
+<img class="frontpage" src="/counts/assets/report1.webp" alt=""></button>
+</div></section>
+
+<section class="privacy" id="privacy"><div class="wrap">
+<div class="lockicon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2zM7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg></div>
+<div><h2>Private by design<span>.</span></h2>
+<p>Counts keeps your health record on your iPhone. No account, ads or tracking. You decide what to share with your care team.</p>
+<p class="fine">Device backups may include your data. Files you export can leave your phone.</p>
+<button class="more" id="policy">Read the privacy policy <b>›</b></button></div>
+</div></section>
+<section class="space" id="faq"><div class="wrap faq-grid">
+<div class="faq-left"><h2>Before you start<span>.</span></h2><p>Still have questions?</p><a href="mailto:support@quietlyuseful.com">support@quietlyuseful.com</a></div><div class="questions">
+<details><summary>Who is Counts for?</summary><p>Counts is for people living with polycythemia vera (PV) or essential thrombocythemia (ET). Both are types of myeloproliferative neoplasm (MPN). You can follow your results even if you aren’t on treatment.</p></details>
+<details><summary>How do I get my lab results into Counts?</summary><p>Connect a participating hospital in Apple Health, then give Counts permission to read your lab results. The app guides you through each step. You can also type in results from a report, even if you’ve never used Apple Health.</p><p>Counts can use the sex listed in Health to suggest ranges. You choose which ranges to use. Reviewing medication doses is separate and optional. Counts never writes to Apple Health.</p></details>
+<details><summary>Can I track pills as well as injections?</summary><p>Yes. You can record medicines, doses and start and end dates. For injections, you can also log the shots you actually took, separately from your treatment schedule.</p></details>
+<details><summary>Can Counts tell me which treatment works best?</summary><p>Counts shows what was recorded during each treatment period, including low counts and how many tests were available. A pattern alone can’t tell you what caused it. Discuss any treatment decisions with your care team.</p></details>
+<details><summary>What can I see on my Lock Screen?</summary><p>The optional widget shows a date and countdown without saying what the item is. On your Home Screen, you can see your next dose, lab test and visit together.</p></details>
+<details><summary>What happens if I change phones?</summary><p>Save a Counts backup somewhere you can reach from the new phone. Choose Restore a backup during setup to review the file and bring your record across. Keep the file private. Quietly Useful doesn’t have a copy to send you.</p></details>
+</div></div></section></main>
+<footer><div class="wrap"><p>Coming soon for iPhone. All examples are fictional. Counts helps you organize your record and does not provide medical advice.</p><div class="footline"><span>© 2026 Quietly Useful LLC</span><div><button id="policy2">Privacy</button><a href="https://quietlyuseful.com/">Quietly Useful</a></div></div></div></footer>
+<dialog id="reader" aria-labelledby="readTitle"><div class="readtop"><strong id="readTitle">Sample doctor packet</strong><button class="close" aria-label="Close packet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="paperarea" tabindex="0" aria-label="Sample page"><div id="paper"></div></div><div class="readfoot"><button id="prev" aria-label="Previous page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="folio" aria-live="polite"></span><button id="next" aria-label="Next page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="zoom" aria-label="Enlarge page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6M10 7v6M7 10h6"/></svg></button><button id="readtext" aria-label="Read page as text">Aa</button></div></dialog>
+<dialog id="policybox" aria-labelledby="policytitle"><div class="readtop"><strong id="policytitle">Counts Privacy Policy</strong><button class="close" aria-label="Close policy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><article tabindex="0"><p><strong>Quietly Useful LLC</strong> · Effective: December 1, 2026 · Contact: support@quietlyuseful.com</p>
+<p>Counts is an app for people with a myeloproliferative neoplasm to keep their blood counts, treatments and visits in one place. This policy explains what Counts does with your information.</p>
+<p>The short version: Counts keeps your health records on your device and does not upload them to Quietly Useful LLC. You control whether to export or share them. Your device&#x27;s backup settings may also include Counts&#x27; data. If you contact support, we receive the message and anything you choose to include.</p>
+<h2>What Counts stores</h2>
+<p>Counts keeps the records you enter or import in the app&#x27;s own storage on your device. These include lab results and their reference ranges, injections and regimens, phlebotomies, symptoms, visits, appointments, the people on your care team, notes, and your settings.</p>
+<p>Counts has no server for storing your record. Quietly Useful LLC does not receive or have remote access to it through the app.</p>
+<p>Your record is protected by your device passcode. So that Counts can open and, if needed, recover it, the record itself can be read once you have unlocked your phone after it starts.</p>
+<h2>Apple Health</h2>
+<p>With your permission, Counts reads lab results that your hospital or clinic shares to Apple Health as health records.</p>
+<p>In the same permission request, Counts asks to read the sex Apple Health lists. It uses that answer only to suggest which built-in ranges to compare results with. Counts does not save Health&#x27;s answer. You choose which ranges to use, and that choice is kept with your record and in its backups.</p>
+<p>Only if you use the separate medication preview, Counts also asks to read the medications you allow it to read and their doses. Health shares medications individually: Counts can read only the medications you have added in the Health app&#x27;s Medications and allowed for Counts. If Health has none, there is nothing to share. Previewing doses does not add them to your record; you choose which doses to import.</p>
+<p>Counts never writes to Apple Health. You can withdraw access at any time in the Health app or in Settings. Counts keeps working with the information you have already imported. Withdrawing access does not delete those imported copies.</p>
+<p>Counts uses information from Apple Health to organize your record, show comparisons, and prepare reports for you. It does not sell this information or use it for advertising or marketing. Counts does not automatically send it to us or to other recipients. You can choose to include it in a file you export or share.</p>
+<h2>Backups Counts makes on your phone</h2>
+<p>Counts makes three kinds of backup automatically so your record can be rebuilt if something goes wrong. Each contains a copy of your whole record.</p>
+<p>These backups are kept in the app&#x27;s protected storage on your phone. They, and the files Counts makes for you to export, can be read only while your phone is unlocked. Counts does not upload them. They may be included in a device backup, as explained below.</p>
+<ul><li><strong>Before a database update.</strong> When a new version of Counts needs to change how your record is stored, it makes a backup first. One is kept; the next database update&#x27;s backup replaces it. Not every app update makes one—only an update that changes how your record is stored.</li><li><strong>Weekly.</strong> When you open Counts in a week that does not yet have a weekly backup, it makes one if there is a record to back up. This happens when you open the app, not in the background. The newest three are kept and older ones are deleted.</li><li><strong>Before a restore.</strong> When you restore a backup over your record, Counts first saves a copy of the record it is about to replace. If that copy cannot be saved, nothing is replaced. After a successful restore, the newest before-restore backup is kept and older copies are deleted.</li></ul>
+<p>During an update or restore, Counts may also keep a separate copy of the previous record. Normally, that copy is deleted at the next successful opening once another backup covers it. During recovery, Counts may retain it longer when it could be the only available copy of that information.</p>
+<p>Reset all data removes these local backups and recovery copies.</p>
+<h2>Files you export or share</h2>
+<p>Counts contains no advertising, tracking or analytics software. It does not automatically upload your health records.</p>
+<p>You can choose to make a backup, a report for your care team, or a spreadsheet export, then share it or save it to a location you select. You can also choose to send an email to support, as explained below.</p>
+<p>Generated files are first placed in a separate exports folder in the app&#x27;s temporary storage, protected by your device passcode. Making a new manual backup replaces the previous manual backup in that folder. It does not replace copies you have already saved elsewhere.</p>
+<p>Files in the exports folder are removed the next time Counts opens after they are more than seven days old, when you use Reset all data, or sooner if your phone clears temporary storage.</p>
+<p><strong>An exported backup contains your full record and does not have a separate backup password.</strong> Anyone who can open that file can read the information it contains. Once you share or save a file outside Counts, its protection depends on the app, service or location you choose.</p>
+<p>Counts cannot manage or delete copies you save elsewhere, such as in Files, an email, cloud storage or another device.</p>
+<h2>Contacting support</h2>
+<p>Settings › Contact support opens an email draft addressed to support@quietlyuseful.com, only when you tap it.</p>
+<p>Counts fills in the address, a subject, and a few details that help identify the version of the app you have: the app&#x27;s version, build number and code version, your iOS version, and your device model.</p>
+<p>Counts does not automatically add health data or anything from your record to the draft—no results, treatments, doses, visits, names or notes. You can read, change or delete the draft before sending it. Nothing is sent unless you send it. If your phone cannot send email through the composer, Counts shows the address for you to copy.</p>
+<p><strong>Please don&#x27;t include health information in a support message</strong> — no results, doses, diagnoses or screenshots that show them. Describe what happened and which screen you were on instead. If you do include health information, we use it only to answer you and delete it with the rest of the message, as described below.</p>
+<p>If you send a message, we receive your email address, any sender name included with it, the message, and any attachments you choose to include. We use this information to respond to your request and investigate problems you report. We do not sell support correspondence or use it for advertising.</p>
+<p>Our support email is stored in Gmail (Google Workspace), provided by Google. Within Quietly Useful LLC, only the owner currently has access to the support mailbox. We retain support messages and attachments for up to three months after the request is resolved, then delete them from our mailbox and remove any attachment copies we have saved separately, unless a longer period is required by law.</p>
+<p>You can ask for a copy of your support correspondence, or for its deletion, by emailing support@quietlyuseful.com. We will explain if any information must be retained and why. Resetting or deleting Counts does not delete messages already sent to us or copies in your own email account.</p>
+<h2>The widgets</h2>
+<p>Counts&#x27; widgets show when your next dose, blood test and visit are scheduled.</p>
+<p>To display them, Counts writes a small file into shared storage for the app and its own widgets on your phone. For each item, it records which kind of item it is, its scheduled day if there is one, and whether that day had passed when the file was written. It also records when the widget information was last updated.</p>
+<p>For the next dose, the file includes an icon category: injection, pill or generic. This is the icon you chose, or the one Counts selects from the medicine&#x27;s name.</p>
+<p>The file contains no medicine name, dose amount, lab result, doctor name or note. Counts does not upload it. The Lock Screen widget never shows which kind of medicine it is.</p>
+<h2>Device backups</h2>
+<p>Depending on your settings, Counts&#x27; local records and the backups it makes may be included in an iCloud or computer backup of your device.</p>
+<p>These backups are managed through Apple&#x27;s backup features and your settings. Quietly Useful LLC cannot access, manage or delete them.</p>
+<p>You can manage which apps are included in iCloud Backup and remove existing backups through Apple&#x27;s settings. See <a href="https://support.apple.com/en-us/108922" target="_blank" rel="noopener noreferrer">Apple&#x27;s guidance on managing iCloud storage and backups</a>.</p>
+<p>Resetting or deleting Counts does not itself erase copies already stored in an iCloud or computer backup.</p>
+<h2>Locking the app</h2>
+<p>You can require Face ID, Touch ID or your device passcode to open Counts. This uses Apple&#x27;s on-device authentication. Counts never sees your biometric information.</p>
+<p>Whether or not the app lock is enabled, Counts covers its screen in the app switcher and whenever it is not the active app, so the app-switcher preview does not show your record.</p>
+<h2>Deleting your data</h2>
+<p>Use Reset all data in Settings to delete Counts&#x27; local records, the backups and recovery copies it made, and its generated export files. If the reset cannot finish, Counts tells you.</p>
+<p>Deleting the app removes its local app storage.</p>
+<p>Neither action deletes:</p>
+<ul><li>The original records in Apple Health or your hospital&#x27;s systems.</li><li>Files you have already shared or saved outside Counts.</li><li>Copies in existing iCloud or computer backups.</li><li>Emails already sent to support or retained in your own email account.</li></ul>
+<p>Because Quietly Useful LLC does not receive your record through Counts, we cannot retrieve or delete the record stored on your device. Support correspondence is handled separately, as described above.</p>
+<h2>Children</h2>
+<p>Counts is not directed at children under 13 and does not knowingly collect information from them.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published at the same address with a new effective date.</p>
+<h2>Contact</h2>
+<p>Questions about privacy or requests concerning support correspondence: support@quietlyuseful.com.</p></article></dialog>
+<script>const $=s=>document.querySelector(s), el=id=>document.getElementById(id), icon={"menu": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18M3 12h18M3 18h18\"/></svg>", "x": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5l14 14M19 5L5 19\"/></svg>", "clock": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 1 0 .01 0M12 6v6l4 2\"/></svg>", "camera": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h4l1-2h8l1 2h4a1 1 0 0 1 1 1v12H2V7zM12 9a4 4 0 1 0 .01 0\"/></svg>", "flash": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h12v4l-3 4v10H9V11L6 7zM6 7h12m-6 6v2\"/></svg>", "signal": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 20v-3h2v3zM9 20v-8h2v8zM15 20V8h2v12zM21 20V4h2v16z\"/></svg>", "wifi": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 8q10-9 20 0M5 12q7-6 14 0M9 16q3-3 6 0M12 20v-1\"/></svg>", "battery": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M1 7h19v10H1zM23 10v4M4 10h13v4H4z\"/></svg>", "file": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h4\"/></svg>", "lock": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2zM7 10V7a5 5 0 0 1 10 0v3M12 15v2\"/></svg>", "check": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12l5 5L20 6\"/></svg>", "prev": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg>", "next": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg>", "zoom": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3a7 7 0 1 0 .01 0M15 15l6 6M10 7v6M7 10h6\"/></svg>", "activity": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7h16l-4-4M21 17H5l4 4\"/></svg>", "chart": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v18h18M7 15l4-5 4 3 6-8\"/></svg>", "drop": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2Q4 12 5 16a7.2 7.2 0 0 0 14 0Q20 12 12 2z\"/></svg>", "wave": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 12h4l3-9 5 18 3-9h5\"/></svg>", "calendar": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V6q0-1 1-1zM7 3v4m10-4v4M3 10h18\"/></svg>", "needle": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 22l6-6m-3-2 5 5L20 9l-5-5zM17 2l5 5m-4 0 2-2M11 8l2 2m-5 1 2 2\"/></svg>", "vial": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3h10M9 3v15a3 3 0 0 0 6 0V3M9 12h6\"/></svg>"},docs=[{"src": "/counts/assets/report1.webp", "text": "Counts\nPOLYCYTHEMIA VERA　 /　 01 OF 05\nVisit summary\nAppointment on Jan 8, 2027　 ·　 Last visit on Sep 20, 2026\nPLAN RECORDED BY THE PATIENT ON SEP 20, 2026\n“We’ll review my hematocrit and how often I need phlebotomies.”\nAlso watching itching after hot showers　 ·　 Review at the Jan 8, 2027 visit\nRopeginterferon 100 mcg every 2 weeks since Apr 3, 2026. No dose change recorded since.\nQuestions for this visit\n01\nHematocrit went from 45.7 to 44.1%. Does that change the plan?\n02\nOne phlebotomy since Sep 2026. Is that the pace you expect?\nFollow-up since Sep 20, 2026\nHematocrit\n45.7% on Aug 21 before the visit. Then 43.9% on Sep 30, 46.2% on Nov 7 and 44.1% on Dec 5. Recorded goal below 45%. Recheck requested by Oct 20.\nFerritin\nNo result recorded in Counts since Sep 20. Recheck requested by Nov 19. Patient note “Fasting, morning draw”.\nOther counts\nAug 21 to Dec 5 ∙ Platelets 495 → 420 K/µL and WBC 8.5 → 8.2 K/µL.\nPhlebotomy\nOct 28, 80 days after Aug 9. See the full history on page 4.\nInjections\nSix at 100 mcg each ∙ Sep 26, Oct 10 and 24, Nov 7 and 21, Dec 5.\nSymptoms\nEight check-ins since the visit. Itching was 1/10 on Nov 29. See page 5 for the six-month history, including the August peak.\nSelected period　Sep 21, 2026 – Dec 19, 2026\n3\nComplete CBCs\n1 of 3\nHCT ≥ 45% (Counts)\n1\nPhlebotomy recorded\n8\nSymptom check-ins\nLatest CBC · Dec 5, 2026　 HCT 44.1%　 Platelets 420 K/µL　 WBC 8.2 K/µL\nNo other events recorded. See page 2 for doses and page 3 for lab results.\nPatient record compiled in Counts for discussion. Lab source unavailable in this record.\nFICTIONAL SAMPLE · NOT A PATIENT RECORD\nPrepared Dec 19, 2026　 · 　1 / 5"}, {"src": "/counts/assets/report2.webp", "text": "Counts\nPOLYCYTHEMIA VERA　 /　 02 OF 05\nRopeginterferon by dose\nFull record　 ·　 Apr 8, 2025 – Dec 19, 2026　 ·　 All three schedules were every 2 weeks.\nDose per injection\nRecorded period\n\t50 mcg\nApr 8, 2025 to\nOct 5, 2025\n\t75 mcg\nOct 5, 2025 to\nApr 3, 2026\n\t100 mcg\nCurrent since\nApr 3, 2026\n\nDays on this schedule\t180\t180\t260\nWeekly equivalent (mcg)\t25\t37.5\t50\nComplete CBCs\t6\t6\t7\nMedian results\nHematocrit (%)\t47.6\t46.0\t45.7\nWhite cells (K/µL)\t11.0\t10.3\t8.7\nPlatelets (K/µL)\t605\t544\t495\nCBCs meeting each condition · Counts comparison limits\nHCT ≥ 45%\t6 of 6\t6 of 6\t4 of 7\nWBC ≥ 10 K/µL\t6 of 6\t5 of 6\t1 of 7\nPlatelets > 400 K/µL\t6 of 6\t6 of 6\t7 of 7\nMet all three upper limits¹\t0 of 6\t0 of 6\t0 of 7\nLow WBC or platelets²\t0 of 6\t0 of 6\t0 of 7\nPhlebotomies\nProcedures recorded\t4\t3\t3\nMedian days between\t40\t60\t83\nAnnualized rate\t8.1 / year\t6.1 / year\t4.2 / year\n¹ HCT < 45%, WBC < 10 K/µL and platelets ≤ 400 K/µL.　² WBC < 4 K/µL or platelets < 150 K/µL.\nThese limits are built into Counts. The patient’s recorded HCT goal is shown on page 1.\n10 phlebotomies recorded　 ·　 5 in 2025 and 5 in 2026 through Dec 19.\nSee page 4 for procedure dates and spacing across dose changes.\nTwo gaps spanning a dose change are excluded from the spacing medians above. Annualized rates adjust for different period lengths. These observations alone cannot establish a treatment effect.\nPatient record compiled in Counts for discussion. Lab source unavailable in this record.\nFICTIONAL SAMPLE · NOT A PATIENT RECORD\nPrepared Dec 19, 2026　 · 　2 / 5"}, {"src": "/counts/assets/report3.webp", "text": "Counts\nPOLYCYTHEMIA VERA　 /　 03 OF 05\nBlood counts\nSelected period　 ·　 Sep 21, 2026 – Dec 19, 2026　 ·　 3 complete CBCs\nHematocrit (%) and phlebotomies\n○ Earlier results from Jun 21, 2026　 ● Selected period　 ■ Phlebotomy　 – – 45% limit\n50\n48\n46\n45\n44\n42\n44.4\n45.7\n43.9\n46.2\n44.1\nJul 12\nAug 21\nSep 30\nNov 7\nDec 5\nShading marks the selected period. Earlier results are excluded from the table.\nPhlebotomies on the chart ∙ Aug 9, 2026　 ·　 Oct 28, 2026\nResults in the selected period\nLatest values from Dec 5, 2026. Each row counts only the tests reported for that measure.\nMeasure\tLatest\tMedian\tRange\tOutside limits\tResults\nHCT %\t44.1\t44.1\t43.9–46.2\t≥ 45\t1 of 3\nHGB g/dL\t14.7\t14.7\t14.6–15.4\t< 13 or > 18\t0 of 3\nPlatelets K/µL\t420\t445\t420–460\t< 150 or > 400\t3 of 3\nWBC K/µL\t8.2\t8.2\t8.1–8.7\t< 4 or ≥ 10\t0 of 3\nANC K/µL\t5.0\t5.1\t5.0–5.2\t< 1.5 or > 8\t0 of 3\nRBC M/µL\t5.40\t5.40\t5.40\t< 4.6 or > 6.2\t0 of 3\nMCV fL\t82.0\t82.0\t82.0\t< 80 or > 100\t0 of 3\nThe last two columns show the built-in Counts limits for this record and how often results fell outside them. A lab’s own reference range or a care team’s goal may differ.\nPatient record compiled in Counts for discussion. Lab source unavailable in this record.\nFICTIONAL SAMPLE · NOT A PATIENT RECORD\nPrepared Dec 19, 2026　 · 　3 / 5"}, {"src": "/counts/assets/report4.webp", "text": "Counts\nPOLYCYTHEMIA VERA　 /　 04 OF 05\nPhlebotomies over time\nFull record　 ·　 Apr 8, 2025 – Dec 19, 2026\n10\nRecorded procedures\nOct 28, 2026\nMost recent procedure\n52 days\nSince that procedure\nProcedure dates by year\nJan\nFeb\nMar\nApr\nMay\nJun\nJul\nAug\nSep\nOct\nNov\nDec\nTotal\n2025\n28\n–\n7\n27\n–\n5\n–\n4\n–\n5\n2026\n3\n–\n4\n–\n15\n–\n–\n9\n–\n28\n–\n–\n5\nNumbers show the day of the month. A dash means no procedure was recorded. Coverage starts Apr 8, 2025 and ends Dec 19, 2026. Both years are partial.\nDays between consecutive procedures\nNo recorded dose change\nDose changed between procedures\nProcedure dates\n0\n25\n50\n75\n100\nGap\nApr 28 – Jun 7, 2025\n40 days\nJun 7 – Jul 27, 2025\n50 days\nJul 27 – Sep 5, 2025\n40 days\nSep 5 – Nov 4, 2025\n60 days\nNov 4 2025 – Jan 3 2026\n60 days\nJan 3 – Mar 4, 2026\n60 days\nMar 4 – May 15, 2026\n72 days\nMay 15 – Aug 9, 2026\n86 days\nAug 9 – Oct 28, 2026\n80 days\nMedian of the last five completed gaps · 72 days　 Range 60–86 days.\nThe current 52-day gap is excluded. Striped bars count here but are excluded from the per-dose medians on page 2.\nA missing procedure could make a gap appear longer. The chart cannot tell us why spacing changed.\nPatient-reported information from Counts. For discussion with the care team.\nFICTIONAL SAMPLE · NOT A PATIENT RECORD\nPrepared Dec 19, 2026　 · 　4 / 5"}, {"src": "/counts/assets/report5.webp", "text": "Counts\nPOLYCYTHEMIA VERA　 /　 05 OF 05\nSymptom check-ins\nJun 1 – Nov 30, 2026　 ·　 18 complete check-ins across 5 of 6 months. September has no entries.\nItching ranged from 1 to 8 out of 10.\nFirst 1 on Jun 22　 ·　 Median 2　 ·　 Latest 1 on Nov 29　 ·　 Peak 8 on Aug 9\nItching ratings 　 One dot per check-in\nJun\nJul\nAug\nSep\nOct\nNov\n0\n2\n4\n6\n8\n10\nNo entries\n1\n8\n1\nMonthly medians\nRatings run from 0 to 10. A dash means no entry. Zero means the symptom was rated absent.\nSymptom\nCheck-ins per month\n\tJun\n2\n\tJul\n4\n\tAug\n4\n\tSep\n0\n\tOct\n4\n\tNov\n4\n\tRange\nAll dates\n\tLatest\nNov 29\n\nFatigue\t3.5\t3.5\t5.5\t–\t4.5\t4.5\t3–7\t5\nEarly satiety\t1\t1\t1\t–\t1\t1\t0–2\t1\nAbdominal discomfort\t0.5\t1\t1\t–\t1\t0.5\t0–2\t1\nInactivity\t1.5\t1.5\t3\t–\t2\t2\t1–3\t2\nConcentration\t1.5\t2\t3\t–\t2\t2\t1–3\t2\nNight sweats\t0.5\t1\t2\t–\t2\t1.5\t0–3\t2\nItching\t1.5\t2\t6.5\t–\t4.5\t1.5\t1–8\t1\nBone pain\t1\t1\t1.5\t–\t1\t1\t0–2\t1\nFever\t0\t0\t0\t–\t0\t0\t0\t0\nWeight loss\t0\t0\t0\t–\t0\t0\t0\t0\nTotal (0–100)\t11\t12.5\t22.5\t–\t17.5\t12.5\t10–27\t15\nThe total row shows the median of complete check-in totals.\nRatings reflect recorded days only. Checking in mainly on difficult days can skew the picture.\nFICTIONAL SAMPLE · NOT A PATIENT RECORD\nPrepared Dec 19, 2026　 · 　5 / 5"}]
+function fill(s,v){el(s).innerHTML=v}
+function animate(node){node.classList.remove('swap');void node.offsetWidth;node.classList.add('swap')}
+function mark(group,id){[...group.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(id===i)))}
+function controls(group,fn){[...group.children].forEach((b,i)=>b.onclick=()=>{mark(group,i);fn(i)})}
+const stories=[
+['activity','Compare doses','How did the two doses compare?','Check how often hematocrit was under the limit. Then compare low counts, phlebotomies and the number of tests on each dose.','Compare all three doses',1],
+['chart','Trends','How do shots line up with labs?','Put shots and phlebotomies on the same timeline as your blood tests. Select a result, then switch the layers on or off to see what happened around it.','See the blood counts page',2],
+['drop','Phlebotomies','How far apart were they?','Look back through the year, one procedure at a time. A 40-day stretch and an 86-day stretch can disappear into the same annual total.','Open the full history',3],
+['wave','Symptoms','What happened in between?','Itching was a 1 out of 10 in June and again in November. The check-ins in between show it reached 8 in August. September is blank because there were no entries.','See all ten symptoms',4],
+['calendar','Visit plan','What did we agree to watch?','Save the plan in your own words. At the next appointment, see the results since that conversation, what’s missing and what you wanted to ask.','Read the visit summary',0]]
+const demo=el('demo')
+function facts(rows){return rows.map(([a,b,c])=>'<div class="facts"><div>'+a+(c?'<small>'+c+'</small>':'')+'</div><b>'+b+'</b></div>').join('')}
+function switcher(a,b){return '<div class="switch" role="group" aria-label="Example view"><button aria-pressed="true">'+a+'</button><button aria-pressed="false">'+b+'</button></div>'}
+function tour(i){
+ const [key,name,q,a,cta,doc]=stories[i]
+ fill('topic',icon[key]+name);fill('question',q);fill('answer',a);fill('related',cta+' <b>›</b>');el('related').onclick=()=>read(doc)
+ if(i===0){
+ demo.innerHTML='<h4>Ropeginterferon</h4><p class="hint">Both doses every 2 weeks</p>'+switcher('Test counts','Medians')+'<div class="doses"><div>Current<strong>100 mcg</strong>260 days</div><div>Previous<strong>75 mcg</strong>180 days</div></div><div id="measures" aria-live="polite"></div><p class="meta">These periods differ in length. The 45% line is a comparison limit in this example.</p>'
+ function compare(m){
+ let rows=m?[['Hematocrit','45.7%','46.0%'],['White cells','8.7 K/µL','10.3 K/µL'],['Platelets','495 K/µL','544 K/µL'],['Days between phlebotomies','83','60']]:[['Blood tests','7','6'],['Hematocrit under 45%','3 of 7','0 of 6'],['Low white cells or platelets','0 of 7','0 of 6'],['Phlebotomies','3','3']]
+ fill('measures',rows.map(r=>'<div class="measure"><span>'+r[0]+'</span><strong>'+r[1]+'</strong><strong>'+r[2]+'</strong></div>').join(''))
+ }
+ controls($('.switch'),compare);compare(0)
+ }else if(i===1){
+ demo.innerHTML='<h4>Hematocrit</h4><div class="graphline" aria-live="polite" id="readout"></div><div id="curve"></div><div class="chips"><button aria-pressed="true">┃ Shots</button><button aria-pressed="true">◆ Phlebotomies</button><button aria-pressed="false">⚑ Events</button></div><p class="meta" id="layers" aria-live="polite"></p>'
+ const values=[44.4,45.7,43.9,46.2,44.1],dates=['Jul 12','Aug 21','Sep 30','Nov 7','Dec 5'],x=[43,131,219,302,364],y=values.map(v=>22+(47-v)*32)
+ fill('curve','<svg class="graphic" viewBox="0 0 394 219" aria-label="Hematocrit readings from July to December 2026">'+[43,44,45,46,47].map((n,j)=>'<path d="M34 '+(150-32*j)+'H381" stroke="#dbe4e6"/><text font-size="13" fill="#476171" x="5" y="'+(155-32*j)+'">'+n+'</text>').join('')+
+ '<g id="g0">'+[56,87,118,149,180,211,241,272,303,333,364].map(u=>'<path d="M'+u+' 168v10" stroke="#1261af" stroke-width="4" stroke-linecap="round"/>').join('')+'</g><g id="g1">'+[105,281].map(u=>'<path d="M'+u+' 17V156" stroke="#9860bf" stroke-dasharray="3 4"/><path d="M'+u+' 1l7 8-7 8-7-8z" fill="#834598"/>').join('')+'</g><g id="g2" style="display:none"><path d="M197 18V158" stroke="#ac640a" stroke-dasharray="3 3"/><path d="M197 17V2h14l-4 5 4 5h-14" fill="#a25b00" stroke="#a25b00"/></g><polyline fill="none" stroke="#147c6d" stroke-width="3.2" points="'+x.map((u,j)=>u+','+y[j]).join(' ')+'"/>'+x.map((u,j)=>'<g role="button" tabindex="0" aria-label="'+dates[j]+', '+values[j]+' percent" class="point"><rect x="'+(u-22)+'" y="'+(y[j]-22)+'" width="44" height="44" fill="transparent"/><circle cx="'+u+'" cy="'+y[j]+'" r="6" fill="#147c6d" stroke="white" stroke-width="2"/></g><text font-size="13" text-anchor="middle" fill="#476171" x="'+u+'" y="204">'+dates[j]+'</text>').join('')+'</svg>')
+ let pts=[...demo.querySelectorAll('.point')]
+ function point(j){pts.forEach((v,k)=>{v.setAttribute('aria-pressed',String(j===k));v.querySelector('circle').setAttribute('r',j===k?10:6)});fill('readout','<b>'+values[j]+'%</b><span>'+dates[j]+', 2026</span>')}
+ pts.forEach((v,k)=>{v.onclick=()=>point(k);v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();point(k)}}});point(4)
+ let toggles=[...$('.chips').children]
+ const note=()=>fill('layers',toggles.map((v,k)=>v.ariaPressed==='true'?['Shots every two weeks through Dec 5.','Phlebotomies on Aug 9 and Oct 28.','Sep 20 · Hematology visit.'][k]:'').join(' ').trim()||'Five results, July through December.')
+ toggles.forEach((v,k)=>v.onclick=()=>{let show=v.ariaPressed!=='true';v.ariaPressed=String(show);el('g'+k).style.display=show?'':'none';note()});note()
+ }else if(i===2){
+ demo.innerHTML='<h4>Phlebotomies by year</h4>'+switcher('2026','2025')+'<div id="history" aria-live="polite"></div><p class="meta">Time since the previous recorded procedure. Both years cover part of the year.</p>'
+ function history(j){fill('history',facts((j?[['Nov 4','60 days'],['Sep 5','40 days'],['Jul 27','50 days'],['Jun 7','40 days'],['Apr 28','First entry']]:[['Oct 28','80 days'],['Aug 9','86 days'],['May 15','72 days'],['Mar 4','60 days'],['Jan 3','60 days']])))}
+ controls($('.switch'),history);history(0)
+ }else if(i===3){
+ const data=[[1,2],[1,3,2,2],[6,8,7,3],[],[5,6,2,4],[2,1,2,1]]
+ demo.innerHTML='<h4>Itching</h4><p class="hint">18 ratings · June to November</p>'+switcher('All check-ins','First and last')+'<div id="points"></div><div class="quote" id="caption" aria-live="polite"></div>'
+ function plot(ends){fill('points','<svg class="graphic" viewBox="0 0 384 205" role="img" aria-label="'+(ends?'First and last ratings both 1.':'Peak 8 in August. September had no ratings.')+'">'+[0,2,4,6,8,10].map(n=>'<path d="M26 '+(164-15*n)+'H380" stroke="#dae3e5"/><text x="0" y="'+(169-15*n)+'" font-size="13" fill="#476171">'+n+'</text>').join('')+
+ data.map((arr,j)=>'<g transform="translate('+(55+j*59)+' 0)"><text text-anchor="middle" font-size="13" y="190" fill="#526779">'+['Jun','Jul','Aug','Sep','Oct','Nov'][j]+'</text>'+(j===3&&!ends?'<rect x="-26" y="8" width="52" height="162" fill="#ebeff1"/><text x="0" text-anchor="middle" y="93" font-size="11" fill="#385369">No data</text>':'')+arr.map((v,k)=>ends&&!(j===0&&k===0||j===5&&k===3)?'':'<circle cx="'+(k*13-19)+'" cy="'+(164-v*15)+'" r="5" fill="#10796c"/>').join('')+'</g>').join('')+'</svg>')
+ fill('caption',ends?'June 22 and November 29<small>Both ratings were 1 out of 10.</small>':'The highest rating was 8 out of 10.<small>August 9 · Each dot is one recorded rating.</small>')}
+ controls($('.switch'),plot);plot(0)
+ }else{
+ demo.innerHTML='<h4>Since your September 20 visit</h4><div class="quote">“We’ll review my hematocrit and how often I need phlebotomies.”<small>My visit plan</small></div>'+facts([['Hematocrit','44.1%','Dec 5'],['Phlebotomies','1 recorded','Oct 28'],['Ferritin','No new result','Recheck by Nov 19']])+'<div class="quote">For my next visit<small>Hematocrit went from 45.7% to 44.1%. Does that change the plan?</small></div>'
+ }
+ animate(demo)
+}
+controls(el('tourbar'),tour);tour(0)
+let page=0,large=false,asText=false
+const reader=el('reader'),policy=el('policybox')
+function update(){
+ const paper=el('paper'),area=el('paperarea')
+ el('prev').disabled=page===0;el('next').disabled=page===4
+ const title=['Visit summary','Doses','Blood counts','Phlebotomies','Symptoms'][page]
+ fill('folio',(page+1)+' / 5 · '+title)
+ el('zoom').disabled=asText;el('zoom').ariaPressed=String(large);el('zoom').ariaLabel=large?'Fit page':'Enlarge page'
+ el('readtext').ariaPressed=String(asText);el('readtext').ariaLabel=asText?'Show page layout':'Read page as text'
+ reader.classList.toggle('wide',large||asText);paper.classList.toggle('big',large&&!asText);paper.replaceChildren()
+ if(asText){let p=document.createElement('div');p.className='reporttext';p.textContent=docs[page].text;paper.append(p)}
+ else{let img=new Image();img.alt=title+' example. Choose Aa for text.';img.src=docs[page].src;img.onclick=()=>el('zoom').click();paper.append(img)}
+ area.scrollTo(0,0)
+}
+function read(n){page=n;large=false;asText=false;update();reader.showModal()}
+document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>read(+b.dataset.doc))
+el('prev').onclick=()=>{if(page>0){page--;update()}}
+el('next').onclick=()=>{if(page<4){page++;update()}}
+el('readtext').onclick=()=>{asText=!asText;large=false;update()}
+el('zoom').onclick=()=>{large=!large;update()}
+reader.onkeydown=e=>{if(large)return;if(e.key==='ArrowLeft')el('prev').click();if(e.key==='ArrowRight')el('next').click()}
+el('policy').onclick=el('policy2').onclick=()=>{policy.showModal();policy.querySelector('article').scrollTop=0}
+for(const d of [policy,reader]){
+ d.querySelector('.close').onclick=()=>d.close()
+ d.onclick=e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}
+}
+const menu=el('menu'),links=el('links')
+function nav(yes){links.classList.toggle('shown',yes);menu.ariaExpanded=String(yes);menu.innerHTML=yes?icon.x:icon.menu}
+menu.onclick=()=>nav(menu.ariaExpanded!=='true')
+document.addEventListener('click',e=>{if(menu.ariaExpanded==='true'&&!e.composedPath().includes(menu))nav(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.ariaExpanded==='true'){nav(false);menu.focus()}})
+</script></body></html>

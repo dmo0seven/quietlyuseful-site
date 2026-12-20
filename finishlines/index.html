@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finish Lines · Every race, in one place.</title>
+<meta name="description" content="Keep your race history on iPhone. Revisit results, compare finishes, map your races and share the days you want to remember.">
+<meta property="og:title" content="Finish Lines · Every race, in one place.">
+<meta property="og:description" content="Your personal race archive for iPhone, from your first bib to your next start.">
+<meta property="og:image" content="https://quietlyuseful.com/finishlines/assets/dawn.webp">
+<meta property="og:url" content="https://quietlyuseful.com/finishlines/">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" type="image/png" href="assets/bib.png">
+<link rel="preload" href="assets/dawn.webp" as="image" media="(width > 1050px)">
+<link rel="preload" href="assets/dawn-small.webp" as="image" media="(max-width:1050px)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#tour">Skip to the app tour</a>
+<nav aria-label="Finish Lines" class="main-nav">
+ <div class="wrap nav-in">
+ <a class="brand" href="#top"><span class="icon"></span>Finish Lines</a>
+ <div id="links"><a href="#tour">The app</a><a href="#places">50 States</a><a href="#share">Sharing</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
+ <span class="soon">Coming soon</span>
+ <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span><span></span></button>
+ </div>
+</nav>
+<main>
+<header class="hero">
+ <div class="scene"></div>
+ <div class="hero-copy wrap">
+ <h1>Every race, in one place<span>.</span></h1>
+ <p>Keep your results, revisit your personal bests and see where racing has taken you. All on your iPhone.</p>
+ <div class="actions"><a class="pill" href="#tour">Explore the app</a><a class="textlink" href="#share">Try a race card</a></div>
+ </div>
+ <div class="phones" aria-label="Finish Lines design previews">
+ <button class="phone left" data-zoom aria-label="Enlarge the Records screen"><img loading="lazy" src="assets/records.webp" alt="Records lists personal bests alongside the races where you earned them."></button>
+ <button class="phone main" data-zoom aria-label="Enlarge the All races screen"><img fetchpriority="high" id="home" src="assets/archive.webp" alt="All races groups results by year, with totals for starts, miles run and years."></button>
+ <button class="phone right" data-zoom aria-label="Enlarge the Map screen"><img loading="lazy" src="assets/map-overview.webp" alt="The race map shows 22 states, four countries and two continents."></button>
+ </div>
+ <div class="mobile-views segmented" role="group" aria-label="Preview an app screen"><button aria-pressed="true">All races</button><button aria-pressed="false">Records</button><button aria-pressed="false">Map</button></div>
+</header>
+<p class="preview-note">Design previews with fictional race results.</p>
+<section id="tour" class="wrap block">
+ <div class="center"><h2>The stories behind your times<span>.</span></h2>
+ <p class="intro">That first half marathon. The year you broke two hours. The race you keep going back to.</p></div>
+ <div class="tour-body">
+ <div class="devices"><button data-zoom class="phone big" aria-label="Enlarge this app preview"><img loading="lazy" id="preview" src="assets/upcoming-race-detail.webp" alt="Upcoming race with a route from Detroit to Windsor and back."></button><button id="enlarge">Enlarge screen</button></div>
+ <div class="tour-copy">
+ <div class="tour-options" role="group" aria-label="Choose a feature">
+ <button aria-pressed="true"><b><i>From the start line</i><em>Race day</em></b><span>Count down to race day and save the whole route. The River Crossing Half starts in Detroit, crosses into Windsor, Canada, and finishes back in Detroit.</span></button>
+ <button aria-pressed="false"><b><i>Back on the same course</i><em>Repeat races</em></b><span>Four starts on the same course. From 2:14:07 to 1:57:54. Line up your finishes year by year and find the day you broke two hours.</span></button>
+ <button aria-pressed="false"><b><i>Your race passport</i><em>Passport</em></b><span>Collect a stamp for every country you’ve raced in. Each one takes you back to the year you first raced there and the events that followed.</span></button>
+ <button aria-pressed="false"><b><i>A year in review</i><em>Year in review</em></b><span>Look back at the miles, the places and the longest race of the year. Open any result to see how that day went.</span></button>
+ <button aria-pressed="false"><b><i>Collections of your own</i><em>Collections</em></b><span>Make a collection of firsts. Your first marathon, your first race abroad, the first time you broke a goal you’d chased for years.</span></button>
+ </div>
+ </div>
+ </div>
+</section>
+<section id="places" class="band">
+ <div class="wrap block">
+ <div class="center"><p class="eyebrow">The 50 States challenge</p><h2>Where have you raced<span>?</span></h2>
+ <p class="intro">Pick a gold state to see races from this sample collection. If you’ve raced there more than once, choose the finish that represents it.</p></div>
+ <div class="map-layout">
+ <div class="map-box">
+ <div class="map" id="map" role="group" aria-label="Choose a state. Gold states have races."></div>
+ <div class="keys"><span>22 raced</span><span>28 to go</span><button id="view-list">View as list</button></div>
+ </div>
+ <div class="state-copy"><div class="states-count"><strong>22</strong> of 50 states</div><div class="progress"><i></i></div>
+ <div aria-live="polite"><h3 id="state-title">Michigan</h3><p id="state-hint"></p></div><div id="state-races"></div>
+ <button type="button" id="undo" hidden>Undo selection</button>
+ </div>
+ </div>
+ </div>
+</section>
+<section class="wrap block sports" id="sports">
+ <div class="center"><h2>More than a finish time<span>.</span></h2>
+ <p class="intro">Keep your relay legs, swim splits and sled pushes alongside your finish times. Choose a sport to see what you can record.</p></div>
+ <div class="segmented sports-buttons" role="group" aria-label="Choose a sport">
+ <button aria-pressed="true">Running</button><button aria-pressed="false">Relay</button><button aria-pressed="false">Triathlon</button><button aria-pressed="false">HYROX</button><button aria-pressed="false">Obstacle</button>
+ </div>
+ <div class="sport-wrap">
+ <div class="sport-copy" aria-live="polite"><p id="sport-label" class="eyebrow">Running</p><h3 id="sport-title">How did you pace it<span>?</span></h3><p id="sport-info">Log your time and distance to see your average pace. Add checkpoint splits when you have them, and compare road and trail bests separately.</p></div>
+ <button class="phone sport-phone" data-zoom aria-label="View the full sport screen"><img loading="lazy" id="sport-img" src="assets/running-results.webp" alt="Running result with finish time, average pace and checkpoint splits."></button>
+ </div>
+</section>
+<section id="share" class="band">
+ <div class="wrap block share-grid">
+ <div class="share-text"><p class="eyebrow">Race cards</p><h2>One for the group chat<span>.</span></h2><p class="intro">Try it with the River Crossing Half. Choose a design and decide which details to share. Your notes stay private.</p>
+ <div class="segmented styles" role="group" aria-label="Card design"><button aria-pressed="true">Gold bib</button><button aria-pressed="false">Night track</button></div>
+ <div class="switches"><label>Finish time<input id="time" type="checkbox" role="switch" checked></label><label>Race date<input id="date" type="checkbox" role="switch" checked></label><label>Location<input id="place" type="checkbox" role="switch" checked></label></div></div>
+ <div class="sample"><canvas width="1440" height="1152" id="card" role="img" aria-label="River Crossing Half sample race card"></canvas>
+ <button class="pill" id="save">Download sample card</button></div>
+ </div>
+</section>
+<section class="wrap block privacy center" id="privacy">
+ <svg width="52" height="56" viewBox="0 0 52 56" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="9" y="23" width="34" height="28" rx="7"/><path d="M15 23v-8a11 11 0 0 1 22 0v8M26 35v5"/></svg>
+ <h2>Your races are yours<span>.</span></h2>
+ <p class="intro">Finish Lines keeps your history on your iPhone and, if you choose, in your own iCloud account. There’s no Finish Lines account to create, no advertising and no tracking.</p>
+ <a class="textlink" href="https://quietlyuseful.com/finishlines/privacy/">Read the privacy policy</a>
+</section>
+<section class="band" id="faq"><div class="wrap block faq">
+ <h2>Before the starting gun<span>.</span></h2>
+ <details><summary>Can I bring in years of results?</summary><p>Yes. Import a CSV spreadsheet and review the races before adding them. The starter file includes all supported columns, so you can fill in extra details when you have them.</p></details>
+ <details><summary>Can I save a race without a finish time?</summary><p>Yes. Save an untimed event, add a missing time later or record the distance you covered if you didn’t finish. You can also keep a race you entered but didn’t start.</p></details>
+ <details><summary>What if I ran only part of a relay?</summary><p>Enter the legs you ran alongside the team result. Your running mileage includes your own legs, so the full team distance won’t inflate your total.</p></details>
+ <details><summary>Can I track a goal for the year?</summary><p>Set a target for finishes, race miles or new places. Check your progress and see exactly which races counted toward it.</p></details>
+ <details><summary>Can I take my results with me?</summary><p>You can export a spreadsheet for your own records or save a full backup. Use a full backup when you want to restore your archive in Finish Lines.</p></details>
+ <details><summary>When can I get Finish Lines?</summary><p>Finish Lines is coming to iPhone. We’ll post the App Store link here when it’s available. The designs you see here may change before launch.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><div class="support"><h2>Need a hand<span>?</span></h2><a class="pill" href="mailto:support@quietlyuseful.com?subject=Finish%20Lines">Contact support</a></div>
+ <div class="foot"><span>© 2026 Quietly Useful LLC</span><div><a href="https://quietlyuseful.com/finishlines/privacy/">Privacy</a><a href="mailto:support@quietlyuseful.com">Support</a><a href="https://quietlyuseful.com/">Quietly Useful</a></div></div>
+</footer>
+<dialog aria-label="App screen preview"><button id="close" aria-label="Close screen preview">×</button><img alt="" id="full"></dialog>
+<script src="script.js"></script>
+</body>
+</html>
