@@ -855,6 +855,21 @@ body{margin:0;background:#fff}
 #plans-alaska .whybox b{display:block;font-weight:600}
 #plans-alaska .whybox span{color:var(--a-sub)}
 
+
+#plans-alaska .cp,#plans-alaska .device-drawing .cp{aspect-ratio:auto;height:auto;min-height:300px}
+#plans-alaska .tk-fine{color:#4d5866}
+#plans-alaska .tour:focus,#plans-alaska [tabindex="-1"]:focus{outline:none}
+#plans-alaska .dayh>span:first-child small{display:block;font-size:.9em;font-weight:600;color:var(--a-sub);margin-top:.15em}
+#plans-alaska .dayh small .gold,#plans-alaska .kv .gold{color:#f2c24b}
+#plans-alaska .tcap{font-size:13px;font-weight:600;color:var(--a-sub);margin:14px 2px 6px}
+#plans-alaska .qset{margin-left:auto;font-size:12px;color:var(--a-sub);white-space:nowrap}
+#plans-alaska .qset.on{color:var(--a-ink);font-weight:600;font-size:13px}
+#plans-alaska button.qadd{cursor:pointer}
+#plans-alaska .demo-note{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);font-size:14px;font-weight:600;text-align:center;margin:12px 0 0}
+#plans-alaska .navr button{display:inline-grid;place-items:center;color:inherit;padding:0}
+#plans-alaska button.yrow,#plans-alaska button.lcard{width:100%;text-align:left}
+#plans-alaska .scr .tipt{position:absolute;left:8%;right:8%;bottom:6.4em;z-index:9;margin:0;background:#f5f7fb;color:#14233a;border-radius:1em;padding:.7em .9em;font-size:.86em;font-weight:600;line-height:1.3;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+@media (max-width:360px){#plans-alaska .cp .cr b{white-space:normal}}
 </style>
 <div id="plans-alaska"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="l-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
 <symbol id="l-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
@@ -889,6 +904,7 @@ body{margin:0;background:#fff}
 <symbol id="s-airplane" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 11.1 14.3 9.6 10.6 2.7c-.2-.4-.6-.6-1-.6H8.5l1.6 7.3-4.6-.5-1.5-2.3c-.2-.3-.5-.4-.8-.4H2l1.1 5.7L2 17.5h1.2c.3 0 .6-.2.8-.4l1.5-2.3 4.6-.5-1.6 7.3h1.1c.4 0 .8-.2 1-.6l3.7-6.9 7.3-1.5c.6-.1 1-.5 1-1s-.4-.4-1-.5z" transform="rotate(-45 12 12)"/></symbol>
 <symbol id="s-bed" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5.5c-.8 0-1.5.7-1.5 1.5v12h2.2v-2h14.6v2h2.2v-6.2c0-1.4-1.1-2.5-2.5-2.5H11V12H4.7V7c0-.8-.7-1.5-1.5-1.5H4zm4.2 2.2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
 <symbol id="s-car" viewBox="0 0 24 24"><path fill="currentColor" d="M18.6 5.8c-.2-.7-.9-1.3-1.7-1.3H7.1c-.8 0-1.5.5-1.7 1.3L3.5 11v7.3c0 .6.5 1.2 1.2 1.2h.9c.6 0 1.2-.5 1.2-1.2V17h10.4v1.3c0 .6.5 1.2 1.2 1.2h.9c.6 0 1.2-.5 1.2-1.2V11l-1.9-5.2zM7.2 14.6a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm9.6 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zM5.6 10l1.2-3.5c.1-.3.3-.4.6-.4h9.2c.3 0 .5.2.6.4l1.2 3.5H5.6z"/></symbol>
+<symbol id="s-train" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8 2.5h8A3.5 3.5 0 0 1 19.500 6v9a3.500 3.500 0 0 1-2.700 3.400l1.900 2.600h-2.500l-1.800-2.500H9.600L7.800 21H5.300l1.900-2.600A3.500 3.500 0 0 1 4.500 15V6A3.500 3.500 0 0 1 8 2.500zM7 6.200v4.300h10V6.200H7zm1.400 7.300a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600zm7.200 0a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/></symbol>
 <symbol id="s-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6c.4 0 .7.2.9.6l2.3 4.7 5.2.8c.8.1 1.1 1.1.5 1.7l-3.8 3.7.9 5.2c.1.8-.7 1.4-1.4 1L12 17.8l-4.6 2.5c-.7.4-1.6-.2-1.4-1l.9-5.2-3.8-3.7c-.6-.6-.3-1.6.5-1.7l5.2-.8 2.3-4.7c.2-.4.5-.6.9-.6z"/></symbol>
 <symbol id="s-fork" viewBox="0 0 24 24"><path fill="currentColor" d="M6.2 2.5c.4 0 .7.3.7.7v4.9h.9V3.2c0-.4.3-.7.7-.7s.7.3.7.7v4.9h.9V3.2c0-.4.3-.7.7-.7s.7.3.7.7v5.6c0 1.6-1.1 2.9-2.6 3.3v8.8c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2v-8.8C4.6 11.7 3.5 10.4 3.5 8.8V3.2c0-.4.3-.7.7-.7s.7.3.7.7v4.9h.9V3.2c0-.4.1-.7.4-.7zM17.3 2.5c1.9 0 3.2 2.6 3.2 6.3 0 2.5-.9 4-2.1 4.5v7.6c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2V3.6c0-.6.5-1.1 1.3-1.1z"/></symbol>
 <symbol id="s-ferry" viewBox="0 0 24 24"><path fill="currentColor" d="M9.3 2.5h5.4c.5 0 .9.4.9.9v1.8h1.6c.9 0 1.6.7 1.6 1.6v3.6l1.6.6c.5.2.8.7.6 1.2l-1.8 5.4c-.6-.2-1.3-.6-1.8-1.1-.6.6-1.6 1.1-2.7 1.1s-2.1-.5-2.7-1.1c-.6.6-1.6 1.1-2.7 1.1s-2.1-.5-2.7-1.1c-.5.5-1.2.9-1.8 1.1l-1.8-5.4c-.2-.5.1-1 .6-1.2l1.6-.6V6.8c0-.9.7-1.6 1.6-1.6h1.6V3.4c0-.5.4-.9.9-.9zM7.2 7v2.8L12 8.1l4.8 1.7V7H7.2zM2.5 19.4c1.3 0 2.2-.5 2.7-1.1.6.6 1.6 1.1 2.7 1.1s2.1-.5 2.7-1.1c.6.6 1.6 1.1 2.7 1.1s2.1-.5 2.7-1.1c.6.6 1.6 1.1 2.7 1.1s2.1-.5 2.7-1.1v2c-.8.5-1.7.7-2.7.7s-1.9-.3-2.7-.8c-.8.5-1.7.8-2.7.8s-1.9-.3-2.7-.8c-.8.5-1.7.8-2.7.8s-1.9-.3-2.7-.8c-.8.5-1.7.8-2.7.8v-1.6z"/></symbol>
@@ -968,7 +984,7 @@ body{margin:0;background:#fff}
         <div class="hw-dh">Today</div>
         <div class="hw-nx">Next</div>
         <div class="hw-r"><span class="k-activity" style="display:contents"><svg class="ic" aria-hidden="true"><use href="#s-star"/></svg></span><div><b>Whale watching</b><small>9:30 AM</small></div></div>
-        <div class="hw-r"><span class="k-food" style="display:contents"><svg class="ic" aria-hidden="true"><use href="#s-fork"/></svg></span><div><b>Dinner on board</b><small>6 PM</small></div></div>
+        <div class="hw-r"><span class="k-food" style="display:contents"><svg class="ic" aria-hidden="true"><use href="#s-fork"/></svg></span><div><b>Dinner on board</b><small id="hw-dinner">6 PM</small></div></div>
       </div></div>
       <div class="hw-band bottom"></div>
     </div>
@@ -1013,7 +1029,7 @@ body{margin:0;background:#fff}
     <div class="share-grid">
       <div class="share-ways">
         <p class="sw-h">Stays up to date</p>
-        <div class="sw"><svg class="lu" aria-hidden="true"><use href="#l-users-round"/></svg><div><b>Invite people</b><span>Free for them, and it doesn’t use their own free trip. They see the itinerary and your notes; confirmation and phone number fields stay with you.</span></div></div>
+        <div class="sw"><svg class="lu" aria-hidden="true"><use href="#l-users-round"/></svg><div><b>Invite people</b><span>Free for them, and it doesn’t use their own free trip. They see the itinerary and your notes; confirmation, phone, room and door code fields stay with you.</span></div></div>
         <div class="sw"><svg class="ic" aria-hidden="true"><use href="#s-calendar"/></svg><div><b>Keep in a calendar</b><span>For the people who won’t open another app. Plans keeps a calendar you share with them up to date, so they can follow along where they already look.</span></div></div>
         <p class="sw-h">Send a copy</p>
         <div class="sw copy"><svg class="ic" aria-hidden="true"><use href="#s-doc"/></svg><div><b>PDF, calendar file or text</b><span>A clean itinerary to print, every plan as calendar events, or the day in a message. You choose whether booking numbers, notes and phone numbers go in.</span></div></div>
@@ -1031,7 +1047,7 @@ body{margin:0;background:#fff}
     <ul class="pchecks">
       <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg><div><b>No Plans account required</b><span>Your trips live on your devices and sync through your own iCloud. Quietly Useful has no server for them to reach.</span></div></li>
       <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg><div><b>No ads, no tracking</b><span>Nothing in Plans follows you around, and nothing about you is sold.</span></div></li>
-      <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg><div><b>Clear about what guests see</b><span>Guests see your itinerary and its notes. The confirmation and phone number fields stay with you.</span></div></li>
+      <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg><div><b>Clear about what guests see</b><span>Guests see your itinerary and its notes. Confirmation numbers, phone numbers, room numbers and door codes in their own fields stay with you.</span></div></li>
       <li><svg class="lu" aria-hidden="true"><use href="#l-check"/></svg><div><b>Locked when you want</b><span>Lock Plans with Face ID or your passcode, and keep details off the Lock Screen.</span></div></li>
     </ul>
     <p class="offline"><b>No signal? No problem.</b> Your saved itinerary and booking details are still on your phone.</p>
@@ -1096,7 +1112,7 @@ body{margin:0;background:#fff}
       <details><summary>What if my first trip gets canceled?</summary><p>Delete it within seven days of creating it or before its first day begins, and you can make another free trip. Plans tells you whether you’ll get it back before you confirm. If you’re postponing, you can simply change the dates. Once seven days have passed and its first day has begun, it counts as used, and changing the dates won’t bring it back.</p></details>
       <details><summary>Does my travel companion need to pay?</summary><p>Not to join your trip. Joining a trip you share is free, through iCloud. Their own first trip is free too. After that they need Plans+, unless they’re in your Family Sharing group, where your Plans+ covers them.</p></details>
       <details><summary>What works without a connection?</summary><p>You can check the itinerary already saved on your phone, including times and booking details. You’ll need a connection to receive shared updates, sync changes between devices, or get fresh weather.</p></details>
-      <details><summary>What can other people see?</summary><p>People you invite see each event’s name, day, time, place and notes. Guests can read notes, including any booking numbers or door codes you type there. Plans leaves out the separate confirmation and phone number fields, along with reminders, to-dos, your packing list and travel documents. An exported PDF or calendar file, or a calendar Plans keeps up to date, leaves out confirmation numbers, notes and phone numbers unless you switch them on.</p></details>
+      <details><summary>What can other people see?</summary><p>People you invite see each event’s name, day, time, place and notes. Guests can read notes, including any booking numbers or door codes you type there. Plans leaves out the separate fields for confirmation numbers, phone numbers, room numbers and door codes, along with reminders, to-dos, your packing list and travel documents. An exported PDF or calendar file, or a calendar Plans keeps up to date, leaves out confirmation numbers, notes and phone numbers unless you switch them on. Room numbers and door codes go only into an export you add them to, and never into a kept calendar.</p></details>
       <details><summary>Which devices can I use?</summary><p>Plans is coming to iPhone with iOS 26.5 or later, including iPhone Duo, with Apple Watch and CarPlay support. You can also check what’s next with widgets, Live Activities, and Siri.</p></details>
     </div>
   </div>
@@ -1130,37 +1146,39 @@ body{margin:0;background:#fff}
 
   const K = {flight:'airplane', stay:'bed', transit:'car', activity:'star', food:'fork', cruise:'ferry'};
   const days = [
-    ['Sun, Jun 7','Seattle','58° / 49°','cloudsun',[
+    ['Sat, Jun 6','Seattle','58° / 49°','cloudsun',[
       ['flight','DTW → SEA','','', '7:05 AM','Detroit'],
       ['transit','Ride to the hotel','SeaTac Airport','sub','10:15 AM',''],
       ['stay','Pike Place Hotel','Check-in','k','3 PM',''],
       ['food','Dinner on the waterfront','','','7 PM','']]],
-    ['Mon, Jun 8','Seattle','61° / 50°','cloudsun',[
+    ['Sun, Jun 7','Seattle','61° / 50°','cloudsun',[
       ['stay','Pike Place Hotel','Check-out','k','10 AM',''],
       ['transit','Ride to Pier 91','','','10:30 AM',''],
       ['cruise','Seattle','Board · Sails 4 PM','k','11:30 AM','']]],
+    ['Mon, Jun 8','Sea day','55° / 47°','cloud',[
+      ['cruise','Sea day','','', '',''],
+      ['activity','Book club','Library','sub','2 PM','']]],
     ['Tue, Jun 9','Juneau','57° / 47°','cloud',[
       ['cruise','Juneau','All aboard 4:30 PM','gold','8 AM',''],
       ['activity','Whale watching','Statter Harbor','sub','9:30 AM',''],
       ['food','Dinner on board','Dining room','sub','6 PM','']]],
     ['Wed, Jun 10','Skagway','60° / 46°','cloudsun',[
-      ['cruise','Skagway','All aboard 5 PM','gold','7 AM',''],
+      ['cruise','Skagway','Last tender 4 PM','gold','7 AM',''],
       ['activity','White Pass railway','Skagway depot','sub','10 AM','']]],
     ['Thu, Jun 11','Glacier Bay','52° / 43°','cloud',[
       ['cruise','Glacier Bay','Scenic cruising · 6 AM – 3 PM','sea','6 AM',''],
       ['food','Breakfast on deck','','','8 AM','']]],
-    ['Fri, Jun 12','Sea day','55° / 47°','cloud',[
-      ['cruise','Sea day','','', '',''],
-      ['activity','Book club','Library','sub','2 PM','']]],
-    ['Sat, Jun 13','Ketchikan','59° / 49°','cloudsun',[
+    ['Fri, Jun 12','Ketchikan','59° / 49°','cloudsun',[
       ['cruise','Ketchikan','All aboard 1:30 PM','gold','7 AM',''],
       ['activity','Creek Street walk','','','9 AM','']]],
+    ['Sat, Jun 13','Victoria','62° / 50°','cloudsun',[
+      ['cruise','Victoria','All aboard 11 PM','gold','8 PM','']]],
     ['Sun, Jun 14','Seattle','63° / 51°','cloudsun',[
       ['cruise','Seattle','Disembark','k','8 AM',''],
       ['transit','Ride to SEA','','','9 AM',''],
       ['flight','SEA → DTW','','','12:15 PM','']]]
   ];
-  const TODAY = 2, NEXT = 1;
+  const TODAY = 3, NEXT = 1, LAST = days.length-1;
 
   const todos = [['Book whale watching',''],['Check passport dates',''],['Print luggage tags',''],['Download the excursion tickets','']];
   const packing = ['Passport','Rain jacket','Binoculars','Phone charger','Walking shoes'];
@@ -1168,7 +1186,7 @@ body{margin:0;background:#fff}
     ['plus','Trip setup','Start with where and when, and Plans sketches the rest: travel there and back, your stay, Home base and a packing list.'],
     ['route','One timeline','Every day in order, each time on its own clock, and each day’s forecast from Apple Weather as the trip gets close. Days fold away once they’re behind you.'],
     ['sun','Today at a glance','What’s next and when, tonight’s Home base, and the day’s weather.'],
-    ['ship','Cruise days','Port days, sea days and scenic cruising, with the all-aboard time on the ship’s clock.'],
+    ['ship','Cruise days','Port days, sea days and scenic cruising, all on the ship’s clock. The ship sails at six. The last boat back leaves at four. Plans reminds you about four.'],
     ['bell-ring','Reminders','A morning briefing with the day’s deadline, plans and weather, a nudge when it’s time to leave, and an all-aboard reminder on the ship’s clock.'],
     ['list-checks','Packing','Start from a packing template and tick things off. Plans suggests what the forecast calls for, and Repack makes room for what you bought.'],
     ['check','To-dos','Before you go, on the trip and after you’re home: each task sits in the part of the trip it belongs to, with a reminder when it’s due.'],
@@ -1184,7 +1202,7 @@ body{margin:0;background:#fff}
     ['Siri','Just ask.','Ask Siri what’s next, or when you need to be back on board.'],
     ['iPhone Duo','Your day, side by side.','Your day on the left, and the plan you open on the right, with the rest of the day still in view.']
   ];
-  const defaults = {la:1,cp:null,day:TODAY,pane:'trip',seg:0,feature:0,device:0,minutes:856,duo:'Whale watching',early:false,todayOpen:null,setup:0,qt:{where:0,when:null,how:null,stay:null,step:0,removed:[]},dinner:false,watch:null,invited:false,imported:null,packMode:0,packed:[0,1],repacked:[],sugg:[],suggOff:false,bought:0,souvDone:[],tasks:[0,1,2],alerts:[0,1,2],importStep:0,answer:-1,sharing:0,conf:false,notes:false};
+  const defaults = {la:1,cp:null,day:TODAY,pane:'trip',seg:0,feature:0,device:0,minutes:856,duo:'Whale watching',early:false,todayOpen:null,setup:0,qt:{where:0,when:null,how:null,stay:null,step:0,removed:[]},dinner:false,watch:null,invited:false,imported:null,packMode:0,packed:[0,1],repacked:[],sugg:[],suggOff:false,bought:0,souvDone:[],tasks:[0,1,2],alerts:[0,1,2],tender:true,fold:{},importStep:0,answer:-1,sharing:0,conf:false,notes:false};
   const state = structuredClone(defaults);
   const phone = find('#ph');
   const device = find('.device-drawing');
@@ -1197,9 +1215,13 @@ body{margin:0;background:#fff}
       '<div class="tx"><b>'+title+'</b>'+(sub?'<small class="'+subCls+'">'+sub+'</small>':'')+(opts.next?'<span class="nx k-'+kind+'">Next</span>':'')+(opts.added?'<span class="nx added">Added</span>':'')+'</div>'+
       (time?'<div class="tm">'+time+(cap?'<small>'+cap+'</small>':'')+'</div>':'')+'</div>';
   }
-  function dayCard(d, open=true){
-    const [date,place,temp,wx,events]=days[d];
-    const head='<button class="dayh" data-open="'+d+'"><span>Day '+(d+1)+' · '+date+' · '+place+'</span><span class="w">'+sf(wx)+temp+' '+sf(open?'chev-u':'chev-d','ch')+'</span></button>';
+  function foldLine(events){
+    const c=events.find(e=>e[0]==='cruise'&&e[3]==='gold');
+    return c?'<span class="gold">'+c[2]+'</span>':events.length+(events.length===1?' plan':' plans');
+  }
+  function dayCard(d, dflt=true){
+    const [date,place,temp,wx,events]=days[d], open=state.fold[d]??dflt;
+    const head='<button class="dayh" data-open="'+d+'" data-was="'+(open?1:0)+'" aria-expanded="'+bool(open)+'"><span>Day '+(d+1)+' · '+date+' · '+place+(open?'':'<small>'+foldLine(events)+'</small>')+'</span><span class="w">'+sf(wx)+temp+' '+sf(open?'chev-u':'chev-d','ch')+'</span></button>';
     if(!open) return '<div class="dayc shut">'+head+'</div>';
     const rows=events.map((e,i)=>ev(e,{past:d<TODAY||(d===TODAY&&i<NEXT&&e[0]!=='cruise'),next:d===TODAY&&i===NEXT})).join('');
     return '<div class="dayc">'+head+rows+'<button class="addto" data-note="Opens the add form in Plans." data-inline="1">+ Add to Day '+(d+1)+'</button></div>';
@@ -1214,9 +1236,19 @@ body{margin:0;background:#fff}
     return earlierBtn(d)+(state.early?[...Array(d).keys()].map(k=>dayCard(k,false)).join(''):'')+[0,1,2].filter(k=>d+k<days.length).map(k=>dayCard(d+k,true)).join('');
   }
   const DET={'Juneau':['Port day',[['Arrives','8 AM'],['All aboard','4:30 PM ship’s time'],['Port','Juneau, Alaska']]],'Whale watching':['Activity',[['When','Tue, Jun 9 · 9:30 AM'],['Where','Statter Harbor'],['Remind me','20 min before']],'Bring layers and binoculars.'],'Mendenhall Glacier tour':['Activity',[['When','Tue, Jun 9 · 1 PM – 3:30 PM'],['Where','Mendenhall Glacier'],['Remind me','Off']]],'Dinner on board':['Food and drink',[['When','Tue, Jun 9 · 6 PM'],['Where','Dining room, deck 5'],['Remind me','Off']]]};
+  function rowsOf(name){
+    return (DET[name]||['',[]])[1].map(([k,v])=>name==='Whale watching'&&k==='Remind me'&&!state.alerts.includes(1)?[k,'Off']:[k,v]);
+  }
+  function setDinner(on){
+    state.dinner=on; const t=on?'7:30 PM':'6 PM';
+    days[TODAY][4].find(e=>e[1]==='Dinner on board')[4]=t;
+    DET['Dinner on board'][1][0][1]='Tue, Jun 9 · '+t;
+    const w=find('#hw-dinner'); if(w) w.textContent=t;
+    renderPhone(); renderFeature(); renderDevice(); renderShareDemo();
+  }
   function todayDetail(name){
     const e=days[TODAY][4].find(x=>x[1]===name)||days[TODAY][4][NEXT];
-    const [kind,rows,note]=DET[e[1]]||['Plan',[]];
+    const [kind,,note]=DET[e[1]]||['Plan',[]], rows=rowsOf(e[1]);
     if(state.dirs==='today') return dirsDone(e[1],'today');
     return '<button class="tback" data-todayopen="back">'+sf('chev-l')+'Today</button>'+
       '<div class="rd-h"><span class="k-'+e[0]+'">'+sf(K[e[0]])+kind+'</span></div><div class="rd-t">'+e[1]+'</div>'+
@@ -1238,15 +1270,15 @@ body{margin:0;background:#fff}
       '<div class="lab2">Later today</div><div class="grp">'+laterToday().map(e=>ev(e,{attr:' role="button" tabindex="0" data-todayopen="'+e[1]+'" aria-label="Open '+e[1]+'"'})).join('')+'</div>';
   }
   function tripHeader(){
-    return '<div class="th"><div class="nav"><button class="back" data-pane="home">'+sf('chev-l')+'Home</button><span class="navr">'+sf('filter')+sf('ellipsis')+'</span></div>'+
-      '<div class="tt"><div><h4>Alaska</h4><p>Seattle, WA · Jun 7 – 14</p></div>'+ring(TODAY+1,8)+'</div>'+
+    return '<div class="th"><div class="nav"><button class="back" data-pane="home">'+sf('chev-l')+'Home</button><span class="navr"><button data-tip="In Plans, this filters the timeline." aria-label="Filter">'+sf('filter')+'</button><button data-tip="In Plans, this opens the trip’s menu: edit, share, export." aria-label="More">'+sf('ellipsis')+'</button></span></div>'+
+      '<div class="tt"><div><h4>Alaska</h4><p>Seattle, WA · Jun 6 – 14</p></div>'+ring(TODAY+1,days.length)+'</div>'+
       '<div class="seg2" role="group" aria-label="Trip view"><button data-seg="0" aria-pressed="'+bool(state.seg===0)+'">Timeline</button><button data-seg="1" aria-pressed="'+bool(state.seg===1)+'">Today</button></div></div>';
   }
   function homeBody(){
-    return '<div class="pad"><div class="hm-top"><span class="wm">PLANS<i>.</i></span><span class="plusb">'+sf('plus')+'</span></div>'+
-      '<button class="tcard" data-pane="trip"><div class="t1"><div><h5>Alaska</h5><p>Seattle, WA · Jun 7 – 14</p></div>'+ring(TODAY+1,8)+'</div>'+
-      '<div class="stats"><span>'+sf('suitcase')+Math.round(100*state.packed.length/packing.length)+'% packed</span><span>'+sf('todo')+(todos.length-state.tasks.length)+' to-do'+((todos.length-state.tasks.length)===1?'':'s')+'</span><span>'+sf('calendar')+'21 events</span></div></button>'+
-      '<div class="later">Later</div><div class="lcard"><div><b>Ski week</b><small>Feb 6 – 13</small></div><div class="n">242<small><br>days</small></div></div></div>';
+    return '<div class="pad"><div class="hm-top"><span class="wm">PLANS<i>.</i></span><button class="plusb" data-tip="In Plans, this starts a new trip. Try it under Trip setup below." aria-label="New trip">'+sf('plus')+'</button></div>'+
+      '<button class="tcard" data-pane="trip"><div class="t1"><div><h5>Alaska</h5><p>Seattle, WA · Jun 6 – 14</p></div>'+ring(TODAY+1,days.length)+'</div>'+
+      '<div class="stats"><span>'+sf('suitcase')+Math.round(100*state.packed.length/packing.length)+'% packed</span><span>'+sf('todo')+(todos.length-state.tasks.length)+' to-do'+((todos.length-state.tasks.length)===1?'':'s')+'</span><span>'+sf('calendar')+days.reduce((n,x)=>n+x[4].length,0)+' events</span></div></button>'+
+      '<div class="later">Later</div><button class="lcard" data-tip="This sample has one trip to explore: Alaska."><div><b>Ski week</b><small>Feb 6 – 13</small></div><div class="n">242<small><br>days</small></div></button></div>';
   }
   function todoList(inPhone){
     return '<div class="sec">Before you go</div><div class="lc">'+todos.map(([t,due],i)=>{
@@ -1258,7 +1290,7 @@ body{margin:0;background:#fff}
   }
   function todoBody(){
     const left=todos.length-state.tasks.length;
-    return '<div class="pad"><span class="pick">Alaska '+sf('chev-d')+'</span><div class="lt">To-do'+(left?' · '+left+' left':'')+'</div>'+
+    return '<div class="pad"><button class="pick" data-tip="In Plans, this switches between your trips.">Alaska '+sf('chev-d')+'</button><div class="lt">To-do'+(left?' · '+left+' left':'')+'</div>'+
       '<div class="prog"><div class="bar"><i style="width:'+(100*state.tasks.length/todos.length)+'%"></i></div>'+state.tasks.length+' of '+todos.length+' done</div>'+todoList(true)+'</div>';
   }
   const suggestions=[['Rain jacket',true],['Waterproof shoes'],['Warm hat'],['Gloves']];
@@ -1291,13 +1323,13 @@ body{margin:0;background:#fff}
   }
   function packBody(){
     const n=state.packed.length, left=packing.length-n, pct=Math.round(100*n/packing.length);
-    return '<div class="pad"><span class="pick">Alaska '+sf('chev-d')+'</span><div class="lt">Pack</div>'+
+    return '<div class="pad"><button class="pick" data-tip="In Plans, this switches between your trips.">Alaska '+sf('chev-d')+'</button><div class="lt">Pack</div>'+
       '<div class="prog"><div class="bar"><i style="width:'+pct+'%"></i></div>'+(left?left+' still to pack · ':'')+pct+'% packed</div>'+packList('packed')+'</div>';
   }
   function youBody(){
-    const row=(ic,bg,fg,t,s)=>'<div class="yrow"><span class="sq" style="background:'+bg+';color:'+fg+'">'+sf(ic)+'</span><div class="tx"><b>'+t+'</b><small>'+s+'</small></div>'+sf('chev-r')+'</div>';
+    const row=(ic,bg,fg,t,s)=>'<button class="yrow" data-tip="In Plans, this opens '+t+'."><span class="sq" style="background:'+bg+';color:'+fg+'">'+sf(ic)+'</span><div class="tx"><b>'+t+'</b><small>'+s+'</small></div>'+sf('chev-r')+'</button>';
     return '<div class="pad"><div class="lt">You</div>'+
-      '<div class="lc" style="margin-top:.6em"><div class="yrow"><div class="tx"><b class="pplus">Plans<i>+</i></b><small>Your free trip: Alaska</small></div>'+sf('chev-r')+'</div></div>'+
+      '<div class="lc" style="margin-top:.6em"><button class="yrow" data-tip="In Plans, this opens Plans+."><div class="tx"><b class="pplus">Plans<i>+</i></b><small>Your free trip: Alaska</small></div>'+sf('chev-r')+'</button></div>'+
       '<div class="ygrp">Your travel</div><div class="lc">'+
       row('airplane','#2b2f63','#a79df3','Home airport','Used on new flights')+
       row('doc','#1d3558','#6fa8ff','Travel documents','Passports and when to renew')+
@@ -1331,6 +1363,7 @@ body{margin:0;background:#fff}
     if(f==='timeline') return state.day>0?'Tap Earlier to see the start of your trip.':'';
     if(f==='today') return state.todayOpen?'':'Tap a plan to see the details.';
     if(f==='reminders') return 'Try switching a reminder off.';
+    if(f==='cruise') return 'Switch Tender port off to see the reminder change.';
     if(f==='pack') return state.packMode===2?'Add a souvenir, or check off what’s packed.':'Check off an item or add a suggestion.';
     if(f==='todo') return 'Check off a task.';
     return '';
@@ -1374,19 +1407,23 @@ body{margin:0;background:#fff}
   function renderDay(){
     const past = state.early ? [...Array(state.day).keys()].map(k=>dayCard(k,k===0)).join('') : '';
     return panelCap('Timeline')+'<div class="app-panel">'+earlierBtn(state.day)+past+dayCard(state.day,true)+'</div>'+
-      '<div class="stage-nav"><button data-day="-1">'+lu('chevron-left')+(state.day===0?'Last day':'Day '+state.day)+'</button><button data-day="1">'+(state.day===7?'Day 1':'Day '+(state.day+2))+lu('chevron-right')+'</button></div>';
+      '<div class="stage-nav"><button data-day="-1">'+lu('chevron-left')+(state.day===0?'Last day':'Day '+state.day)+'</button><button data-day="1">'+(state.day===LAST?'Day 1':'Day '+(state.day+2))+lu('chevron-right')+'</button></div>';
   }
   function renderToday(){ return panelCap('Today · Tue, Jun 9')+'<div class="app-panel">'+todayBody()+'</div>'; }
   function renderCruise(){
-    const rows=[days[1][4][2],days[2][4][0],days[4][4][0],days[5][4][0],days[7][4][0]];
-    const labels=['Mon, Jun 8','Tue, Jun 9','Thu, Jun 11','Fri, Jun 12','Sun, Jun 14'];
-    return panelCap('Northern Aurora · Jun 8 – 14')+'<div class="app-panel"><div class="grp">'+rows.map((r,i)=>ev([r[0],r[1],r[2]||labels[i],r[2]?r[3]:'sub',r[4],r[2]?labels[i]:''])).join('')+'</div></div>';
+    const pick=[[1,2],[2,0],[3,0],[4,0],[5,0]];
+    const rows=pick.map(([d,k])=>{ const r=days[d][4][k], date=days[d][0]; return ev([r[0],r[1],r[2]||date,r[2]?r[3]:'sub',r[4],r[2]?date:'']); }).join('');
+    const t=state.tender;
+    return panelCap('Northern Aurora · Jun 7 – 14')+'<div class="app-panel"><div class="grp">'+rows+'</div>'+
+      '<div class="tcap">Skagway · Wed, Jun 10</div><div class="grp"><button class="tg" data-tender="1" aria-pressed="'+bool(t)+'"><div class="tx"><b>Tender port</b><small>A small boat takes you ashore</small></div><span class="sw"></span></button>'+
+      (t?'<div class="kv"><span>Last tender back</span><span class="gold">4 PM</span></div>':'')+'<div class="kv"><span>All aboard</span><span>5:30 PM</span></div></div>'+
+      '<div class="notif"><span class="appi"></span><div class="tx"><b><em>'+(t?'Last tender':'All aboard')+' in 1 hour</em><span>'+(t?'3:00 PM':'4:30 PM')+'</span></b>'+(t?'The last tender back to Northern Aurora leaves at 4 PM ship’s time.':'Back on Northern Aurora by 5:30 PM ship’s time.')+'</div></div></div>';
   }
   function renderReminders(){
     const items=[['Daily briefing','On trip mornings'],['Time to leave','Whale watching · 20 min before'],['All aboard reminder','Every port day · 1 hr before']];
     const plans=days[TODAY][4].filter(e=>e[0]!=='cruise');
     const two=plans.slice(0,2).map(e=>e[1]+' '+e[4]).join(', ')+(plans.length>2?', and '+(plans.length-2)+' more':'');
-    const notes=[['7:00 AM','All aboard 4:30 PM. '+two+'. 57°, showers later.','Day 3 · Juneau'],['9:10 AM','Starts 9:30 AM at Statter Harbor.','Time to leave for Whale watching'],['3:30 PM','Back on Northern Aurora by 4:30 PM ship’s time.','All aboard in 1 hour']];
+    const notes=[['7:00 AM','All aboard 4:30 PM. '+two+'. 57°, showers later.','Day 4 · Juneau'],['9:10 AM','Starts 9:30 AM at Statter Harbor.','Time to leave for Whale watching'],['3:30 PM','Back on Northern Aurora by 4:30 PM ship’s time.','All aboard in 1 hour']];
     return panelCap('Reminders for Tue, Jun 9')+'<div class="app-panel"><div class="grp">'+items.map(([t,s],i)=>'<button class="tg" data-alert="'+i+'" aria-pressed="'+bool(state.alerts.includes(i))+'"><div class="tx"><b>'+t+'</b><small>'+s+'</small></div><span class="sw"></span></button>').join('')+'</div>'+
       (state.alerts.length?notes.filter((_,i)=>state.alerts.includes(i)).map(([at,body,title])=>'<div class="notif"><span class="appi"></span><div class="tx"><b><em>'+title+'</em><span>'+at+'</span></b>'+body+'</div></div>').join(''):'<div class="qsub" style="margin:12px 0 0">No reminders that day.</div>')+'</div>';
   }
@@ -1408,7 +1445,7 @@ body{margin:0;background:#fff}
     if(state.imported||state.answer<0||state.answer>3) return;
     const row=[kinds[state.answer],GLACIER,'Until 3:30 PM','sub','1 PM',''];
     const list=days[TODAY][4]; const at=list.findIndex(e=>e[1]==='Dinner on board');
-    list.splice(at<0?list.length:at,0,row); state.imported=row; renderDevice();
+    list.splice(at<0?list.length:at,0,row); state.imported=row; DET[GLACIER][0]=['Activity','Flight','Stay','Food and drink'][state.answer]; renderPhone(); renderDevice();
   }
   function showNote(b){
     const note=b.dataset.note;
@@ -1416,6 +1453,12 @@ body{margin:0;background:#fff}
     const half=b.closest('.half'); const t=half&&half.querySelector('.rd-t'); if(!t) return;
     let p=t.nextElementSibling; if(!(p&&p.classList.contains('tapnote'))){ p=document.createElement('p'); p.className='tapnote'; p.setAttribute('role','status'); t.after(p); }
     p.textContent=note; clearTimeout(p._t); p._t=setTimeout(()=>p.remove(),2600);
+  }
+  function showTip(b){
+    const box=b.closest('.scr'); if(!box) return;
+    box.querySelector('.tipt')?.remove();
+    const p=document.createElement('p'); p.className='tipt'; p.setAttribute('role','status'); p.textContent=b.dataset.tip; box.appendChild(p);
+    clearTimeout(showTip.t); showTip.t=setTimeout(()=>p.remove(),2800);
   }
   function unImport(){
     if(!state.imported) return;
@@ -1428,11 +1471,11 @@ body{margin:0;background:#fff}
   function qchip(group,val,label){ const on=state.qt[group]===val; return '<button class="qchip" data-qt="'+group+'" data-val="'+val+'" aria-pressed="'+bool(on)+'">'+label+'</button>'; }
   function qtRows(){
     const q=state.qt, days=QT_DAYS[q.when], same=q.when==='today';
-    const leg={drive:['car','transit','Drive','Add a time'],fly:['airplane','flight','Flight','Add flight'],train:['car','transit','Train','Add a time']}[q.how];
+    const leg={drive:['car','transit','Drive','Time not set'],fly:['airplane','flight','Flight','Time not set'],train:['train','transit','Train','Time not set']}[q.how];
     const out=days.map(()=>[]);
     if(leg){ out[0].push(['go',leg[1],leg[0],leg[2]+' to Chicago',leg[3]]); }
-    if(!same&&q.stay==='hotel'){ out[0].push(['in','stay','bed','Check in · The Langham','Use 3 PM']); out[days.length-1].push(['out','stay','bed','Check out · The Langham','Use 11 AM']); }
-    if(!same&&q.stay==='friends'){ out[0].push(['in','stay','bed','Staying with friends or family','Add details']); }
+    if(!same&&q.stay==='hotel'){ out[0].push(['in','stay','bed','Check in · The Langham','3 PM']); out[days.length-1].push(['out','stay','bed','Check out · The Langham','11 AM']); }
+    if(!same&&q.stay==='friends'){ out[0].push(['in','stay','bed','Staying with friends or family','']); }
     if(leg){ out[days.length-1].push(['back',leg[1],leg[0],leg[2]+' home',leg[3]]); }
     return out;
   }
@@ -1443,9 +1486,9 @@ body{margin:0;background:#fff}
       const [dates,len]=QT_WHEN[q.when], days=QT_DAYS[q.when], rows=qtRows();
       const day=(d,i)=>{ const list=rows[i].filter(r=>!q.removed.includes(r[0]));
         return '<div class="dayc"><div class="dayh"><span>'+(days.length>1?'Day '+(i+1)+' · ':'')+d+(i===0?' · Chicago':'')+'</span></div>'+
-          (list.length?list.map(([id,k,ic,t,chip])=>'<div class="ev qrow"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span><div class="tx"><b>'+t+'</b></div><span class="qadd">'+chip+'</span><button class="qx" data-qtx="'+id+'" aria-label="Remove '+t+'">×</button></div>').join(''):'<div class="qfree">'+(i===0||i===days.length-1?'Nothing yet. Add plans now or later.':'A free day. Add plans now or later.')+'</div>')+'</div>'; };
+          (list.length?list.map(([id,k,ic,t,chip])=>'<div class="ev qrow"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span><div class="tx"><b>'+t+'</b></div>'+(/^\d/.test(chip)&&!(q.used||[]).includes(id)?'<button class="qadd" data-qtuse="'+id+'">Use '+chip+'</button>':chip?'<span class="qset'+(/^\d/.test(chip)?' on':'')+'">'+chip+'</span>':'')+'<button class="qx" data-qtx="'+id+'" aria-label="Remove '+t+'">×</button></div>').join(''):'<div class="qfree">'+(i===0||i===days.length-1?'Nothing yet. Add plans now or later.':'A free day. Add plans now or later.')+'</div>')+'</div>'; };
       const pack=q.removed.includes('pack')?'':'<div class="qmini"><b>'+(q.when==='today'?'Day out':'Weekend away')+'</b><small>Packing list, '+(q.when==='today'?7:18)+' items</small><button class="qx" data-qtx="pack" aria-label="Remove the packing list">×</button></div>';
-      const hb=q.when!=='today'&&q.stay==='hotel'?'<div class="qmini"><b>Home base</b><small>The Langham</small></div>':'';
+      const hb=q.when!=='today'&&q.stay==='hotel'&&!q.removed.includes('in')?'<div class="qmini"><b>Home base</b><small>The Langham</small></div>':'';
       return '<div class="qtt">Chicago</div><div class="qsub">'+dates+' · '+len+'</div>'+days.map(day).join('')+
         ((pack||hb)?'<div class="qminis">'+pack+hb+'</div>':'')+
         '<div class="qfreeline"><b>Your first trip is free.</b> Delete it before it starts or within 7 days of creating it to get your free trip back.</div>'+
@@ -1459,7 +1502,7 @@ body{margin:0;background:#fff}
       '<button class="cta" data-qtpreview="1"'+(ready?'':' disabled')+'>Preview trip</button>';
   }
   function renderSetup(){
-    return panelCap('New trip')+'<div class="app-panel">'+renderQuick()+'</div>';
+    return panelCap('New trip')+'<div class="app-panel">'+renderQuick()+'</div><p class="demo-note">This demo won’t use your free trip.</p>';
   }
   function renderImport(){
     if(state.importStep===0){
@@ -1475,7 +1518,7 @@ body{margin:0;background:#fff}
       const [date,place,temp,wx,events]=days[TODAY];
       const rows=events.map((e,i)=>ev(e,{past:i<NEXT&&e[0]!=='cruise',next:i===NEXT,added:e===state.imported})).join('');
       return panelCap('Your timeline')+'<div class="app-panel"><button class="tback" data-backdone="1">'+sf('chev-l')+'Import</button>'+
-        '<div class="dayc"><div class="dayh"><span>Day 3 · '+date+' · '+place+'</span><span class="w">'+sf(wx)+temp+'</span></div>'+rows+'</div>'+
+        '<div class="dayc"><div class="dayh"><span>Day '+(TODAY+1)+' · '+date+' · '+place+'</span><span class="w">'+sf(wx)+temp+'</span></div>'+rows+'</div>'+
         '<button class="skipq" data-restart="1">Start over</button></div>';
     }
     if(state.importStep===2&&state.imported){
@@ -1556,7 +1599,7 @@ body{margin:0;background:#fff}
     const d3=days[TODAY][4];
     const scenes=[
       ()=>{
-        const W={'Juneau':['ferry','cruise','Port day',['Arrives 8 AM','All aboard 4:30 PM'],'Juneau, Alaska'],'Whale watching':['star','activity','Activity',['Today · 9:30 AM'],'Statter Harbor','Bring layers and binoculars.'],'Skagway':['ferry','cruise','Port day',['Tomorrow · 7 AM','All aboard 5 PM'],'Skagway, Alaska']};
+        const W={'Juneau':['ferry','cruise','Port day',['Arrives 8 AM','All aboard 4:30 PM'],'Juneau, Alaska'],'Whale watching':['star','activity','Activity',['Today · 9:30 AM'],'Statter Harbor','Bring layers and binoculars.'],'Skagway':['ferry','cruise','Port day',['Tomorrow · 7 AM',state.tender?'Last tender 4 PM':'All aboard 5:30 PM'],'Skagway, Alaska']};
         if(state.watch&&W[state.watch]&&state.dirs==='watch'){
           const place=W[state.watch][4];
           return '<div class="watchband"><div class="wscr wdet"><div class="wt"><button class="wback" data-dirs="off" aria-label="Back">'+sf('chev-l')+'Back</button>8:50</div>'+
@@ -1573,12 +1616,12 @@ body{margin:0;background:#fff}
           '<div class="dh">Tomorrow</div>'+row('Skagway','ferry','cruise','7 AM')+'</div></div>';
       },
       ()=>{
-        const dots=[...Array(8)].map((_,i)=>'<circle cx="'+(6+i*(288/7))+'" cy="9" r="'+(i<=TODAY?2.6:2.2)+'" fill="'+(i<=TODAY?'#6fa8ff':'#3e5f8f')+'"/>').join('');
-        const px=6+TODAY*(288/7);
-        return '<div class="wgrid"><div class="wid"><div class="wh"><span>'+sf('glyph')+'Alaska</span><small>Day 3 of 8</small></div><div class="tdy">Today</div>'+
+        const dots=[...Array(days.length)].map((_,i)=>'<circle cx="'+(6+i*(288/LAST))+'" cy="9" r="'+(i<=TODAY?2.6:2.2)+'" fill="'+(i<=TODAY?'#6fa8ff':'#3e5f8f')+'"/>').join('');
+        const px=6+TODAY*(288/LAST);
+        return '<div class="wgrid"><div class="wid"><div class="wh"><span>'+sf('glyph')+'Alaska</span><small>Day '+(TODAY+1)+' of '+days.length+'</small></div><div class="tdy">Today</div>'+
           days[TODAY][4].filter((e,i)=>i>=NEXT&&e[0]!=='cruise').slice(0,2).map(e=>'<div class="wr"><span class="k-'+e[0]+'" style="display:contents">'+sf(K[e[0]])+'</span><span>'+e[1]+'</span><b>'+e[4]+'</b></div>').join('')+
           '<div class="tdy">Tomorrow</div><div class="wr"><span class="k-cruise" style="display:contents">'+sf('ferry')+'</span><span>Skagway</span><b>7 AM</b></div>'+
-          '<div class="route"><svg viewBox="0 0 300 18" preserveAspectRatio="none"><line x1="6" y1="9" x2="294" y2="9" stroke="#3e5f8f" stroke-width="1.4" stroke-dasharray="1.5 4"/><line x1="6" y1="9" x2="'+px+'" y2="9" stroke="#6fa8ff" stroke-width="1.6"/>'+dots+'</svg></div><div class="rd"><span>JUN 7</span><span>JUN 14</span></div></div>'+
+          '<div class="route"><svg viewBox="0 0 300 18" preserveAspectRatio="none"><line x1="6" y1="9" x2="294" y2="9" stroke="#3e5f8f" stroke-width="1.4" stroke-dasharray="1.5 4"/><line x1="6" y1="9" x2="'+px+'" y2="9" stroke="#6fa8ff" stroke-width="1.6"/>'+dots+'</svg></div><div class="rd"><span>JUN 6</span><span>JUN 14</span></div></div>'+
           '<div class="lockbg"><div class="lockw"><div class="rect"><b>'+sf('star')+'Whale watching</b><span>9:30 AM</span></div></div></div></div>';
       },
       ()=>'<div class="sea">'+liveActivity()+'<div class="la-pick" role="group" aria-label="Ship’s time in Juneau">'+laStates.map(([t,l],i)=>'<button data-la="'+i+'"><b>'+t+'</b><span>'+l+'</span></button>').join('')+'</div><p class="la-cap"></p></div>',
@@ -1586,10 +1629,10 @@ body{margin:0;background:#fff}
       ()=>'<div class="siri"><span class="orb"></span><div class="ask">“What’s next in Plans?”</div><div class="ans">Next is Whale watching today at 9:30 AM.</div><div class="ask">“When’s all aboard in Plans?”</div><div class="ans">All aboard is 4:30 PM ship’s time, in Juneau.</div></div>',
       ()=>{
         const evs=d3; const pick=evs.find(e=>e[1]===state.duo)||evs[NEXT];
-        const det=(DET[pick[1]]||['',[]])[1];
+        const det=rowsOf(pick[1]);
         const kindName={cruise:'Port day',activity:'Activity',food:'Food and drink',flight:'Flight',stay:'Stay',transit:'Transit'}[pick[0]]||'Plan';
-        return '<div class="duo"><div class="half"><div class="dth">'+sf('chev-l')+'Alaska <small>· Jun 7 – 14</small></div><div class="dayc">'+
-          '<div class="dayh"><span>Day 3 · Tue, Jun 9 · Juneau</span><span class="w">'+sf('cloud')+'57° / 47°</span></div>'+
+        return '<div class="duo"><div class="half"><div class="dth">'+sf('chev-l')+'Alaska <small>· Jun 6 – 14</small></div><div class="dayc">'+
+          '<div class="dayh"><span>Day '+(TODAY+1)+' · Tue, Jun 9 · Juneau</span><span class="w">'+sf('cloud')+'57° / 47°</span></div>'+
           evs.map((e,i)=>ev(e,{past:i<NEXT&&e[0]!=='cruise',next:i===NEXT,attr:' role="button" tabindex="0" data-duo="'+e[1]+'" aria-label="Open '+e[1]+'"'+(e===pick?' aria-current="true"':'')})).join('')+'</div></div>'+
           '<div class="half"><div class="rd-h"><span class="k-'+pick[0]+'">'+sf(K[pick[0]])+kindName+'</span><span><button class="ed" data-note="In Plans, Edit opens this event’s form.">Edit</button>&nbsp;&nbsp;'+lu('x')+'</span></div><div class="rd-t">'+pick[1]+'</div>'+
           (state.dirs==='duo'?dirsDone(pick[1],'duo'):det.map(([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+'<button class="dirb" data-dirs="duo">Directions</button>')+'</div>'+
@@ -1605,9 +1648,9 @@ body{margin:0;background:#fff}
     callTick();
   }
   const cpStops=[
-    {home:true,ic:'bed',k:'stay',name:'Pike Place Hotel',line:'check-out Mon 10 AM',rows:[['Address','1400 1st Ave, Seattle'],['Check-out','Mon, Jun 8 · 10 AM'],['Phone','(206) 555-0142']],call:true},
+    {home:true,ic:'bed',k:'stay',name:'Pike Place Hotel',line:'check-out Sun 10 AM',rows:[['Address','1400 1st Ave, Seattle'],['Check-out','Sun, Jun 7 · 10 AM'],['Phone','(206) 555-0142']],call:true},
     {ic:'fork',k:'food',name:'Dinner on the waterfront',line:'Today 7 PM · 1301 Alaskan Way',rows:[['Address','1301 Alaskan Way, Seattle'],['When','Today · 7 PM']]},
-    {ic:'car',k:'transit',name:'Ride to Pier 91',line:'Tomorrow 10:30 AM · 2001 W Garfield St',rows:[['Drop-off','Pier 91, 2001 W Garfield St'],['When','Mon, Jun 8 · 10:30 AM']]}];
+    {ic:'car',k:'transit',name:'Ride to Pier 91',line:'Tomorrow 10:30 AM · 2001 W Garfield St',rows:[['Drop-off','Pier 91, 2001 W Garfield St'],['When','Sun, Jun 7 · 10:30 AM']]}];
   function cpRow(s,i){ return '<button class="cr" data-cp="'+i+'"><span class="k-'+s.k+'" style="display:contents">'+sf(s.ic)+'</span><span class="tx"><b>'+s.name+'</b><small>'+s.line+'</small></span>'+lu('chevron-right')+'</button>'; }
   const cpRoutes=[['Turn right','0.2 mi','1st Ave','6:44 PM','4 min','0.9 mi'],['Turn left','0.3 mi','Alaskan Way','6:46 PM','6 min','1.4 mi'],['Turn right','0.4 mi','Elliott Ave W','6:52 PM','12 min','3.8 mi']];
   let callTimer=null;
@@ -1637,7 +1680,7 @@ body{margin:0;background:#fff}
     const dock='<div class="dock"><span>6:40</span><div class="apps"><i style="background:#3a3a3c">'+sf('mappin')+'</i><i style="background:#3a3a3c">'+sf('music')+'</i><i style="background:url(assets/plans-icon.svg) center/cover"></i></div>'+sf('grid')+'</div>';
     if(state.cp==null){
       return '<div class="cp">'+dock+'<div class="main"><div class="bar">Alaska<button class="cpb" data-cp="0">Home base</button></div><div class="lst">'+
-        '<div class="sh">Home base</div>'+cpRow(cpStops[0],0)+'<div class="sh">Today · Sun, Jun 7</div>'+cpRow(cpStops[1],1)+'<div class="sh">Tomorrow · Mon, Jun 8</div>'+cpRow(cpStops[2],2)+'</div></div></div>';
+        '<div class="sh">Home base</div>'+cpRow(cpStops[0],0)+'<div class="sh">Today · Sat, Jun 6</div>'+cpRow(cpStops[1],1)+'<div class="sh">Tomorrow · Sun, Jun 7</div>'+cpRow(cpStops[2],2)+'</div></div></div>';
     }
     const s=cpStops[state.cp];
     if(state.cpMode==='maps') return '<div class="cp">'+dock.replace('<i style="background:#3a3a3c">'+sf('mappin'),'<i class="on" style="background:#30d158">'+sf('mappin'))+cpMap(state.cp)+'</div>';
@@ -1659,7 +1702,7 @@ body{margin:0;background:#fff}
     if(anchor){
       closeMenu();
       const href=anchor.getAttribute('href')||'';
-      if(href.startsWith('#p-')){ event.preventDefault(); find(href).scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'}); }
+      if(href.startsWith('#p-')){ event.preventDefault(); const to=find(href); to.tabIndex=-1; to.focus({preventScroll:true}); to.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'}); }
       return;
     }
     const button=event.target.closest('button,[data-duo],[data-todayopen]');
@@ -1668,10 +1711,12 @@ body{margin:0;background:#fff}
     closeMenu();
     const d=button.dataset;
     if('note' in d){ showNote(button); return; }
+    if('tip' in d){ showTip(button); return; }
+    const was=focusKey(button);
     if('pane' in d){ state.pane=d.pane; renderPhone(); flash(phone.querySelector('.body')); }
     else if('seg' in d){ state.seg=Number(d.seg); renderPhone(); }
-    else if('open' in d){ const n=Number(d.open); if(n!==state.day){ state.day=n; renderPhone(); renderFeature(); } }
-    else if('day' in d){ state.day=(state.day+Number(d.day)+days.length)%days.length; renderFeature(); if(state.pane==='trip'&&state.seg===0) renderPhone(); }
+    else if('open' in d){ state.fold={...state.fold,[d.open]:d.was!=='1'}; renderPhone(); renderFeature(); }
+    else if('day' in d){ state.fold={}; state.day=(state.day+Number(d.day)+days.length)%days.length; renderFeature(); if(state.pane==='trip'&&state.seg===0) renderPhone(); }
     else if('feature' in d){ state.feature=Number(d.feature); renderFeature(); }
     else if('device' in d){ state.device=Number(d.device); state.cpMode=null; state.dirs=null; renderDevice(); flash(device); }
     else if('dirs' in d){ state.dirs=d.dirs==='off'?null:d.dirs; renderPhone(); renderFeature(); renderDevice(); }
@@ -1683,7 +1728,8 @@ body{margin:0;background:#fff}
     else if('cpgo' in d){ state.cpMode=d.cpgo==='back'?null:d.cpgo; if(state.cpMode==='call') state.callAt=Date.now(); renderDevice(); }
     else {
       if('check' in d){ state[d.check]=toggleNum(state[d.check],Number(d.num)); done.add(d.check==='tasks'?'ftodo':'fpack'); }
-      if('alert' in d){ state.alerts=toggleNum(state.alerts,Number(d.alert)); done.add('freminders'); }
+      if('alert' in d){ state.alerts=toggleNum(state.alerts,Number(d.alert)); done.add('freminders'); renderPhone(); renderDevice(); }
+      if('tender' in d){ state.tender=!state.tender; days[4][4][0][2]=state.tender?'Last tender 4 PM':'All aboard 5:30 PM'; done.add('fcruise'); renderPhone(); renderDevice(); }
       if('pack' in d) state.packMode=Number(d.pack);
       if('sugg' in d){ const i=Number(d.sugg); if(!state.sugg.includes(i)){ state.sugg=[...state.sugg,i]; packing.push(suggestions[i][0]); } done.add('fpack'); }
       if('suggoff' in d) state.suggOff=true;
@@ -1699,19 +1745,39 @@ body{margin:0;background:#fff}
       if('early' in d){ state.early=!state.early; done.add('ftimeline'); }
       if('setup' in d){ state.setup=Number(d.setup); }
       if('qtwhere' in d){ state.qt={...state.qt,where:1}; }
-      if('qt' in d){ const g=d.qt,v=d.val; state.qt={...state.qt,[g]:state.qt[g]===v?null:v}; if(g==='when'&&v==='today') state.qt.stay=null; }
-      if('qtpreview' in d){ if(state.qt.where&&state.qt.when){ state.qt={...state.qt,step:1,removed:[]}; done.add('fquick'); } }
-      if('qtx' in d){ state.qt={...state.qt,removed:[...state.qt.removed,d.qtx]}; }
+      if('qt' in d){ const g=d.qt,v=d.val; state.qt={...state.qt,[g]:state.qt[g]===v?null:v}; const back=g==='how'?['go','back']:g==='stay'?['in','out']:[]; state.qt.removed=state.qt.removed.filter(x=>!back.includes(x)); if(g==='when'&&v==='today') state.qt.stay=null; }
+      if('qtpreview' in d){ if(state.qt.where&&state.qt.when){ state.qt={...state.qt,step:1}; done.add('fquick'); } }
+      if('qtx' in d){ state.qt={...state.qt,removed:[...state.qt.removed,...(d.qtx==='in'||d.qtx==='out'?['in','out']:[d.qtx])]}; }
+      if('qtuse' in d){ state.qt={...state.qt,used:[...(state.qt.used||[]),d.qtuse]}; }
       if('qtback' in d){ state.qt={...state.qt,step:0}; }
       if('qtadd' in d){ state.qt={...state.qt,step:2}; }
       if('qtreset' in d){ state.qt={where:0,when:null,how:null,stay:null,step:0,removed:[]}; }
-      if('dinner' in d){ state.dinner=d.dinner==='1'; renderShareDemo(); return; }
+      if('dinner' in d){ setDinner(d.dinner==='1'); settleFocus(was); return; }
       if('viewtl' in d){ state.importStep=3; }
       if('backdone' in d){ state.importStep=2; }
       renderFeature();
       if('check' in d||'sugg' in d||'bought' in d||'early' in d) renderPhone();
+      if(['qtpreview','qtadd','qtback','qtreset','doimport','viewtl','backdone','restart','answer'].some(k=>k in d)) keepInView();
     }
+    settleFocus(was);
   });
+  const boxes=['.hl-panel','.device-drawing','#ph','#share-demo'];
+  function focusKey(b){
+    const box=boxes.find(x=>b.closest(x)); if(!box) return null;
+    const pairs=[...b.attributes].filter(a=>a.name.startsWith('data-')&&a.name!=='data-was').map(a=>'['+a.name+'="'+CSS.escape(a.value)+'"]').join('');
+    return {box,pairs};
+  }
+  function settleFocus(was){
+    if(!was||(document.activeElement&&document.activeElement!==document.body)) return;
+    const box=find(was.box), t=box.querySelector(was.pairs)||box.querySelector('.done,.q,.qtt')||box;
+    if(!t.matches('button,a')) t.tabIndex=-1;
+    t.focus({preventScroll:true});
+  }
+  function keepInView(){
+    const r=find('.hl-panel').getBoundingClientRect(), top=find('.lnav').getBoundingClientRect().height+12;
+    if(r.top>=top-4&&r.top<innerHeight*.5) return;
+    scrollTo({top:scrollY+r.top-top,behavior:'instant'});
+  }
   root.addEventListener('pointerdown',clearRipple);
   root.addEventListener('click',settle);
   root.addEventListener('keydown',event=>{
@@ -1730,7 +1796,7 @@ body{margin:0;background:#fff}
       '<div class="sd-sep">Copies</div>'+
       row(sf('doc'),'PDF you sent','Exported Jun 2','6 PM',' old',state.dinner?'still the copy':'')+
       row(sf('calendar'),'Calendar file','Exported Jun 2','6 PM',' old',state.dinner?'still the copy':'')+
-      (state.dinner?'<button class="sd-btn ghost" data-dinner="0">Reset</button><p class="sd-note">Calendars update from your iPhone, usually within a minute or two.</p>':'<button class="sd-btn" data-dinner="1">Move dinner to 7:30 PM</button>');
+      (state.dinner?'<button class="sd-btn ghost" data-dinner="0">Reset</button><p class="sd-note">The shared calendar updates from your iPhone. How soon Sam sees it depends on his calendar app.</p>':'<button class="sd-btn" data-dinner="1">Move dinner to 7:30 PM</button>');
   }
   render(); renderShareDemo(); settle();
 })();
