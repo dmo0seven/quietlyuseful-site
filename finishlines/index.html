@@ -25,9 +25,9 @@
 <nav aria-label="Finish Lines" class="main-nav">
  <div class="wrap nav-in">
  <a class="brand" href="#top"><span class="icon"></span>Finish Lines</a>
- <div id="links"><a href="#tour">The app</a><a href="#places">50 States</a><a href="#share">Sharing</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
- <span class="soon">Coming soon</span>
  <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span><span></span></button>
+ <div id="links"><a href="#tour">The app</a><a href="#history">Your history</a><a href="#places">50 States</a><a href="#share">Sharing</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
+ <span class="soon">Coming soon</span>
  </div>
 </nav>
 <main>
@@ -50,30 +50,44 @@
  <div class="center"><h2>The stories behind your times<span>.</span></h2>
  <p class="intro">That first half marathon. The year you broke two hours. The race you keep going back to.</p></div>
  <div class="tour-body">
- <div class="devices"><button data-zoom class="phone big" aria-label="Enlarge this app preview"><img loading="lazy" id="preview" src="assets/upcoming-race-detail.webp" alt="Upcoming race with a route from Detroit to Windsor and back."></button><button id="enlarge">Enlarge screen</button></div>
+ <div class="devices"><button data-zoom class="phone big" aria-label="Enlarge this app preview"><img loading="lazy" id="preview" src="assets/your-appearances.webp" alt="Four finishes at the same race, with a fastest time of 1:57:54."></button><button id="enlarge">Enlarge screen</button></div>
  <div class="tour-copy">
  <div class="tour-options" role="group" aria-label="Choose a feature">
- <button aria-pressed="true"><b><i>From the start line</i><em>Race day</em></b><span>Count down to race day and save the whole route. The River Crossing Half starts in Detroit, crosses into Windsor, Canada, and finishes back in Detroit.</span></button>
- <button aria-pressed="false"><b><i>Back on the same course</i><em>Repeat races</em></b><span>Four starts on the same course. From 2:14:07 to 1:57:54. Line up your finishes year by year and find the day you broke two hours.</span></button>
+ <button aria-pressed="true"><b><i>The year you broke two hours</i><em>Repeat races</em></b><span>Four River Crossing Halfs, from 2:14:07 in 2022 to 1:57:54 in 2025. Line them up to see how each finish compares and which year you broke two hours.</span></button>
  <button aria-pressed="false"><b><i>Your race passport</i><em>Passport</em></b><span>Collect a stamp for every country you’ve raced in. Each one takes you back to the year you first raced there and the events that followed.</span></button>
  <button aria-pressed="false"><b><i>A year in review</i><em>Year in review</em></b><span>Look back at the miles, the places and the longest race of the year. Open any result to see how that day went.</span></button>
  <button aria-pressed="false"><b><i>Collections of your own</i><em>Collections</em></b><span>Make a collection of firsts. Your first marathon, your first race abroad, the first time you broke a goal you’d chased for years.</span></button>
+ <button aria-pressed="false"><b><i>From the start line</i><em>Race day</em></b><span>Count down to race day, and save where you start, cross the border and finish. The River Crossing Half leaves Detroit, runs through Windsor, Canada, and comes back to Detroit.</span></button>
  </div>
  </div>
+ </div>
+</section>
+<section id="history" class="wrap block history">
+ <div class="sport-wrap">
+ <div class="history-copy">
+ <h2>Bring your history<span>.</span></h2>
+ <p class="intro">Start with your last race, or bring in the spreadsheet you’ve kept for years.</p>
+ <ul>
+ <li><h3>One race at a time</h3><p>Add your latest finish first. Fill in the older ones whenever you like.</p></li>
+ <li><h3>From a spreadsheet</h3><p>Import a CSV with a date, a name and a distance for each race. Check every row and fix what’s unclear before anything is saved.</p>
+ <table><caption>Sample spreadsheet with fictional races</caption><thead><tr><th scope="col">Date</th><th scope="col">Race</th><th scope="col">Distance (Miles)</th></tr></thead><tbody><tr><td>2019-07-04</td><td>Beacon Pier Mile</td><td>1</td></tr><tr><td>2022-10-09</td><td>River Crossing Half</td><td>13.1</td></tr><tr><td>2023-04-22</td><td>Old Depot 5K</td><td>3.1</td></tr></tbody></table></li>
+ <li><h3>From a backup</h3><p>Already use Finish Lines? Restore your races, notes and collections from a full backup.</p></li>
+ </ul>
+ </div>
+ <button class="phone sport-phone" data-zoom aria-label="Enlarge the first launch screen"><img loading="lazy" src="assets/first-race.webp" alt="An empty archive with bib 001 and buttons to add a race, import a spreadsheet or restore from a backup."></button>
  </div>
 </section>
 <section id="places" class="band">
  <div class="wrap block">
  <div class="center"><p class="eyebrow">The 50 States challenge</p><h2>Where have you raced<span>?</span></h2>
- <p class="intro">Pick a gold state to see races from this sample collection. If you’ve raced there more than once, choose the finish that represents it.</p></div>
+ <p class="intro">Pick a gold state to see races from this sample collection. In the app, you can count any distance or choose one, then pick the race that represents each state.</p></div>
  <div class="map-layout">
  <div class="map-box">
  <div class="map" id="map" role="group" aria-label="Choose a state. Gold states have races."></div>
  <div class="keys"><span>22 raced</span><span>28 to go</span><button id="view-list">View as list</button></div>
  </div>
  <div class="state-copy"><div class="states-count"><strong>22</strong> of 50 states</div><div class="progress"><i></i></div>
- <div aria-live="polite"><h3 id="state-title">Michigan</h3><p id="state-hint"></p></div><div id="state-races"></div>
- <button type="button" id="undo" hidden>Undo selection</button>
+ <div class="state-head"><h3 id="state-title" aria-live="polite">Michigan</h3><button type="button" id="undo" aria-label="Undo selection" hidden>Undo</button></div><p id="state-hint" aria-live="polite"></p><div id="state-races"></div>
  </div>
  </div>
  </div>
@@ -101,7 +115,7 @@
 <section class="wrap block privacy center" id="privacy">
  <svg width="52" height="56" viewBox="0 0 52 56" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="9" y="23" width="34" height="28" rx="7"/><path d="M15 23v-8a11 11 0 0 1 22 0v8M26 35v5"/></svg>
  <h2>Your races are yours<span>.</span></h2>
- <p class="intro">Finish Lines keeps your history on your iPhone and, if you choose, in your own iCloud account. There’s no Finish Lines account to create, no advertising and no tracking.</p>
+ <p class="intro">Finish Lines keeps your history on your iPhone and, if you choose, in your own iCloud account. There’s no Finish Lines account to create, no advertising and no tracking. Export a spreadsheet to read anywhere, or keep a full backup to restore in Finish Lines.</p>
  <a class="textlink" href="https://quietlyuseful.com/finishlines/privacy/">Read the privacy policy</a>
 </section>
 <section class="band" id="faq"><div class="wrap block faq">

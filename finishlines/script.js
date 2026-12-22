@@ -3,7 +3,7 @@ const el=id=>document.getElementById(id), all=s=>Array.from(document.querySelect
 function nav(open){
  el('menu').setAttribute('aria-expanded',String(open));el('links').classList.toggle('open',open)
 }
-el('menu').onclick=()=>nav(!el('links').classList.contains('open'));
+el('menu').onclick=e=>{const open=!el('links').classList.contains('open');nav(open);if(open&&e.detail===0)el('links').firstElementChild.focus()};
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))nav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('links').classList.contains('open')){nav(false);el('menu').focus()}});
 const dialog=document.querySelector('dialog');
@@ -29,11 +29,11 @@ function showPhone(i){
 switcher('.mobile-views',showPhone);
 matchMedia('(max-width:620px)').addEventListener('change',()=>document.querySelector('.mobile-views button').click());
 const features=[
- ['upcoming-race-detail','Upcoming race with a route from Detroit to Windsor and back.'],
- ['your-appearances','Four finishes on the same course with a fastest time of 1:57:54.'],
+ ['your-appearances','Four finishes at the same race, with a fastest time of 1:57:54.'],
  ['race-passport','A passport with stamps for the United States, Mexico, Canada and United Kingdom.'],
  ['year-in-review','The 2021 review with 14 starts, 146 miles and the longest race.'],
- ['personal-collection','A personal collection called Firsts with three races.']
+ ['personal-collection','A personal collection called Firsts with three races.'],
+ ['upcoming-race-detail','Upcoming race that starts in Detroit, runs through Windsor and finishes in Detroit.']
 ];
 const options=document.querySelector('.tour-options');
 function fit(){
