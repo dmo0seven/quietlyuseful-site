@@ -5,6 +5,7 @@ function nav(open){
 }
 el('menu').onclick=e=>{const open=!el('links').classList.contains('open');nav(open);if(open&&e.detail===0)el('links').firstElementChild.focus()};
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))nav(false)});
+document.addEventListener('focusin',e=>{if(!e.target.closest('#menu,#links'))nav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('links').classList.contains('open')){nav(false);el('menu').focus()}});
 const dialog=document.querySelector('dialog');
 all('[data-zoom]').forEach(button=>button.onclick=()=>{
