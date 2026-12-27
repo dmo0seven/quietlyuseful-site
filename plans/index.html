@@ -877,6 +877,21 @@ body{margin:0;background:#fff}
 #plans-alaska .qset{margin-left:auto;font-size:12px;color:var(--a-sub);white-space:nowrap}
 #plans-alaska .qset.on{color:var(--a-ink);font-weight:600;font-size:13px}
 #plans-alaska button.qadd{cursor:pointer}
+#plans-alaska .qans{display:flex;width:100%;justify-content:space-between;gap:14px;align-items:baseline;text-align:left;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;color:#fff;cursor:pointer}
+#plans-alaska .qans span{color:var(--a-sub);flex:none}
+#plans-alaska .qans b{font-weight:600;text-align:right}
+#plans-alaska .qrest{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:12px;color:var(--a-sub)}
+#plans-alaska .qrest:before,#plans-alaska .qrest:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
+#plans-alaska .qday{font-size:13px;font-weight:650;color:var(--a-sub);margin:12px 2px 6px}
+#plans-alaska .qcard{display:flex;gap:10px;align-items:flex-start;background:var(--a-card);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+#plans-alaska .qcard .ic{margin-top:2px;flex:none}
+#plans-alaska .qcard .tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+#plans-alaska .qcard .tx b{font-size:15px}
+#plans-alaska .qcard small{font-size:12.5px;color:var(--a-sub)}
+#plans-alaska .qcard small.on{color:var(--a-ink);font-weight:600}
+#plans-alaska .quse{border:1px solid #6fa8ff;background:rgba(111,168,255,.14);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;color:#fff;margin:7px 0 2px;cursor:pointer}
+#plans-alaska .qrem{color:#c8d2ea;font-size:13px;font-weight:600;padding:7px 0 3px;cursor:pointer}
+#plans-alaska .qminis.one{grid-template-columns:minmax(0,1fr)}
 #plans-alaska .demo-note{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);font-size:14px;font-weight:600;text-align:center;margin:12px 0 0}
 #plans-alaska .navr button{display:inline-grid;place-items:center;color:inherit;padding:0}
 #plans-alaska button.yrow,#plans-alaska button.lcard{width:100%;text-align:left}
@@ -1508,21 +1523,32 @@ body{margin:0;background:#fff}
     if(q.step===2) return '<div class="done">'+sf('checked')+'<div><b>Chicago is in Plans</b><small>In the app it opens as an ordinary trip, ready to grow: add dinner, a show, the flight details.</small></div></div><button class="skipq" data-qtreset="1">Start over</button>';
     if(q.step===1){
       const [dates,len]=QT_WHEN[q.when], days=QT_DAYS[q.when], rows=qtRows();
-      const day=(d,i)=>{ const list=rows[i].filter(r=>!q.removed.includes(r[0]));
-        return '<div class="dayc"><div class="dayh"><span>'+(days.length>1?'Day '+(i+1)+' · ':'')+d+(i===0?' · Chicago':'')+'</span></div>'+
-          (list.length?list.map(([id,k,ic,t,chip])=>'<div class="ev qrow"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span><div class="tx"><b>'+t+'</b></div>'+(/^\d/.test(chip)&&!(q.used||[]).includes(id)?'<button class="qadd" data-qtuse="'+id+'">Use '+chip+'</button>':chip?'<span class="qset'+(/^\d/.test(chip)?' on':'')+'">'+chip+'</span>':'')+'<button class="qx" data-qtx="'+id+'" aria-label="Remove '+t+'">×</button></div>').join(''):'<div class="qfree">'+(i===0||i===days.length-1?'Nothing yet. Add plans now or later.':'A free day. Add plans now or later.')+'</div>')+'</div>'; };
-      const pack=q.removed.includes('pack')?'':'<div class="qmini"><b>'+(q.when==='today'?'Day out':'Weekend away')+'</b><small>Packing list, '+(q.when==='today'?7:18)+' items</small><button class="qx" data-qtx="pack" aria-label="Remove the packing list">×</button></div>';
-      const hb=q.when!=='today'&&q.stay==='hotel'&&!q.removed.includes('in')?'<div class="qmini"><b>Home base</b><small>The Langham</small></div>':'';
-      return '<div class="qtt">Chicago</div><div class="qsub">'+dates+' · '+len+'</div>'+days.map(day).join('')+
-        ((pack||hb)?'<div class="qminis">'+pack+hb+'</div>':'')+
+      const used=(q.used||[]).includes('stay'), shown=rows.map(l=>l.filter(r=>!q.removed.includes(r[0])));
+      const n=shown.flat().filter(r=>r[0]!=='out').length;
+      const line=([id,k,ic,t,chip])=>{ const stay=k==='stay', hotel=/^\d/.test(chip);
+        return '<div class="qcard"><span class="k-'+k+'" style="display:contents">'+sf(ic)+'</span><div class="tx"><b>'+t+'</b>'+
+          (hotel?(used?'<small class="on">'+chip+'</small>':'<small>Time not set</small>'+(id==='in'?'<button class="quse" data-qtuse="stay">Use 3 PM and 11 AM</button>':'')):chip?'<small>'+chip+'</small>':'')+
+          (stay?'<button class="qrem" data-qtx="'+id+'">Remove stay</button>':'')+'</div>'+
+          (stay?'':'<button class="qx" data-qtx="'+id+'" aria-label="Remove '+t+'">×</button>')+'</div>'; };
+      const day=(d,i)=>'<div class="qday">'+'Day '+(i+1)+' · '+d+(i===0?' · Chicago':'')+'</div>'+(shown[i].length?shown[i].map(line).join(''):'<div class="qfree">A free day. Add plans now or later.</div>');
+      const pack=q.removed.includes('pack')?'':'<div class="qcard"><span class="k-activity" style="display:contents">'+sf('suitcase')+'</span><div class="tx"><b>'+(q.when==='today'?'Day out':'Weekend away')+'</b><small>Packing list, '+(q.when==='today'?7:18)+' items</small></div><button class="qx" data-qtx="pack" aria-label="Remove the packing list">×</button></div>';
+      const hb=q.when!=='today'&&q.stay==='hotel'&&!q.removed.includes('in')?'<div class="qmini"><b>Home base</b><small>The Langham, 2 nights</small></div>':'';
+      const none=!n&&days.length>1;
+      return '<div class="qtt">Chicago</div><div class="qsub">'+dates+' · '+len+(n?'<br>'+n+(n===1?' plan':' plans'):'')+'</div>'+pack+
+        (none?'<div class="qfree">Your dates are ready. Add plans now or later.</div>':days.map(day).join(''))+
+        (hb?'<div class="qminis one">'+hb+'</div>':'')+
         '<div class="qfreeline"><b>Your first trip is free.</b> Delete it before it starts or within 7 days of creating it to get your free trip back.</div>'+
         '<button class="cta" data-qtadd="1">Add to Plans</button><button class="skipq" data-qtback="1">Back</button>';
     }
     const ready=q.where&&q.when;
-    return '<div class="qlab">Where are you going?</div><button class="qfield" data-qtwhere="1">'+(q.where?'Chicago, IL':'<span class="ph">Choose a city</span>')+'</button>'+
-      '<div class="qlab">When?</div><div class="qchips">'+qchip('when','today','Today')+qchip('when','wk','This weekend')+qchip('when','nw','Next weekend')+'</div>'+
-      '<div class="qlab">Getting there <i>Optional</i></div><div class="qchips">'+qchip('how','drive','Drive')+qchip('how','fly','Fly')+qchip('how','train','Train')+'</div>'+
-      (q.when==='today'?'':'<div class="qlab">Staying <i>Optional</i></div><div class="qchips">'+qchip('stay','hotel','The Langham')+qchip('stay','friends','Friends or family')+'</div>')+
+    const row=(g,k,v)=>'<button class="qans" data-qtopen="'+g+'"><span>'+k+'</span><b>'+v+'</b></button>';
+    const ask=g=>q.open===g||!q[g];
+    const how={drive:'Drive',fly:'Fly',train:'Train'}[q.how], stay={hotel:'The Langham',friends:'Friends or family'}[q.stay];
+    return (ask('where')?'<div class="qlab">Where are you going?</div><button class="qfield" data-qtwhere="1">'+(q.where?'Chicago, IL':'<span class="ph">Choose a city</span>')+'</button>':row('where','Where are you going?','Chicago, IL'))+
+      (ask('when')?'<div class="qlab">When?</div><div class="qchips">'+qchip('when','today','Today')+qchip('when','wk','This weekend')+qchip('when','nw','Next weekend')+'</div>':row('when','When',QT_WHEN[q.when][0]+(q.when==='today'?'':' · '+QT_WHEN[q.when][1])))+
+      '<div class="qrest"><span>The rest is optional</span></div>'+
+      (ask('how')?'<div class="qlab">How are you getting there?</div><div class="qchips">'+qchip('how','drive','Drive')+qchip('how','fly','Fly')+qchip('how','train','Train')+'</div>':row('how','Travel',how+(q.when==='today'?'':' · Round trip')))+
+      (q.when==='today'?'':ask('stay')?'<div class="qlab">Where are you staying?</div><div class="qchips">'+qchip('stay','hotel','The Langham')+qchip('stay','friends','Friends or family')+'</div>':row('stay','Stay',stay))+
       '<button class="cta" data-qtpreview="1"'+(ready?'':' disabled')+'>Preview trip</button>';
   }
   function renderSetup(){
@@ -1768,9 +1794,10 @@ body{margin:0;background:#fff}
       if('doimport' in d){ doImport(); state.importStep=2; renderPhone(); renderDevice(); }
       if('early' in d){ state.early=!state.early; done.add('ftimeline'); }
       if('setup' in d){ state.setup=Number(d.setup); }
-      if('qtwhere' in d){ state.qt={...state.qt,where:1}; }
-      if('qt' in d){ const g=d.qt,v=d.val; state.qt={...state.qt,[g]:state.qt[g]===v?null:v}; const back=g==='how'?['go','back']:g==='stay'?['in','out']:[]; state.qt.removed=state.qt.removed.filter(x=>!back.includes(x)); if(g==='when'&&v==='today') state.qt.stay=null; }
-      if('qtpreview' in d){ if(state.qt.where&&state.qt.when){ state.qt={...state.qt,step:1}; done.add('fquick'); } }
+      if('qtwhere' in d){ state.qt={...state.qt,where:1,open:null}; }
+      if('qtopen' in d){ state.qt={...state.qt,open:d.qtopen}; }
+      if('qt' in d){ const g=d.qt,v=d.val; state.qt={...state.qt,open:null,[g]:state.qt[g]===v&&g!=='when'?null:v}; if(g==='stay') state.qt.used=[]; const back=g==='how'?['go','back']:g==='stay'?['in','out']:[]; state.qt.removed=state.qt.removed.filter(x=>!back.includes(x)); if(g==='when'&&v==='today') state.qt.stay=null; }
+      if('qtpreview' in d){ if(state.qt.where&&state.qt.when){ state.qt={...state.qt,step:1,open:null}; done.add('fquick'); } }
       if('qtx' in d){ state.qt={...state.qt,removed:[...state.qt.removed,...(d.qtx==='in'||d.qtx==='out'?['in','out']:[d.qtx])]}; }
       if('qtuse' in d){ state.qt={...state.qt,used:[...(state.qt.used||[]),d.qtuse]}; }
       if('qtback' in d){ state.qt={...state.qt,step:0}; }
@@ -1793,7 +1820,11 @@ body{margin:0;background:#fff}
   }
   function settleFocus(was){
     if(!was||(document.activeElement&&document.activeElement!==document.body)) return;
-    const box=find(was.box), t=box.querySelector(was.pairs)||box.querySelector('.done,.q,.qtt')||box;
+    const box=find(was.box);
+    // A question of New trip folds to one row, or opens again: focus stays on it.
+    const m=was.pairs.match(/data-qt(open)?="(\w+)"/), g=was.pairs.includes('data-qtwhere')?'where':m&&m[2];
+    const fold=g?(m&&m[1]?(g==='where'?'[data-qtwhere]':'[data-qt="'+g+'"]'):'[data-qtopen="'+g+'"]'):null;
+    const t=box.querySelector(was.pairs)||(fold&&box.querySelector(fold))||box.querySelector('.done,.q,.qtt')||box;
     if(!t.matches('button,a')) t.tabIndex=-1;
     t.focus({preventScroll:true});
   }
