@@ -817,7 +817,16 @@ body{margin:0;background:#fff}
 #plans-alaska .rd-h span{display:flex;align-items:center;gap:.35em}
 #plans-alaska .rd-h .ic{width:1.1em;height:1.1em}
 #plans-alaska .rd-h .ed{font-weight:600;color:#8fb4ff}
-#plans-alaska .rd-t{font-size:1.55em;font-weight:700;margin-bottom:.5em;letter-spacing:-.015em}
+#plans-alaska .rd-t{font-size:1.55em;font-weight:700;margin-bottom:.2em;letter-spacing:-.015em}
+#plans-alaska .rd-h .dx{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:rgba(255,255,255,.12);color:inherit;position:relative}
+#plans-alaska .rd-h .dx::after{content:"";position:absolute;inset:-9px}
+#plans-alaska .rd-p{color:var(--a-sub);font-size:.95em;margin-bottom:.8em}
+#plans-alaska .rd-c{background:rgba(255,255,255,.06);border-radius:.8em;padding:.15em .85em;margin-bottom:.5em}
+#plans-alaska .rd-c .kv:first-child{border-top:0}
+#plans-alaska .rd-c button.rd-d{display:flex;align-items:center;gap:.45em;width:100%;min-height:44px;border-top:1px solid var(--a-sep);color:var(--k);font-weight:600;font-size:.95em}
+#plans-alaska .rd-c .rd-d .ic{width:1.1em;height:1.1em}
+#plans-alaska .duo .rd-c button.rd-d{min-height:0;padding:.6em 0;position:relative}
+#plans-alaska .duo .rd-c .rd-d::after{content:"";position:absolute;inset:-8px 0}
 #plans-alaska .kv{display:flex;justify-content:space-between;gap:.6em;padding:.5em 0;border-top:1px solid var(--a-sep);font-size:.95em}
 #plans-alaska .kv span:first-child{color:var(--a-sub)}
 #plans-alaska .kv span:last-child{text-align:right}
@@ -1274,14 +1283,18 @@ body{margin:0;background:#fff}
     const w=find('#hw-dinner'); if(w) w.textContent=t;
     renderPhone(); renderFeature(); renderDevice(); renderShareDemo();
   }
+  function planSheet(e,where,close){
+    const [kind,,note]=DET[e[1]]||['Plan',[]], rows=rowsOf(e[1]), kv=([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>';
+    const at=rows.find(([k])=>k==='Where'||k==='Port'), when=rows.filter(([k])=>k!=='Where'&&k!=='Port'&&k!=='Remind me'), rest=rows.filter(([k])=>k==='Remind me');
+    return '<div class="rd-h"><span class="k-'+e[0]+'">'+sf(K[e[0]])+kind+'</span>'+close+'</div><div class="rd-t">'+e[1]+'</div>'+
+      (at?'<div class="rd-p">'+at[1]+'</div>':'')+
+      '<div class="rd-c">'+when.map(kv).join('')+(e[0]==='cruise'||(at&&/deck/.test(at[1]))?'':'<button class="rd-d k-'+e[0]+'" data-dirs="'+where+'">'+sf('mappin')+'Directions</button>')+'</div>'+
+      (note?kv(['Notes',note]):'')+rest.map(kv).join('');
+  }
   function todayDetail(name){
     const e=days[TODAY][4].find(x=>x[1]===name)||days[TODAY][4][NEXT];
-    const [kind,,note]=DET[e[1]]||['Plan',[]], rows=rowsOf(e[1]);
     if(state.dirs==='today') return dirsDone(e[1],'today');
-    return '<button class="tback" data-todayopen="back">'+sf('chev-l')+'Today</button>'+
-      '<div class="rd-h"><span class="k-'+e[0]+'">'+sf(K[e[0]])+kind+'</span></div><div class="rd-t">'+e[1]+'</div>'+
-      rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+
-      (note?'<div class="kv"><span>Notes</span><span>'+note+'</span></div>':'')+(e[0]==='cruise'?'':'<button class="dirb" data-dirs="today">Directions</button>');
+    return planSheet(e,'today','<button class="dx" data-todayopen="back" aria-label="Close and show Today">'+lu('x')+'</button>');
   }
   function placeOf(name){ const r=(DET[name]||['',[]])[1].find(([k])=>k==='Where'||k==='Port'); return r?r[1]:name; }
   function dirsDone(name,where){
@@ -1679,14 +1692,12 @@ body{margin:0;background:#fff}
       ()=>carPlay(),
       ()=>'<div class="siri"><span class="orb"></span><div class="ask">“What’s next in Plans?”</div><div class="ans">Next is Whale watching today at 9:30 AM.</div><div class="ask">“When’s all aboard in Plans?”</div><div class="ans">All aboard is 4:30 PM ship’s time, in Juneau.</div></div>',
       ()=>{
-        const pick=d3.find(e=>e[1]===state.duo), det=pick?rowsOf(pick[1]):[];
-        const kindName=pick&&({cruise:'Port day',activity:'Activity',food:'Food and drink',flight:'Flight',stay:'Stay',transit:'Transit'}[pick[0]]||'Plan');
+        const pick=d3.find(e=>e[1]===state.duo);
         const x='<button class="dx" data-duo="" aria-label="Close and show the rest of the day">'+lu('x')+'</button>';
         return '<div class="duo"><div class="half"><div class="dnav" aria-hidden="true">'+sf('chev-l')+'<span class="dseg"><i>Timeline</i><i class="on">Today</i></span>'+sf('ellipsis')+'</div>'+
           '<div class="tt"><h4>Alaska</h4>'+nowWeather()+'</div><p>Juneau · Tue, Jun 9 · Day 4</p>'+nextCard('duo')+'</div>'+
           '<div class="half">'+(state.dirs==='duo'?dirsDone(pick?pick[1]:'Whale watching','duo'):!pick?laterList('duo'):
-          '<div class="rd-h"><span class="k-'+pick[0]+'">'+sf(K[pick[0]])+kindName+'</span><span><button class="ed" data-note="In Plans, Edit opens this event’s form.">Edit</button>&nbsp;&nbsp;'+x+'</span></div><div class="rd-t">'+pick[1]+'</div>'+
-          det.map(([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>').join('')+(pick[0]==='cruise'?'':'<button class="dirb" data-dirs="duo">Directions</button>'))+'</div>'+
+          planSheet(pick,'duo','<span><button class="ed" data-note="In Plans, Edit opens this event’s form.">Edit</button>&nbsp;'+x+'</span>'))+'</div>'+
           '<div class="col"><span>8:50</span><div class="tb">'+sf('house','on')+sf('todo')+sf('suitcase')+sf('person')+'</div></div></div>';
       }
     ];
