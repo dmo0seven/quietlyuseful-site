@@ -830,6 +830,11 @@ body{margin:0;background:#fff}
 #plans-alaska .kv{display:flex;justify-content:space-between;gap:.6em;padding:.5em 0;border-top:1px solid var(--a-sep);font-size:.95em}
 #plans-alaska .kv span:first-child{color:var(--a-sub)}
 #plans-alaska .kv span:last-child{text-align:right}
+#plans-alaska .rd-b{border-top:1px solid var(--a-sep);margin-top:.1em;padding-top:.7em;font-size:.95em;line-height:1.35}
+#plans-alaska .rd-b b{display:block;font-weight:600;margin-bottom:.35em}
+#plans-alaska .rd-b div{margin-bottom:.45em}
+#plans-alaska .rd-b span{display:block}
+#plans-alaska .rd-b small{display:block;color:var(--a-sub);font-size:.92em}
 #plans-alaska .dirb{display:inline-block;margin-top:.7em;background:#232c48;border-radius:.6em;padding:.4em .8em;font-weight:600;font-size:.9em}
 
 @media(max-width:730px){
@@ -1185,19 +1190,20 @@ body{margin:0;background:#fff}
   const days = [
     ['Sat, Jun 6','Seattle','58° / 49°','cloudsun',[
       ['flight','Flight to Seattle','DTW → SEA','k','7:05 AM','Lands 9:05 AM'],
-      ['transit','Ride to the hotel','SeaTac Airport','sub','10:15 AM',''],
+      ['transit','Cedar Car Rental','Pick-up','k','10:15 AM',''],
       ['stay','Pike Place Hotel','Check-in','k','3 PM',''],
       ['food','Dinner on the waterfront','','','7 PM','']]],
     ['Sun, Jun 7','Seattle','61° / 50°','cloudsun',[
       ['stay','Pike Place Hotel','Check-out','k','10 AM',''],
-      ['transit','Ride to Pier 91','','','10:30 AM',''],
-      ['cruise','Seattle','Board · Sails 4 PM','k','11:30 AM','']]],
+      ['transit','Cedar Car Rental','Return','k','11:30 AM',''],
+      ['transit','Ride to Pier 91','','','12 PM',''],
+      ['cruise','Seattle','Board · Sails 4 PM','k','12:30 PM','']]],
     ['Mon, Jun 8','Sea day','55° / 47°','cloud',[
       ['cruise','Sea day','','', '',''],
       ['activity','Book club','Library','sub','2 PM','']]],
     ['Tue, Jun 9','Juneau','57° / 47°','cloud',[
       ['cruise','Juneau','All aboard 4:30 PM','gold','8 AM',''],
-      ['activity','Whale watching','Statter Harbor','sub','9:30 AM',''],
+      ['activity','Whale watching','Statter Harbor','sub','9:30 AM','– 12 PM'],
       ['food','Dinner on board','Dining room','sub','6 PM','']]],
     ['Wed, Jun 10','Skagway','60° / 46°','cloudsun',[
       ['cruise','Skagway','Last tender 4 PM','gold','7 AM',''],
@@ -1222,7 +1228,7 @@ body{margin:0;background:#fff}
   const features = [
     ['plus','Trip setup','Start with where and when, and Plans sketches the rest: travel there and back, your stay, Home base and a packing list.'],
     ['route','One timeline','Every day in order, each time on its own clock, and each day’s forecast from Apple Weather as the trip gets close. Days fold away once they’re behind you.'],
-    ['sun','Today at a glance','What’s next and when, tonight’s Home base, and the day’s weather.'],
+    ['sun','Today at a glance','What’s next and when, tonight’s Home base, and the day’s weather. Open a plan to see the free time before and after it.'],
     ['ship','Cruise days','Port days, sea days and scenic cruising, all on the ship’s clock. The ship sails at six. The last boat back leaves at four. Plans reminds you about four.'],
     ['bell-ring','Reminders','A morning briefing with the day’s deadline, plans and weather, a nudge when it’s time to leave, and an all-aboard reminder on the ship’s clock.'],
     ['list-checks','Packing','Start from a packing template and tick things off. Plans suggests what the forecast calls for, and Repack makes room for what you bought.'],
@@ -1232,7 +1238,7 @@ body{margin:0;background:#fff}
   const FEAT=['setup','timeline','today','cruise','reminders','pack','todo','import'];
   const glyphs=[['plus','#ff9a66','#4a2a18'],['calendar','#6fa8ff','#1d3558'],['sun','#f2c24b','#4a3a12'],['ferry','#5ba8e8','#173a55'],['bell','#f2c24b','#4a3a12'],['suitcase','#ee80b0','#4a2238'],['todo','#4fcf80','#173d2b'],['calendar','#a79df3','#2b2f63']];
   const deviceText = [
-    ['Live Activities','Time you can see.','A flight-day or all-aboard countdown on your Lock Screen. Out whale watching in Juneau? It shows when you need to be back on board, on the ship’s clock. Tap a time to see how it changes.'],
+    ['Live Activities','Time you can see.','A flight-day or all-aboard countdown on your Lock Screen. Ashore in Juneau? It shows when you need to be back on board, on the ship’s clock. Tap a time to see how it changes.'],
     ['Apple Watch','A glance on the pier.','The next stop, the all-aboard time and the rest of the trip, on your wrist.'],
     ['Widgets','The plan at a glance.','Today’s plans on your Home Screen, and the next one on your Lock Screen.'],
     ['CarPlay','Straight to the next stop.','Today’s stops and Home base, with directions, and a call to your hotel when its number is saved. Notes and booking numbers stay off the car display.'],
@@ -1272,7 +1278,7 @@ body{margin:0;background:#fff}
   function timelineBody(d){
     return earlierBtn(d)+(state.early?[...Array(d).keys()].map(k=>dayCard(k,false)).join(''):'')+[0,1,2].filter(k=>d+k<days.length).map(k=>dayCard(d+k,true)).join('');
   }
-  const DET={'Juneau':['Port day',[['Arrives','8 AM'],['All aboard','4:30 PM ship’s time'],['Port','Juneau, Alaska']]],'Whale watching':['Activity',[['When','Tue, Jun 9 · 9:30 AM'],['Where','Statter Harbor'],['Remind me','20 min before']],'Bring layers and binoculars.'],'Mendenhall Glacier tour':['Activity',[['When','Tue, Jun 9 · 1 PM – 3:30 PM'],['Where','Mendenhall Glacier'],['Remind me','Off']]],'Dinner on board':['Food and drink',[['When','Tue, Jun 9 · 6 PM'],['Where','Dining room, deck 5'],['Remind me','Off']]]};
+  const DET={'Juneau':['Port day',[['Arrives','8 AM'],['All aboard','4:30 PM ship’s time'],['Port','Juneau, Alaska']]],'Whale watching':['Activity',[['When','Tue, Jun 9 · 9:30 AM –⁠ 12 PM'],['Where','Statter Harbor'],['Remind me','20 min before']],'Bring layers and binoculars.'],'Mendenhall Glacier tour':['Activity',[['When','Tue, Jun 9 · 1 PM – 3:30 PM'],['Where','Mendenhall Glacier'],['Remind me','Off']]],'Dinner on board':['Food and drink',[['When','Tue, Jun 9 · 6 PM'],['Where','Dining room, deck 5'],['Remind me','Off']]]};
   function rowsOf(name){
     return (DET[name]||['',[]])[1].map(([k,v])=>name==='Whale watching'&&k==='Remind me'&&!state.alerts.includes(1)?[k,'Off']:[k,v]);
   }
@@ -1283,13 +1289,22 @@ body{margin:0;background:#fff}
     const w=find('#hw-dinner'); if(w) w.textContent=t;
     renderPhone(); renderFeature(); renderDevice(); renderShareDemo();
   }
+  // Time between plans: a real end opens a gap, the next start or the ship's deadline closes it.
+  function between(name){
+    const im=state.imported, stay=im&&im[0]==='stay', pairs=[];
+    if(im) pairs.push(['Whale watching',GLACIER,'12 PM – 1 PM','1 hr']);
+    else pairs.push(['Whale watching','All aboard','12 PM – 4:30 PM ship’s time','4 hr 30 min']);
+    if(im&&!stay) pairs.push([GLACIER,'All aboard','3:30 PM – 4:30 PM ship’s time','1 hr']);
+    const mine=pairs.filter(p=>p[0]===name||p[1]===name);
+    return mine.length?'<div class="rd-b"><b>Time between plans</b>'+mine.map(p=>'<div><span>'+p[0]+' → '+p[1]+'</span><small>'+p[2]+' · '+p[3]+'</small></div>').join('')+'<small>Travel time isn’t subtracted.</small></div>':'';
+  }
   function planSheet(e,where,close){
     const [kind,,note]=DET[e[1]]||['Plan',[]], rows=rowsOf(e[1]), kv=([k,v])=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>';
     const at=rows.find(([k])=>k==='Where'||k==='Port'), when=rows.filter(([k])=>k!=='Where'&&k!=='Port'&&k!=='Remind me'), rest=rows.filter(([k])=>k==='Remind me');
     return '<div class="rd-h"><span class="k-'+e[0]+'">'+sf(K[e[0]])+kind+'</span>'+close+'</div><div class="rd-t">'+e[1]+'</div>'+
       (at?'<div class="rd-p">'+at[1]+'</div>':'')+
       '<div class="rd-c">'+when.map(kv).join('')+(e[0]==='cruise'||(at&&/deck/.test(at[1]))?'':'<button class="rd-d k-'+e[0]+'" data-dirs="'+where+'">'+sf('mappin')+'Directions</button>')+'</div>'+
-      (note?kv(['Notes',note]):'')+rest.map(kv).join('');
+      (note?kv(['Notes',note]):'')+rest.map(kv).join('')+(where==='duo'?'':between(e[1]));
   }
   function todayDetail(name){
     const e=days[TODAY][4].find(x=>x[1]===name)||days[TODAY][4][NEXT];
@@ -1464,7 +1479,7 @@ body{margin:0;background:#fff}
   }
   function renderToday(){ return panelCap('Today')+'<div class="app-panel"><div class="ptop"><div class="tt"><h4>Alaska</h4>'+nowWeather()+'</div><p>Juneau · Tue, Jun 9 · Day 4</p></div>'+todayBody()+'</div>'; }
   function renderCruise(){
-    const pick=[[1,2],[2,0],[3,0],[4,0],[5,0]];
+    const pick=[[1,3],[2,0],[3,0],[4,0],[5,0]];
     const rows=pick.map(([d,k])=>{ const r=days[d][4][k], date=days[d][0]; return ev([r[0],r[1],r[2]||date,r[2]?r[3]:'sub',r[4],r[2]?date:'']); }).join('');
     const t=state.tender;
     return panelCap('Northern Aurora · Jun 7 – 14')+'<div class="app-panel"><div class="grp">'+rows+'</div>'+
@@ -1712,9 +1727,9 @@ body{margin:0;background:#fff}
   const cpStops=[
     {home:true,ic:'bed',k:'stay',name:'Pike Place Hotel',line:'check-out Sun 10 AM',rows:[['Address','1400 1st Ave, Seattle'],['Check-out','Sun, Jun 7 · 10 AM'],['Phone','(206) 555-0142']],call:true},
     {ic:'fork',k:'food',name:'Dinner on the waterfront',line:'Today 7 PM · 1301 Alaskan Way',rows:[['Address','1301 Alaskan Way, Seattle'],['When','Today · 7 PM']]},
-    {ic:'car',k:'transit',name:'Ride to Pier 91',line:'Tomorrow 10:30 AM · 2001 W Garfield St',rows:[['Drop-off','Pier 91, 2001 W Garfield St'],['When','Sun, Jun 7 · 10:30 AM']]}];
+    {ic:'car',k:'transit',name:'Return · Cedar Car Rental',line:'Tomorrow 11:30 AM · Downtown Seattle',rows:[['Address','1601 3rd Ave, Seattle'],['Return','Sun, Jun 7 · 11:30 AM']]}];
   function cpRow(s,i){ return '<button class="cr" data-cp="'+i+'"><span class="k-'+s.k+'" style="display:contents">'+sf(s.ic)+'</span><span class="tx"><b>'+s.name+'</b><small>'+s.line+'</small></span>'+lu('chevron-right')+'</button>'; }
-  const cpRoutes=[['Turn right','0.2 mi','1st Ave','6:44 PM','4 min','0.9 mi'],['Turn left','0.3 mi','Alaskan Way','6:46 PM','6 min','1.4 mi'],['Turn right','0.4 mi','Elliott Ave W','6:52 PM','12 min','3.8 mi']];
+  const cpRoutes=[['Turn right','0.2 mi','1st Ave','6:44 PM','4 min','0.9 mi'],['Turn left','0.3 mi','Alaskan Way','6:46 PM','6 min','1.4 mi'],['Turn left','0.1 mi','Pike St','6:44 PM','4 min','0.5 mi']];
   let callTimer=null;
   function callText(){ const s=Math.floor((Date.now()-(state.callAt||Date.now()))/1000)-2; return s<0?'Calling…':Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
   function callTick(){ clearInterval(callTimer); if(state.device!==3||state.cpMode!=='call') return; callTimer=setInterval(()=>{ const el=find('.cpcall .st'); if(el) el.textContent=callText(); else clearInterval(callTimer); },500); }
